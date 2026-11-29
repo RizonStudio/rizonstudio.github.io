@@ -1,7 +1,7 @@
 // Expeniq service worker
 // Network-first with a 4s fallback to the cached copy on slow or failed networks.
 // Keep the 'expeniq-' prefix when changing CACHE_NAME.
-const CACHE_NAME = 'expeniq-v14';
+const CACHE_NAME = 'expeniq-v19';
 const CORE = ['./', './index.html'];
 const EXTRA = ['./manifest.json', './icon-192.png', './icon-512.png'];
 
