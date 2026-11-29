@@ -3,11 +3,11 @@
 <head>
 <link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
-<meta name="theme-color" content="#047857">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Expeniq: Expense Tracker</title>
 <style>
-:root{--primary:#047857;--bg:#f8fafc;--card:#fff;--text:#1e293b;--income:#16a34a;--expense:#dc2626;--border:#e2e8f0;--loan:#d97706}
+:root{--primary:#4338ca;--bg:#f8fafc;--card:#fff;--text:#1e293b;--income:#16a34a;--expense:#dc2626;--border:#e2e8f0;--loan:#d97706}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:var(--bg);color:var(--text);padding-bottom:0}
 #loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px}
@@ -20,7 +20,15 @@ body{background:var(--bg);color:var(--text);padding-bottom:0}
 #statusMsg{font-size:.85rem;margin-bottom:10px;font-weight:600;min-height:20px;display:none;padding:6px;border-radius:6px}
 header{background:var(--primary);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.1);position:sticky;top:0;z-index:10}
 header h1{font-size:.95rem;font-weight:700}
-.header-controls{display:flex;align-items:center;gap:4px}
+.header-controls{display:flex;align-items:center;gap:4px;position:relative}
+#setBtn{font-size:1rem;min-width:38px;min-height:32px}
+.set-menu{position:absolute;top:calc(100% + 10px);right:0;width:260px;max-width:calc(100vw - 24px);background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px 12px;z-index:9000}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;font-size:.88rem;font-weight:600;border-bottom:1px solid #e2e8f0}
+.set-row:last-child{border-bottom:0}
+.set-select,.set-btn{width:118px!important;min-height:36px;flex:0 0 auto;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:4px 6px;font-size:.85rem;cursor:pointer}
+body.dark .set-menu{background:#1e293b;color:#e2e8f0;border-color:#334155}
+body.dark .set-row{border-color:#334155}
+body.dark .set-select,body.dark .set-btn{background:#0f172a!important;color:#e2e8f0!important;border-color:#475569!important}
 .header-select{background:rgba(0,0,0,.3)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important;padding:4px 5px;border-radius:6px;font-size:.7rem;font-weight:600;cursor:pointer;outline:none;width:auto}
 .header-select option{background:#1e293b;color:#fff}
 .action-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff;padding:4px 5px;border-radius:6px;font-size:.7rem;font-weight:600;cursor:pointer}
@@ -28,14 +36,19 @@ header h1{font-size:.95rem;font-weight:700}
 .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);margin-bottom:16px;border:1px solid var(--border)}
 .balance-title{font-size:.8rem;color:#64748b;text-transform:uppercase}
 .balance-amount{font-size:2rem;font-weight:800}
+.stars{display:inline-block;position:relative;top:.16em;letter-spacing:2px;margin-left:2px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .sub-box{background:#f8fafc;padding:10px;border-radius:10px;border:1px solid var(--border)}
 .sub-box span{font-size:.75rem;color:#64748b;display:block}
 .sub-box b{font-size:.95rem}
-.tab-bar{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin-bottom:14px}
-.tab-bar::-webkit-scrollbar{display:none}
-.tab-btn{flex:1;min-width:max-content;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:.85rem;font-weight:600;color:#64748b;cursor:pointer;transition:all .2s ease}
-.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 6px rgba(4,120,87,.3)}
+.tab-bar{position:fixed;left:0;right:0;bottom:0;max-width:500px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--border);box-shadow:0 -2px 12px rgba(0,0,0,.1);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));z-index:50}
+.tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:0;min-height:56px;padding:4px 1px;background:transparent;border:0;color:#64748b;cursor:pointer;font-weight:600}
+.tab-ic{font-size:1.15rem;line-height:1;padding:4px 14px;border-radius:14px;transition:background .2s ease}
+.tab-tx{font-size:.66rem;line-height:1.2;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.tab-btn.active{color:var(--primary)}
+.tab-btn.active .tab-ic{background:rgba(67,56,202,.13)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+body.typing .tab-bar{display:none}
 .tab-section{display:none}
 .tab-section.active{display:block;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -88,7 +101,7 @@ body.dark .sub-box{background:#0f172a}
 body.dark .item-row{background:#1e293b}
 body.dark .item-row.done{background:#162032}
 body.dark .balance-title,body.dark .sub-box span,body.dark .tab-btn,body.dark .trend>div{color:#94a3b8}
-body.dark .tab-btn.active{color:#fff}
+body.dark .tab-btn.active{color:#34d399}
 body.dark [style*="color:#64748b"]{color:#94a3b8!important}
 body.dark .modal-content{background:#1e293b}
 body.dark .modal-btn-no{background:#334155;color:var(--text)}
@@ -101,6 +114,10 @@ body.dark .login-box h2{color:#34d399}
 
 .sum-box{border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.88rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sum-box b{font-size:1rem;white-space:nowrap}
+.neg,body.dark .neg{color:#dc2626!important}
+body.dark .neg{color:#f87171!important}
+#totalNetBalance.neg-net{color:#dc2626;-webkit-text-fill-color:#dc2626}
+body.dark #totalNetBalance.neg-net{color:#f87171;-webkit-text-fill-color:#f87171}
 .sum-box small{font-weight:400;opacity:.85}
 .sum-blue{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
 .sum-yellow{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
@@ -117,7 +134,9 @@ body.dark .fld-label{color:#94a3b8}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-width:104px;text-align:left;cursor:pointer;border:2px solid var(--c);background:var(--t);color:var(--c);border-radius:12px;padding:8px 12px;font-weight:700;font-size:.85rem;line-height:1.25}
 .chip small{display:block;font-weight:600;font-size:.74rem;margin-top:2px;opacity:.9}
-.chip.sel{background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.chip.sel{box-shadow:0 0 0 2px var(--c)}
+.chip:not(.chip-new){position:relative;padding-right:30px}
+.chip.sel::after{content:'✔';position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;font-size:.68rem;line-height:18px;text-align:center}
 .chip-new{--c:#64748b;--t:transparent;border-style:dashed;min-width:76px;text-align:center}
 .ct-cash{--c:#16a34a;--t:#dcfce7}.ct-bank{--c:#047857;--t:#d1fae5}.ct-wallet{--c:#7c3aed;--t:#ede9fe}.ct-card{--c:#dc2626;--t:#fee2e2}.ct-other{--c:#475569;--t:#e2e8f0}
 .mchip{flex:0 0 auto;cursor:pointer;border:1px solid var(--border);background:var(--card);color:#64748b;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.8rem}
@@ -128,17 +147,142 @@ body.dark .fld-label{color:#94a3b8}
 .sum-card{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
 body.dark .sum-upi{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 body.dark .sum-card{background:#450a0a;color:#fca5a5;border-color:#991b1b}
-body.dark .chip:not(.sel){background:#0f172a}
+body.dark .chip{background:#0f172a}
 body.dark .mchip:not(.sel){color:#94a3b8}
 .t-income{color:#16a34a!important;border:2px solid #16a34a!important;background:#f0fdf4!important;font-weight:700}
 .t-expense{color:#dc2626!important;border:2px solid #dc2626!important;background:#fef2f2!important;font-weight:700}
 body.dark .t-income{background:#052e16!important}
 body.dark .t-expense{background:#450a0a!important}
 .chips.wrap{flex-wrap:wrap;overflow:visible;justify-content:center}
+#cashModal .modal-content{counter-reset:cstep}
+.cash-step{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;color:#1e293b;margin:14px 0 8px;text-align:left}
+.cash-step i{counter-increment:cstep;flex:0 0 22px;height:22px;border-radius:50%;background:#0f172a;color:#fff;font-style:normal;font-size:.75rem;line-height:22px;text-align:center}
+.cash-step i::before{content:counter(cstep)}
+.cash-note{font-size:.78rem;line-height:1.4;border-radius:8px;padding:7px 9px;margin-top:8px;text-align:center;background:#f1f5f9;color:#475569}
+.cash-note.n-cash{background:#dcfce7;color:#166534}.cash-note.n-other{background:#fef3c7;color:#92400e}
+#cashFrom .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 4px 0;overflow:visible}
+#cashFrom .chip{min-width:0;text-align:center;padding:12px 6px;overflow-wrap:anywhere}
+#cashFrom .chip.src-other{--c:#b45309;--t:#fef3c7}
+#cashFrom .chip.sel::after{top:-8px;right:-4px}
+#cashChips{flex-direction:column;flex-wrap:nowrap;gap:7px;padding:2px 4px}
+#cashChips .chip{--c:#1d4ed8;--t:#dbeafe;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 40px 11px 12px}
+#cashChips .chip span{min-width:0;overflow-wrap:anywhere;text-align:start}
+#cashChips .chip small{margin:0;font-size:.85rem;white-space:nowrap}
+#cashChips .chip.sel::after{top:50%;margin-top:-9px;right:11px}
+[dir=rtl] #cashChips .chip{padding:11px 12px 11px 40px}
+[dir=rtl] #cashChips .chip.sel::after{right:auto;left:11px}
+#cashModal #cashAmt{margin-top:0}
+#cashModal .chip:not(.sel){background:#fff;border:1.5px solid #cbd5e1;color:#334155;box-shadow:none}
+#cashModal .chip.sel{background:var(--t);border:2px solid var(--c);color:var(--c);box-shadow:none}
+body.dark .cash-step{color:#e2e8f0}body.dark .cash-step i{background:#e2e8f0;color:#0f172a}
+body.dark .cash-note{background:#1e293b;color:#cbd5e1}body.dark .cash-note.n-cash{background:#052e16;color:#86efac}body.dark .cash-note.n-other{background:#451a03;color:#fcd34d}
+body.dark #cashModal .chip:not(.sel){background:#0f172a;border-color:#475569;color:#e2e8f0}
+body.dark #cashFrom .chip{--d:#4ade80}body.dark #cashFrom .chip.src-other{--d:#fbbf24}body.dark #cashChips .chip{--d:#60a5fa}
+body.dark #cashModal .chip.sel{background:#0f172a;border-color:var(--d);color:var(--d)}
+body.dark #cashModal .chip.sel::after{background:var(--d);color:#0f172a}
 #settleModal,#pickModal,#cashModal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:10000;display:none;justify-content:center;align-items:center;padding:20px}
 #settleModal .modal-content,#pickModal .modal-content,#cashModal .modal-content{max-height:88vh;overflow-y:auto;max-width:360px}
 .acc-hint{display:none;font-size:.76rem;line-height:1.4;color:#5b21b6;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:7px 10px;margin-top:2px}
 body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
+/* ---- Clean look (design C) ---- */
+:root{--bg:#fff}
+header{background:var(--card);color:var(--text);box-shadow:none;border-bottom:1px solid #eeeff7;padding:12px 16px}
+header h1{font-size:1.2rem;color:var(--primary)}
+header .action-btn{background:#f1f2fa;border:0;color:#312e81;border-radius:20px;min-height:36px;min-width:40px;padding:4px 12px;font-size:.75rem}
+header #setBtn{font-size:1.05rem;padding:4px 8px}
+.hero{text-align:center;padding:2px 0 14px}
+.hero .balance-title{text-transform:none;font-size:.85rem}
+.balance-amount{font-size:2.4rem;color:#312e81;overflow-wrap:anywhere}
+.month-card{background:#f5f5fd;border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.month-top,.month-vals{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.month-top b{font-size:.9rem}.month-top small{color:#64748b;font-size:.76rem}
+.month-bar{height:16px;border-radius:9px;background:#16a34a;position:relative;overflow:hidden;margin:10px 0 8px}
+.month-bar i{position:absolute;right:0;top:0;bottom:0;width:0;background:#ef4444;transition:width .9s cubic-bezier(.22,1,.36,1)}
+[dir=rtl] .month-bar i{right:auto;left:0}
+.month-bar.empty{background:#cbd5e1}
+.month-vals{font-size:.9rem;font-weight:600}.mv-inc{color:#15803d}.mv-exp{color:#dc2626;margin-inline-start:auto}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.tile{border:0;border-radius:18px;padding:11px 13px;text-align:start;color:#1e293b;cursor:pointer;min-width:0;font:inherit}
+.tile span{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.78rem;font-weight:600;color:#3f4263;min-height:24px}
+.tile b{display:block;font-size:1.08rem;margin-top:2px;overflow-wrap:anywhere}
+.tile.t-cash{background:#dcfce7;cursor:default}.tile.t-bank{background:#dbeafe}.tile.t-loan{background:#ffedd5}.tile.t-rec{background:#ede9fe}
+.tile .mini-btn{background:#fff;padding:2px 7px}
+.pill-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pill-btn{border:1.5px solid #d9dbf0;background:transparent;color:#3730a3;border-radius:30px;padding:11px 8px;font-weight:700;font-size:.85rem;cursor:pointer}
+.txn-card{box-shadow:none;border-color:#eeeff7;padding:14px 12px 12px}
+#tabTxn{padding-bottom:78px}
+.today-line{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:600;background:#f5f5fd;border-radius:10px;padding:7px 10px;margin-bottom:10px}
+.today-line b{white-space:nowrap}
+#txnList{max-height:none;overflow:visible}
+#txnList .item-row{border:0;border-bottom:1px solid #eeeff7;border-radius:0;margin:0;padding:10px 0;background:transparent;gap:9px}
+.tx-ic{flex:0 0 40px;height:40px;border-radius:50%;background:#f1f2fa;display:grid;place-items:center;font-size:1.15rem}
+.tx-main{flex:1;min-width:0;overflow-wrap:anywhere}
+.tx-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;white-space:nowrap;font-weight:700}
+.tx-side .tx-btns{display:flex;gap:6px}
+#fabAdd{position:fixed;right:max(18px,calc(50% - 232px));bottom:calc(80px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border:0;border-radius:20px;background:#4338ca;color:#fff;font-size:2rem;line-height:1;box-shadow:0 8px 22px rgba(67,56,202,.45);z-index:60;cursor:pointer}
+[dir=rtl] #fabAdd{right:auto;left:max(18px,calc(50% - 232px))}
+body.typing #fabAdd{display:none}
+#entrySheet{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:9000;display:none;align-items:flex-end;justify-content:center}
+.sheet-box{background:var(--card);width:100%;max-width:500px;max-height:94vh;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));animation:sheetUp .25s ease}
+.sheet-head{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;z-index:1;color:var(--primary)}
+.sheet-head button{border:0;background:#f1f2fa;color:#312e81;width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+body.sheet-open{overflow:hidden}
+.sum-blue{background:#e0e7ff;color:#312e81;border-color:#c7d2fe}
+body.dark{--bg:#0f172a}
+body.dark header{border-color:#334155}body.dark header h1,body.dark .sheet-head{color:#a5b4fc}
+body.dark header .action-btn,body.dark .sheet-head button{background:#1e293b;color:#e2e8f0}
+body.dark .sheet-head button{background:#334155}
+body.dark .balance-amount{color:#e0e7ff}
+body.dark .month-card,body.dark .today-line,body.dark .tx-ic{background:#1e293b}
+body.dark .txn-card .today-line,body.dark .txn-card .tx-ic{background:#0f172a}
+body.dark .month-top small{color:#94a3b8}body.dark .mv-inc{color:#4ade80}body.dark .mv-exp{color:#f87171}
+body.dark .month-bar.empty{background:#475569}
+body.dark .tile{color:#f1f5f9}body.dark .tile span{color:#cbd5e1}
+body.dark .tile.t-cash{background:#052e16}body.dark .tile.t-bank{background:#172554}body.dark .tile.t-loan{background:#431407}body.dark .tile.t-rec{background:#2e1065}
+body.dark .tile .mini-btn{background:#334155}
+body.dark .pill-btn{border-color:#475569;color:#c7d2fe}
+body.dark .txn-card{border-color:#334155}
+body.dark #txnList .item-row{background:transparent;border-color:#334155}
+body.dark .tab-btn.active,body.dark .login-box h2{color:#a5b4fc}
+body.dark .sum-blue{background:#1e1b4b;color:#c7d2fe;border-color:#4338ca}
+/* ---- small animations ---- */
+button:active:not(:disabled){scale:.96}
+#fabAdd:active:not(:disabled){scale:.9}
+#entrySheet{animation:fadeBg .25s ease}
+.sheet-box{animation:sheetUp .32s cubic-bezier(.22,1,.36,1)}
+#entrySheet.closing{pointer-events:none;animation:fadeBg .2s ease reverse forwards}
+#entrySheet.closing .sheet-box{animation:sheetDown .2s ease-in forwards}
+#txnList .item-row.row-in{animation:rowIn .38s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes fadeBg{from{background-color:rgba(15,23,42,0)}to{background-color:rgba(15,23,42,.5)}}
+@keyframes sheetDown{to{transform:translateY(100%)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){
+ button:active:not(:disabled),#fabAdd:active:not(:disabled){scale:1}
+ #entrySheet,#entrySheet .sheet-box,#txnList .item-row.row-in{animation:none!important}
+ .month-bar i{transition:none}
+}
+/* ---- income / expense buttons, saved message, tappable month card ---- */
+#txnType{display:none!important}
+.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}
+.type-toggle button{border:1.5px solid #cbd5e1;background:#fff;color:#475569;border-radius:14px;padding:13px 8px;font-weight:700;font-size:.95rem;cursor:pointer;overflow-wrap:anywhere}
+.type-toggle button[aria-pressed="true"]{color:#fff}
+.type-toggle #typeInc[aria-pressed="true"]{background:#15803d;border-color:#15803d}
+.type-toggle #typeExp[aria-pressed="true"]{background:#dc2626;border-color:#dc2626}
+body.dark .type-toggle button:not([aria-pressed="true"]){background:#0f172a;border-color:#475569;color:#cbd5e1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 32px);background:#0f172a;color:#fff;border-radius:30px;padding:11px 18px;font-size:.88rem;font-weight:600;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.3);z-index:9001;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+#toast.show{opacity:1;visibility:visible}
+body.dark #toast{background:#e2e8f0;color:#0f172a}
+.month-card{cursor:pointer}
+.month-top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px}
+.month-top b{grid-area:1/1}.month-top small{grid-area:2/1/3/3}
+.month-top .go{grid-area:1/2;color:#4338ca;font-weight:700;font-size:1.3rem;line-height:1}
+[dir=rtl] .month-top .go{transform:scaleX(-1)}
+body.dark .month-top .go{color:#a5b4fc}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+.rep-close-row{display:flex;justify-content:flex-end}
+#repClose{border:0;background:#f1f2fa;color:#312e81;border-radius:20px;padding:9px 16px;font-weight:700;font-size:.85rem;margin-bottom:8px;cursor:pointer}
+body.dark #repClose{background:#334155;color:#e2e8f0}
 </style>
 </head>
 <body>
@@ -147,15 +291,20 @@ body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 <div style="font-size:40px;margin-bottom:10px">⚠️</div>
 <h3 style="color:#dc2626;margin-bottom:8px">Delete Item?</h3>
 <p id="delText" style="font-size:.9rem;color:#64748b;margin-bottom:15px">Are you sure you want to remove this? This action cannot be undone.</p>
+<p id="delWarn" role="alert" style="display:none;font-size:.9rem;color:#dc2626;font-weight:600;white-space:pre-line;margin-bottom:15px"></p>
 <div class="modal-buttons"><button class="modal-btn-no" onclick="closeModal(false)">Cancel</button><button class="modal-btn-yes" onclick="closeModal(true)">Yes, Delete</button></div>
 </div></div>
 
 <div id="cashModal"><div class="modal-content" style="border-color:#0891b2">
 <h3 id="cashTitle" style="color:#0891b2;margin-bottom:6px"></h3>
-<p id="cashSub" style="font-size:.8rem;color:#64748b;margin-bottom:10px;line-height:1.4"></p>
-<div id="cashErr" class="app-status-msg"></div>
+<div id="cashStepFrom" class="cash-step"><i></i><span>Where is the money from?</span></div>
+<div id="cashFrom" style="display:none"></div>
+<p id="cashSub" class="cash-note"></p>
+<div class="cash-step"><i></i><span id="cashBankHead"></span></div>
 <div id="cashChips" class="chips wrap"></div>
-<input type="number" id="cashAmt" step="any" inputmode="decimal" placeholder="Amount" style="margin-top:6px">
+<div class="cash-step"><i></i><span>Amount</span></div>
+<input type="number" id="cashAmt" step="any" inputmode="decimal" placeholder="Amount">
+<div id="cashErr" class="app-status-msg" style="margin-top:10px"></div>
 <div class="modal-buttons"><button class="modal-btn-no" id="cashCancel" onclick="cashClose(false)">Cancel</button><button class="modal-btn-yes" id="cashOk" style="background:#0891b2" onclick="cashClose(true)">Confirm</button></div>
 </div></div>
 
@@ -174,19 +323,19 @@ body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 <div class="modal-buttons"><button class="modal-btn-no" id="settleCancel" onclick="settleClose(false)">Cancel</button><button class="modal-btn-yes" id="settleOk" style="background:#16a34a" onclick="settleClose(true)">Confirm</button></div>
 </div></div>
 
-<div id="balModal"><div class="modal-content" style="border-color:#047857">
-<h3 id="balTitle" style="color:#047857;margin-bottom:12px">Edit Balance</h3>
+<div id="balModal"><div class="modal-content" style="border-color:#4338ca">
+<h3 id="balTitle" style="color:#4338ca;margin-bottom:12px">Edit Balance</h3>
 <div id="balErr" class="app-status-msg"></div>
 <input type="text" id="balName" style="margin-bottom:10px">
 <input type="number" id="balValue" step="any" inputmode="decimal">
-<div class="modal-buttons"><button class="modal-btn-no" id="balCancel" onclick="balClose(false)">Cancel</button><button class="modal-btn-yes" id="balSave" style="background:#047857" onclick="balClose(true)">Save</button></div>
+<div class="modal-buttons"><button class="modal-btn-no" id="balCancel" onclick="balClose(false)">Cancel</button><button class="modal-btn-yes" id="balSave" style="background:#4338ca" onclick="balClose(true)">Save</button></div>
 </div></div>
 
-<div id="confirmModal"><div class="modal-content" style="border-color:#047857">
+<div id="confirmModal"><div class="modal-content" style="border-color:#4338ca">
 <div style="font-size:40px;margin-bottom:10px">⚠️</div>
-<h3 style="color:#047857;margin-bottom:8px">Please Confirm</h3>
+<h3 style="color:#4338ca;margin-bottom:8px">Please Confirm</h3>
 <p id="confirmText" style="font-size:.9rem;color:#64748b;margin-bottom:15px"></p>
-<div class="modal-buttons"><button class="modal-btn-no" onclick="confirmClose(false)">Cancel</button><button class="modal-btn-yes" style="background:#047857" onclick="confirmClose(true)">Continue</button></div>
+<div class="modal-buttons"><button class="modal-btn-no" onclick="confirmClose(false)">Cancel</button><button class="modal-btn-yes" style="background:#4338ca" onclick="confirmClose(true)">Continue</button></div>
 </div></div>
 
 <div id="privacyModal"><div class="priv-box">
@@ -223,47 +372,67 @@ body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 <header>
 <h1 id="appTitle">Expeniq</h1>
 <div class="header-controls">
-<select id="langSelect" class="header-select" onchange="changeLanguage()">
+<button type="button" class="action-btn" id="setBtn" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false" onclick="toggleSettings()">⚙️</button>
+<div id="setMenu" class="set-menu" style="display:none">
+<div class="set-row"><span id="setLangLbl">Language</span><select id="langSelect" class="set-select" onchange="changeLanguage()">
 <option value="en">English</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option>
-</select>
-<select id="currencySelect" class="header-select" onchange="updateCurrency()">
+</select></div>
+<div class="set-row"><span id="setCurLbl">Currency</span><select id="currencySelect" class="set-select" onchange="updateCurrency()">
 <option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option><option value="AED ">AED</option><option value="SAR ">SAR</option><option value="QAR ">QAR</option>
-</select>
-<button class="action-btn" id="themeBtn" title="Dark mode" aria-label="Dark mode" onclick="toggleTheme()">🌙</button>
-<button class="action-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
-<button class="action-btn" id="privBtn" title="Privacy Policy" aria-label="Privacy Policy" onclick="openPrivacy()">🔒</button>
+</select></div>
+<div class="set-row"><span id="setThemeLbl">Dark mode</span><button class="set-btn" id="themeBtn" aria-label="Dark mode" onclick="toggleTheme()">🌙</button></div>
+<div class="set-row"><span id="setSoundLbl">Sound</span><button class="set-btn" id="soundBtn" aria-label="Sound" onclick="toggleSound()">🔊</button></div>
+<div class="set-row"><span id="setPrivLbl">Privacy Policy</span><button class="set-btn" id="privBtn" title="Privacy Policy" aria-label="Privacy Policy" onclick="closeSettings();openPrivacy()">ℹ️</button></div>
+</div>
 <button class="action-btn" onclick="handleLogout()">Lock</button>
 </div>
 </header>
 
 <div class="container">
-<div class="card" style="text-align:center">
-<div class="balance-title" id="lblNetBalance">Total Net Balance</div>
-<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:6px 0 12px">
+<div class="hero">
+<div class="balance-title"><span id="lblNetBalance">Total Net Balance</span></div>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px">
 <div class="balance-amount" id="totalNetBalance">₹0.00</div>
 <span id="toggle-eye" onclick="toggleBalance()" style="cursor:pointer;font-size:22px">👁️</span>
-</div>
-<div class="grid-2" style="margin-bottom:0">
-<div class="sub-box"><span id="lblIncome">Total Income</span><b id="totalIncomeDisplay" style="color:var(--income)">₹0.00</b></div>
-<div class="sub-box"><span id="lblExpense">Total Expense</span><b id="totalExpenseDisplay" style="color:var(--expense)">₹0.00</b></div>
 </div>
 </div>
 
 <div id="dueBanner" class="due-banner" style="display:none"></div>
+<div id="saveBanner" class="due-banner" role="alert" style="display:none"><span id="saveBannerText"></span><div style="margin-top:6px"><button type="button" class="mini-btn" id="saveBannerBtn" onclick="exportJSON()"></button></div></div>
 
 <div class="tab-bar">
-<button class="tab-btn active" id="tabBtnTxn" onclick="switchTab('tabTxn',this)">💸 Daily</button>
+<button class="tab-btn active" id="tabBtnTxn" onclick="switchTab('tabTxn',this)">🏠 Home</button>
 <button class="tab-btn" id="tabBtnBank" onclick="switchTab('tabBank',this)">🏦 Banks</button>
 <button class="tab-btn" id="tabBtnLoan" onclick="switchTab('tabLoan',this)">📋 Loans</button>
 <button class="tab-btn" id="tabBtnRec" onclick="switchTab('tabRec',this)">🔄 Pending</button>
 <button class="tab-btn" id="tabBtnRep" onclick="switchTab('tabRep',this)">📊 Report</button>
 </div>
 
-<div id="tabTxn" class="card tab-section active">
+<div id="tabTxn" class="tab-section active">
+<div class="month-card" id="monthCard" role="button" tabindex="0" onclick="openMonthReport()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMonthReport();}">
+<div class="month-top"><b id="monthTitle">This month</b><small id="monthPct"></small><span class="go" aria-hidden="true">›</span></div>
+<div class="month-bar" id="monthBar" aria-hidden="true"><i id="monthFill"></i></div>
+<div class="month-vals"><span class="mv-inc"><span id="monthIncLbl"></span> <b id="monthInc"></b></span><span class="mv-exp"><span id="monthExpLbl"></span> <b id="monthExp"></b></span></div>
+</div>
+<div class="tiles"><div id="cashBox" class="tile t-cash"></div><button type="button" id="tileBank" class="tile t-bank" onclick="switchTab('tabBank',document.getElementById('tabBtnBank'))"></button><button type="button" id="tileLoan" class="tile t-loan" onclick="switchTab('tabLoan',document.getElementById('tabBtnLoan'))"></button><button type="button" id="tileRec" class="tile t-rec" onclick="switchTab('tabRec',document.getElementById('tabBtnRec'))"></button></div>
+<div class="pill-row"><button class="pill-btn" id="btnAtm" onclick="openCash('out')">🏧 ATM Withdrawal</button><button class="pill-btn" id="btnDep" onclick="openCash('in')">🏦 Cash Deposit</button></div>
+<div id="homeMsg" class="app-status-msg"></div>
+<div class="card txn-card">
 <div class="section-title"><span id="lblTxnTitle">💸 Daily Income & Expense</span></div>
-<div id="sumDaily" class="sum-box sum-blue"></div>
-<div id="cashBox" class="sum-box sum-cash"></div>
-<div class="grid-2" style="margin-bottom:12px"><button class="btn-submit" id="btnAtm" style="background:#0891b2;margin:0" onclick="openCash('out')">🏧 ATM Withdrawal</button><button class="btn-submit" id="btnDep" style="background:#475569;margin:0" onclick="openCash('in')">🏦 Cash Deposit</button></div>
+<div id="sumDaily" class="today-line"></div>
+<div class="form-group" style="display:flex;gap:8px"><input type="text" id="searchTxn" placeholder="🔍 Search transactions..." oninput="txnLimit=TXN_PAGE;render()" style="flex:1;min-width:0"><select id="txnMonth" aria-label="Month" onchange="txnLimit=TXN_PAGE;render()" style="width:auto;flex:0 0 auto"><option value="all">All</option></select></div>
+<ul id="txnList" class="item-list" style="margin-top:10px"></ul>
+<button type="button" class="btn-submit" id="btnMoreTxn" style="display:none;margin-top:8px" onclick="showMoreTxns()"></button>
+
+</div>
+</div>
+
+<div id="entrySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-box">
+<div class="sheet-head"><b id="sheetTitle">Add Transaction</b><button type="button" id="sheetClose" aria-label="Close" onclick="closeEntry()">✕</button></div>
+<div class="type-toggle" role="group">
+<button type="button" id="typeInc" aria-pressed="true" onclick="pickType('income')"></button>
+<button type="button" id="typeExp" aria-pressed="false" onclick="pickType('expense')"></button>
+</div>
 <div id="txnError" class="app-status-msg"></div>
 <div class="form-group">
 <select id="txnCategory">
@@ -277,13 +446,14 @@ body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 <select id="txnType" onchange="updateAccLabel()"><option value="income" id="optInc" style="color:#16a34a;font-weight:700">Income (+)</option><option value="expense" id="optExp" style="color:#dc2626;font-weight:700">Expense (-)</option></select>
 </div>
 </div>
+<div class="form-group"><label class="fld-label" id="lblDate" for="txnDate">📅 Date: Today</label><input type="date" id="txnDate" onchange="pickDate()"></div>
 <div class="form-group"><span class="fld-label" id="lblAcc">Payment From</span><input type="hidden" id="txnAcc" value="cash"><div id="accChips" class="chips"></div></div>
 <input type="hidden" id="txnMode" value="">
 <button class="btn-submit" id="btnAddTxn" onclick="addTransaction()">Add Transaction</button>
-<button class="btn-submit" id="btnCancelEdit" onclick="cancelEdit(true)" style="display:none;background:#64748b">Cancel Edit</button>
-<div class="form-group" style="margin-top:15px"><input type="text" id="searchTxn" placeholder="🔍 Search transactions..." oninput="render()"></div>
-<ul id="txnList" class="item-list" style="margin-top:10px"></ul>
-</div>
+<button class="btn-submit" id="btnCancelEdit" onclick="closeEntry()" style="display:none;background:#64748b">Cancel Edit</button>
+</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<button type="button" id="fabAdd" aria-label="Add Transaction" onclick="openEntry()">+</button>
 
 <div id="tabBank" class="card tab-section">
 <div class="section-title"><span id="lblBankTitle">🏦 Bank Accounts</span></div>
@@ -322,6 +492,7 @@ body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 </div>
 
 <div id="tabRep" class="card tab-section">
+<div class="rep-close-row"><button type="button" id="repClose" onclick="closeMonthReport()" style="display:none"></button></div>
 <div class="section-title"><span>📊 Monthly Report</span></div>
 <input type="month" id="repMonth" onchange="renderReport()">
 <div class="grid-2" style="margin-top:10px">
@@ -330,6 +501,8 @@ body.dark .acc-hint{background:#2e1065;color:#c4b5fd;border-color:#5b21b6}
 </div>
 <div class="section-title" style="margin-top:6px">Where your money went</div>
 <div id="repCats"></div>
+<button type="button" class="btn-submit" id="btnPdf" style="margin-top:12px" onclick="exportPDF()">📄 PDF Report</button>
+<div id="pdfMsg" class="app-status-msg"></div>
 <div class="section-title" style="margin-top:14px">Last 6 months <small style="font-weight:400;font-size:.7rem"><span style="color:var(--income)">■</span> in <span style="color:var(--expense)">■</span> out</small></div>
 <div id="repTrend" class="trend"></div>
 <div class="section-title" style="margin-top:18px">💾 Backup & Reminders</div>
@@ -432,11 +605,29 @@ function togglePinVisibility(inputId,iconId){
  if(input.type==="password"){input.type="text";icon.textContent="👁️";}
  else{input.type="password";icon.textContent="👁️‍🗨️";}
 }
+/* icon on top, name below */
+function styleTabs(){
+ document.querySelectorAll('.tab-btn').forEach(b=>{
+  if(b.querySelector('.tab-tx'))return;
+  const x=b.textContent.trim(),i=x.indexOf(' ');
+  b.innerHTML='<span class="tab-ic" aria-hidden="true">'+esc(x.slice(0,i))+'</span><span class="tab-tx">'+esc(x.slice(i+1))+'</span>';
+ });
+}
+/* hide the bottom bar while typing, so it does not sit on top of the form above the keyboard */
+const isTypingField=el=>!!el&&el.matches&&el.matches('textarea,input:not([type=button]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=date]):not([type=month])');
+document.addEventListener('focusin',e=>{document.body.classList.toggle('typing',isTypingField(e.target));});
+document.addEventListener('focusout',()=>{setTimeout(()=>{document.body.classList.toggle('typing',isTypingField(document.activeElement));},150);});
+
 function switchTab(tabId,btn){
- document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+ document.getElementById('repClose').style.display='none';
+ window.scrollTo(0,0);
  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+ const wasHome=document.getElementById('tabTxn').classList.contains('active');
+ document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
  document.getElementById(tabId).classList.add('active');
  btn.classList.add('active');
+ document.getElementById('fabAdd').style.display=tabId==='tabTxn'?'':'none';
+ if(tabId==='tabTxn'&&!wasHome)playHome();
 }
 function showMessage(msg,ok){
  const box=document.getElementById('statusMsg');
@@ -445,10 +636,13 @@ function showMessage(msg,ok){
 }
 let msgTimers={};
 function showFieldError(id,msg,ok,ms){
+ /* the entry form's message box is only visible while the form is open */
+ if(id==='txnError'&&!sheetOpen())id='homeMsg';
  const e=document.getElementById(id);
  e.style.display='block';e.innerText=(ok?"✅ ":"⚠️ ")+msg;
  e.style.color=ok?'#16a34a':'#dc2626';e.style.background=ok?'#dcfce7':'#fee2e2';
  e.style.border='1px solid '+(ok?'#86efac':'#fecaca');
+ if(id==='homeMsg')e.scrollIntoView({block:'nearest'});
  clearTimeout(msgTimers[id]);
  msgTimers[id]=setTimeout(()=>{e.style.display='none';},ms||3500);
 }
@@ -463,19 +657,19 @@ function confirmClose(ok){
  if(ok&&cb)cb();
 }
 const MSG={
-en:{shareDone:'Choose Drive / Files / WhatsApp in the share menu to save the file.',dlStarted:'Download started. Check your Downloads folder. If the file is missing, use "Copy Backup Text".',saveFail:'Could not save the file. Use "Copy Backup Text" instead.',copyFail:'Copy failed. Select the text in the box below and copy it manually.',copied:'Backup text copied! Paste it in Notes / WhatsApp to keep it safe.',csvShare:'Choose where to save in the share menu.',csvDl:'CSV download started. Check your Downloads folder.',invalid:'Invalid backup file / text. Make sure it is an Expeniq backup (.json).',confirmImport:n=>`This backup has ${n.txns.length} transactions, ${n.banks.length} banks, ${n.loans.length} loans, ${n.receivables.length} receivables. All current data will be REPLACED. Continue?`,restored:'Backup restored successfully!',readFail:'Could not read the file.',pasteFirst:'Paste the backup text first.',btnCopy:'📋 Copy Backup Text',btnRestore:'📥 Restore from Pasted Text',pastePH:'Paste backup text here (if file import does not work)...'},
-ml:{shareDone:'Share മെനുവിൽ Drive / Files / WhatsApp തിരഞ്ഞെടുത്ത് ഫയൽ സേവ് ചെയ്യുക.',dlStarted:'ഡൗൺലോഡ് തുടങ്ങി. Downloads ഫോൾഡർ നോക്കുക. ഫയൽ കണ്ടില്ലെങ്കിൽ "ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി" ഉപയോഗിക്കുക.',saveFail:'ഫയൽ സേവ് ആയില്ല. "ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി" ഉപയോഗിക്കുക.',copyFail:'കോപ്പി ആയില്ല. താഴെയുള്ള ബോക്സിലെ ടെക്സ്റ്റ് സെലക്ട് ചെയ്ത് കോപ്പി ചെയ്യുക.',copied:'ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി ചെയ്തു! Notes / WhatsApp ൽ പേസ്റ്റ് ചെയ്ത് സൂക്ഷിക്കുക.',csvShare:'Share മെനുവിൽ സേവ് ചെയ്യേണ്ട സ്ഥലം തിരഞ്ഞെടുക്കുക.',csvDl:'CSV ഡൗൺലോഡ് തുടങ്ങി. Downloads ഫോൾഡർ നോക്കുക.',invalid:'ബാക്കപ്പ് ഫയൽ / ടെക്സ്റ്റ് തെറ്റാണ്. Expeniq ബാക്കപ്പ് (.json) ആണോ എന്ന് നോക്കുക.',confirmImport:n=>`ഈ ബാക്കപ്പിൽ ${n.txns.length} ഇടപാടുകൾ, ${n.banks.length} ബാങ്കുകൾ, ${n.loans.length} ലോണുകൾ, ${n.receivables.length} കിട്ടാനുള്ളവ ഉണ്ട്. നിലവിലെ എല്ലാ ഡാറ്റയും മാറ്റപ്പെടും. തുടരട്ടെ?`,restored:'ബാക്കപ്പ് വിജയകരമായി റീസ്റ്റോർ ചെയ്തു!',readFail:'ഫയൽ വായിക്കാൻ പറ്റിയില്ല.',pasteFirst:'ആദ്യം ബാക്കപ്പ് ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്യുക.',btnCopy:'📋 ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി',btnRestore:'📥 പേസ്റ്റ് ചെയ്ത ടെക്സ്റ്റിൽ നിന്ന് റീസ്റ്റോർ',pastePH:'ബാക്കപ്പ് ടെക്സ്റ്റ് ഇവിടെ പേസ്റ്റ് ചെയ്യുക (ഫയൽ ഇമ്പോർട്ട് പറ്റിയില്ലെങ്കിൽ)...'},
-hi:{shareDone:'फ़ाइल सेव करने के लिए Share मेनू में Drive / Files / WhatsApp चुनें।',dlStarted:'डाउनलोड शुरू हुआ। Downloads फ़ोल्डर देखें। फ़ाइल न मिले तो "बैकअप टेक्स्ट कॉपी" इस्तेमाल करें।',saveFail:'फ़ाइल सेव नहीं हुई। "बैकअप टेक्स्ट कॉपी" इस्तेमाल करें।',copyFail:'कॉपी नहीं हुआ। नीचे बॉक्स का टेक्स्ट चुनकर खुद कॉपी करें।',copied:'बैकअप टेक्स्ट कॉपी हो गया! Notes / WhatsApp में पेस्ट करके सुरक्षित रखें।',csvShare:'Share मेनू में सेव करने की जगह चुनें।',csvDl:'CSV डाउनलोड शुरू हुआ। Downloads फ़ोल्डर देखें।',invalid:'बैकअप फ़ाइल / टेक्स्ट गलत है। जांचें कि यह Expeniq बैकअप (.json) है।',confirmImport:n=>`इस बैकअप में ${n.txns.length} लेनदेन, ${n.banks.length} बैंक, ${n.loans.length} ऋण, ${n.receivables.length} बकाया हैं। मौजूदा सारा डेटा बदल जाएगा। जारी रखें?`,restored:'बैकअप सफलतापूर्वक रीस्टोर हो गया!',readFail:'फ़ाइल पढ़ नहीं सके।',pasteFirst:'पहले बैकअप टेक्स्ट पेस्ट करें।',btnCopy:'📋 बैकअप टेक्स्ट कॉपी',btnRestore:'📥 पेस्ट किए टेक्स्ट से रीस्टोर',pastePH:'बैकअप टेक्स्ट यहां पेस्ट करें (फ़ाइल इम्पोर्ट न चले तो)...'},
-ta:{shareDone:'கோப்பைச் சேமிக்க Share மெனுவில் Drive / Files / WhatsApp தேர்வு செய்யவும்.',dlStarted:'பதிவிறக்கம் தொடங்கியது. Downloads கோப்புறையைப் பார்க்கவும். கோப்பு இல்லையெனில் "காப்பு உரை நகல்" பயன்படுத்தவும்.',saveFail:'கோப்பைச் சேமிக்க முடியவில்லை. "காப்பு உரை நகல்" பயன்படுத்தவும்.',copyFail:'நகலெடுக்க முடியவில்லை. கீழே உள்ள பெட்டியில் உரையைத் தேர்ந்து நகலெடுக்கவும்.',copied:'காப்பு உரை நகலெடுக்கப்பட்டது! Notes / WhatsApp இல் ஒட்டிப் பாதுகாக்கவும்.',csvShare:'Share மெனுவில் சேமிக்கும் இடத்தைத் தேர்வு செய்யவும்.',csvDl:'CSV பதிவிறக்கம் தொடங்கியது. Downloads கோப்புறையைப் பார்க்கவும்.',invalid:'காப்பு கோப்பு / உரை தவறானது. இது Expeniq காப்பு (.json) என உறுதிசெய்யவும்.',confirmImport:n=>`இந்தக் காப்பில் ${n.txns.length} பரிவர்த்தனைகள், ${n.banks.length} வங்கிகள், ${n.loans.length} கடன்கள், ${n.receivables.length} வரவேண்டியவை உள்ளன. தற்போதைய எல்லா தரவும் மாற்றப்படும். தொடரவா?`,restored:'காப்பு வெற்றிகரமாக மீட்டமைக்கப்பட்டது!',readFail:'கோப்பைப் படிக்க முடியவில்லை.',pasteFirst:'முதலில் காப்பு உரையை ஒட்டவும்.',btnCopy:'📋 காப்பு உரை நகல்',btnRestore:'📥 ஒட்டிய உரையிலிருந்து மீட்க',pastePH:'காப்பு உரையை இங்கே ஒட்டவும் (கோப்பு இறக்குமதி வேலை செய்யாவிட்டால்)...'},
-ar:{shareDone:'اختر Drive / Files / WhatsApp من قائمة المشاركة لحفظ الملف.',dlStarted:'بدأ التنزيل. تحقق من مجلد Downloads. إذا لم يظهر الملف فاستخدم "نسخ نص النسخة الاحتياطية".',saveFail:'تعذر حفظ الملف. استخدم "نسخ نص النسخة الاحتياطية".',copyFail:'فشل النسخ. حدد النص في المربع أدناه وانسخه يدويًا.',copied:'تم نسخ نص النسخة الاحتياطية! الصقه في Notes / WhatsApp للاحتفاظ به.',csvShare:'اختر مكان الحفظ من قائمة المشاركة.',csvDl:'بدأ تنزيل CSV. تحقق من مجلد Downloads.',invalid:'ملف / نص النسخة الاحتياطية غير صالح. تأكد أنه نسخة Expeniq (.json).',confirmImport:n=>`تحتوي هذه النسخة على ${n.txns.length} معاملة و${n.banks.length} حساب بنكي و${n.loans.length} قرض و${n.receivables.length} مستحقات. سيتم استبدال جميع البيانات الحالية. متابعة؟`,restored:'تمت استعادة النسخة الاحتياطية بنجاح!',readFail:'تعذرت قراءة الملف.',pasteFirst:'الصق نص النسخة الاحتياطية أولاً.',btnCopy:'📋 نسخ نص النسخة الاحتياطية',btnRestore:'📥 استعادة من النص الملصق',pastePH:'الصق نص النسخة الاحتياطية هنا (إذا لم يعمل استيراد الملف)...'},
-es:{shareDone:'Elige Drive / Files / WhatsApp en el menú Compartir para guardar el archivo.',dlStarted:'Descarga iniciada. Revisa la carpeta Descargas. Si falta el archivo, usa "Copiar texto de respaldo".',saveFail:'No se pudo guardar el archivo. Usa "Copiar texto de respaldo".',copyFail:'Error al copiar. Selecciona el texto del cuadro de abajo y cópialo manualmente.',copied:'¡Texto de respaldo copiado! Pégalo en Notas / WhatsApp para guardarlo.',csvShare:'Elige dónde guardar en el menú Compartir.',csvDl:'Descarga CSV iniciada. Revisa la carpeta Descargas.',invalid:'Archivo / texto de respaldo no válido. Asegúrate de que sea un respaldo de Expeniq (.json).',confirmImport:n=>`Este respaldo tiene ${n.txns.length} transacciones, ${n.banks.length} bancos, ${n.loans.length} préstamos, ${n.receivables.length} por cobrar. Se REEMPLAZARÁN todos los datos actuales. ¿Continuar?`,restored:'¡Respaldo restaurado correctamente!',readFail:'No se pudo leer el archivo.',pasteFirst:'Pega primero el texto de respaldo.',btnCopy:'📋 Copiar texto de respaldo',btnRestore:'📥 Restaurar desde texto pegado',pastePH:'Pega aquí el texto de respaldo (si falla la importación de archivo)...'},
-fr:{shareDone:'Choisissez Drive / Files / WhatsApp dans le menu Partager pour enregistrer le fichier.',dlStarted:'Téléchargement lancé. Vérifiez le dossier Téléchargements. Si le fichier est absent, utilisez "Copier le texte de sauvegarde".',saveFail:'Impossible d\'enregistrer le fichier. Utilisez "Copier le texte de sauvegarde".',copyFail:'Échec de la copie. Sélectionnez le texte dans la zone ci-dessous et copiez-le manuellement.',copied:'Texte de sauvegarde copié ! Collez-le dans Notes / WhatsApp pour le conserver.',csvShare:'Choisissez où enregistrer dans le menu Partager.',csvDl:'Téléchargement CSV lancé. Vérifiez le dossier Téléchargements.',invalid:'Fichier / texte de sauvegarde invalide. Vérifiez qu\'il s\'agit d\'une sauvegarde Expeniq (.json).',confirmImport:n=>`Cette sauvegarde contient ${n.txns.length} transactions, ${n.banks.length} banques, ${n.loans.length} prêts, ${n.receivables.length} créances. Toutes les données actuelles seront REMPLACÉES. Continuer ?`,restored:'Sauvegarde restaurée avec succès !',readFail:'Impossible de lire le fichier.',pasteFirst:'Collez d\'abord le texte de sauvegarde.',btnCopy:'📋 Copier le texte de sauvegarde',btnRestore:'📥 Restaurer depuis le texte collé',pastePH:'Collez ici le texte de sauvegarde (si l\'import de fichier échoue)...'},
-de:{shareDone:'Wähle im Teilen-Menü Drive / Files / WhatsApp, um die Datei zu speichern.',dlStarted:'Download gestartet. Prüfe den Ordner Downloads. Fehlt die Datei, nutze "Backup-Text kopieren".',saveFail:'Datei konnte nicht gespeichert werden. Nutze "Backup-Text kopieren".',copyFail:'Kopieren fehlgeschlagen. Markiere den Text im Feld unten und kopiere ihn manuell.',copied:'Backup-Text kopiert! Füge ihn in Notizen / WhatsApp ein, um ihn aufzubewahren.',csvShare:'Wähle im Teilen-Menü den Speicherort.',csvDl:'CSV-Download gestartet. Prüfe den Ordner Downloads.',invalid:'Ungültige Backup-Datei / ungültiger Text. Es muss ein Expeniq-Backup (.json) sein.',confirmImport:n=>`Dieses Backup enthält ${n.txns.length} Transaktionen, ${n.banks.length} Banken, ${n.loans.length} Kredite, ${n.receivables.length} Forderungen. Alle aktuellen Daten werden ERSETZT. Fortfahren?`,restored:'Backup erfolgreich wiederhergestellt!',readFail:'Datei konnte nicht gelesen werden.',pasteFirst:'Füge zuerst den Backup-Text ein.',btnCopy:'📋 Backup-Text kopieren',btnRestore:'📥 Aus eingefügtem Text wiederherstellen',pastePH:'Backup-Text hier einfügen (falls der Datei-Import nicht klappt)...'}
+en:{shareDone:'Choose Drive / Files / WhatsApp in the share menu to save the file.',dlStarted:'Download started. Check your Downloads folder. If the file is missing, use "Copy Backup Text".',saveFail:'Could not save the file. Use "Copy Backup Text" instead.',copyFail:'Copy failed. Select the text in the box below and copy it manually.',copied:'Backup text copied! Paste it in Notes / WhatsApp to keep it safe.',csvShare:'Choose where to save in the share menu.',csvDl:'CSV download started. Check your Downloads folder.',invalid:'Invalid backup file / text. Make sure it is an Expeniq backup (.txt / .json).',confirmImport:n=>`This backup has ${n.txns.length} transactions, ${n.banks.length} banks, ${n.loans.length} loans, ${n.receivables.length} receivables. All current data will be REPLACED. Continue?`,restored:'Backup restored successfully!',readFail:'Could not read the file.',pasteFirst:'Paste the backup text first.',btnCopy:'📋 Copy Backup Text',btnRestore:'📥 Restore from Pasted Text',pastePH:'Paste backup text here (if file import does not work)...'},
+ml:{shareDone:'Share മെനുവിൽ Drive / Files / WhatsApp തിരഞ്ഞെടുത്ത് ഫയൽ സേവ് ചെയ്യുക.',dlStarted:'ഡൗൺലോഡ് തുടങ്ങി. Downloads ഫോൾഡർ നോക്കുക. ഫയൽ കണ്ടില്ലെങ്കിൽ "ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി" ഉപയോഗിക്കുക.',saveFail:'ഫയൽ സേവ് ആയില്ല. "ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി" ഉപയോഗിക്കുക.',copyFail:'കോപ്പി ആയില്ല. താഴെയുള്ള ബോക്സിലെ ടെക്സ്റ്റ് സെലക്ട് ചെയ്ത് കോപ്പി ചെയ്യുക.',copied:'ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി ചെയ്തു! Notes / WhatsApp ൽ പേസ്റ്റ് ചെയ്ത് സൂക്ഷിക്കുക.',csvShare:'Share മെനുവിൽ സേവ് ചെയ്യേണ്ട സ്ഥലം തിരഞ്ഞെടുക്കുക.',csvDl:'CSV ഡൗൺലോഡ് തുടങ്ങി. Downloads ഫോൾഡർ നോക്കുക.',invalid:'ബാക്കപ്പ് ഫയൽ / ടെക്സ്റ്റ് തെറ്റാണ്. Expeniq ബാക്കപ്പ് (.txt / .json) ആണോ എന്ന് നോക്കുക.',confirmImport:n=>`ഈ ബാക്കപ്പിൽ ${n.txns.length} ഇടപാടുകൾ, ${n.banks.length} ബാങ്കുകൾ, ${n.loans.length} ലോണുകൾ, ${n.receivables.length} കിട്ടാനുള്ളവ ഉണ്ട്. നിലവിലെ എല്ലാ ഡാറ്റയും മാറ്റപ്പെടും. തുടരട്ടെ?`,restored:'ബാക്കപ്പ് വിജയകരമായി റീസ്റ്റോർ ചെയ്തു!',readFail:'ഫയൽ വായിക്കാൻ പറ്റിയില്ല.',pasteFirst:'ആദ്യം ബാക്കപ്പ് ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്യുക.',btnCopy:'📋 ബാക്കപ്പ് ടെക്സ്റ്റ് കോപ്പി',btnRestore:'📥 പേസ്റ്റ് ചെയ്ത ടെക്സ്റ്റിൽ നിന്ന് റീസ്റ്റോർ',pastePH:'ബാക്കപ്പ് ടെക്സ്റ്റ് ഇവിടെ പേസ്റ്റ് ചെയ്യുക (ഫയൽ ഇമ്പോർട്ട് പറ്റിയില്ലെങ്കിൽ)...'},
+hi:{shareDone:'फ़ाइल सेव करने के लिए Share मेनू में Drive / Files / WhatsApp चुनें।',dlStarted:'डाउनलोड शुरू हुआ। Downloads फ़ोल्डर देखें। फ़ाइल न मिले तो "बैकअप टेक्स्ट कॉपी" इस्तेमाल करें।',saveFail:'फ़ाइल सेव नहीं हुई। "बैकअप टेक्स्ट कॉपी" इस्तेमाल करें।',copyFail:'कॉपी नहीं हुआ। नीचे बॉक्स का टेक्स्ट चुनकर खुद कॉपी करें।',copied:'बैकअप टेक्स्ट कॉपी हो गया! Notes / WhatsApp में पेस्ट करके सुरक्षित रखें।',csvShare:'Share मेनू में सेव करने की जगह चुनें।',csvDl:'CSV डाउनलोड शुरू हुआ। Downloads फ़ोल्डर देखें।',invalid:'बैकअप फ़ाइल / टेक्स्ट गलत है। जांचें कि यह Expeniq बैकअप (.txt / .json) है।',confirmImport:n=>`इस बैकअप में ${n.txns.length} लेनदेन, ${n.banks.length} बैंक, ${n.loans.length} ऋण, ${n.receivables.length} बकाया हैं। मौजूदा सारा डेटा बदल जाएगा। जारी रखें?`,restored:'बैकअप सफलतापूर्वक रीस्टोर हो गया!',readFail:'फ़ाइल पढ़ नहीं सके।',pasteFirst:'पहले बैकअप टेक्स्ट पेस्ट करें।',btnCopy:'📋 बैकअप टेक्स्ट कॉपी',btnRestore:'📥 पेस्ट किए टेक्स्ट से रीस्टोर',pastePH:'बैकअप टेक्स्ट यहां पेस्ट करें (फ़ाइल इम्पोर्ट न चले तो)...'},
+ta:{shareDone:'கோப்பைச் சேமிக்க Share மெனுவில் Drive / Files / WhatsApp தேர்வு செய்யவும்.',dlStarted:'பதிவிறக்கம் தொடங்கியது. Downloads கோப்புறையைப் பார்க்கவும். கோப்பு இல்லையெனில் "காப்பு உரை நகல்" பயன்படுத்தவும்.',saveFail:'கோப்பைச் சேமிக்க முடியவில்லை. "காப்பு உரை நகல்" பயன்படுத்தவும்.',copyFail:'நகலெடுக்க முடியவில்லை. கீழே உள்ள பெட்டியில் உரையைத் தேர்ந்து நகலெடுக்கவும்.',copied:'காப்பு உரை நகலெடுக்கப்பட்டது! Notes / WhatsApp இல் ஒட்டிப் பாதுகாக்கவும்.',csvShare:'Share மெனுவில் சேமிக்கும் இடத்தைத் தேர்வு செய்யவும்.',csvDl:'CSV பதிவிறக்கம் தொடங்கியது. Downloads கோப்புறையைப் பார்க்கவும்.',invalid:'காப்பு கோப்பு / உரை தவறானது. இது Expeniq காப்பு (.txt / .json) என உறுதிசெய்யவும்.',confirmImport:n=>`இந்தக் காப்பில் ${n.txns.length} பரிவர்த்தனைகள், ${n.banks.length} வங்கிகள், ${n.loans.length} கடன்கள், ${n.receivables.length} வரவேண்டியவை உள்ளன. தற்போதைய எல்லா தரவும் மாற்றப்படும். தொடரவா?`,restored:'காப்பு வெற்றிகரமாக மீட்டமைக்கப்பட்டது!',readFail:'கோப்பைப் படிக்க முடியவில்லை.',pasteFirst:'முதலில் காப்பு உரையை ஒட்டவும்.',btnCopy:'📋 காப்பு உரை நகல்',btnRestore:'📥 ஒட்டிய உரையிலிருந்து மீட்க',pastePH:'காப்பு உரையை இங்கே ஒட்டவும் (கோப்பு இறக்குமதி வேலை செய்யாவிட்டால்)...'},
+ar:{shareDone:'اختر Drive / Files / WhatsApp من قائمة المشاركة لحفظ الملف.',dlStarted:'بدأ التنزيل. تحقق من مجلد Downloads. إذا لم يظهر الملف فاستخدم "نسخ نص النسخة الاحتياطية".',saveFail:'تعذر حفظ الملف. استخدم "نسخ نص النسخة الاحتياطية".',copyFail:'فشل النسخ. حدد النص في المربع أدناه وانسخه يدويًا.',copied:'تم نسخ نص النسخة الاحتياطية! الصقه في Notes / WhatsApp للاحتفاظ به.',csvShare:'اختر مكان الحفظ من قائمة المشاركة.',csvDl:'بدأ تنزيل CSV. تحقق من مجلد Downloads.',invalid:'ملف / نص النسخة الاحتياطية غير صالح. تأكد أنه نسخة Expeniq (.txt / .json).',confirmImport:n=>`تحتوي هذه النسخة على ${n.txns.length} معاملة و${n.banks.length} حساب بنكي و${n.loans.length} قرض و${n.receivables.length} مستحقات. سيتم استبدال جميع البيانات الحالية. متابعة؟`,restored:'تمت استعادة النسخة الاحتياطية بنجاح!',readFail:'تعذرت قراءة الملف.',pasteFirst:'الصق نص النسخة الاحتياطية أولاً.',btnCopy:'📋 نسخ نص النسخة الاحتياطية',btnRestore:'📥 استعادة من النص الملصق',pastePH:'الصق نص النسخة الاحتياطية هنا (إذا لم يعمل استيراد الملف)...'},
+es:{shareDone:'Elige Drive / Files / WhatsApp en el menú Compartir para guardar el archivo.',dlStarted:'Descarga iniciada. Revisa la carpeta Descargas. Si falta el archivo, usa "Copiar texto de respaldo".',saveFail:'No se pudo guardar el archivo. Usa "Copiar texto de respaldo".',copyFail:'Error al copiar. Selecciona el texto del cuadro de abajo y cópialo manualmente.',copied:'¡Texto de respaldo copiado! Pégalo en Notas / WhatsApp para guardarlo.',csvShare:'Elige dónde guardar en el menú Compartir.',csvDl:'Descarga CSV iniciada. Revisa la carpeta Descargas.',invalid:'Archivo / texto de respaldo no válido. Asegúrate de que sea un respaldo de Expeniq (.txt / .json).',confirmImport:n=>`Este respaldo tiene ${n.txns.length} transacciones, ${n.banks.length} bancos, ${n.loans.length} préstamos, ${n.receivables.length} por cobrar. Se REEMPLAZARÁN todos los datos actuales. ¿Continuar?`,restored:'¡Respaldo restaurado correctamente!',readFail:'No se pudo leer el archivo.',pasteFirst:'Pega primero el texto de respaldo.',btnCopy:'📋 Copiar texto de respaldo',btnRestore:'📥 Restaurar desde texto pegado',pastePH:'Pega aquí el texto de respaldo (si falla la importación de archivo)...'},
+fr:{shareDone:'Choisissez Drive / Files / WhatsApp dans le menu Partager pour enregistrer le fichier.',dlStarted:'Téléchargement lancé. Vérifiez le dossier Téléchargements. Si le fichier est absent, utilisez "Copier le texte de sauvegarde".',saveFail:'Impossible d\'enregistrer le fichier. Utilisez "Copier le texte de sauvegarde".',copyFail:'Échec de la copie. Sélectionnez le texte dans la zone ci-dessous et copiez-le manuellement.',copied:'Texte de sauvegarde copié ! Collez-le dans Notes / WhatsApp pour le conserver.',csvShare:'Choisissez où enregistrer dans le menu Partager.',csvDl:'Téléchargement CSV lancé. Vérifiez le dossier Téléchargements.',invalid:'Fichier / texte de sauvegarde invalide. Vérifiez qu\'il s\'agit d\'une sauvegarde Expeniq (.txt / .json).',confirmImport:n=>`Cette sauvegarde contient ${n.txns.length} transactions, ${n.banks.length} banques, ${n.loans.length} prêts, ${n.receivables.length} créances. Toutes les données actuelles seront REMPLACÉES. Continuer ?`,restored:'Sauvegarde restaurée avec succès !',readFail:'Impossible de lire le fichier.',pasteFirst:'Collez d\'abord le texte de sauvegarde.',btnCopy:'📋 Copier le texte de sauvegarde',btnRestore:'📥 Restaurer depuis le texte collé',pastePH:'Collez ici le texte de sauvegarde (si l\'import de fichier échoue)...'},
+de:{shareDone:'Wähle im Teilen-Menü Drive / Files / WhatsApp, um die Datei zu speichern.',dlStarted:'Download gestartet. Prüfe den Ordner Downloads. Fehlt die Datei, nutze "Backup-Text kopieren".',saveFail:'Datei konnte nicht gespeichert werden. Nutze "Backup-Text kopieren".',copyFail:'Kopieren fehlgeschlagen. Markiere den Text im Feld unten und kopiere ihn manuell.',copied:'Backup-Text kopiert! Füge ihn in Notizen / WhatsApp ein, um ihn aufzubewahren.',csvShare:'Wähle im Teilen-Menü den Speicherort.',csvDl:'CSV-Download gestartet. Prüfe den Ordner Downloads.',invalid:'Ungültige Backup-Datei / ungültiger Text. Es muss ein Expeniq-Backup (.txt / .json) sein.',confirmImport:n=>`Dieses Backup enthält ${n.txns.length} Transaktionen, ${n.banks.length} Banken, ${n.loans.length} Kredite, ${n.receivables.length} Forderungen. Alle aktuellen Daten werden ERSETZT. Fortfahren?`,restored:'Backup erfolgreich wiederhergestellt!',readFail:'Datei konnte nicht gelesen werden.',pasteFirst:'Füge zuerst den Backup-Text ein.',btnCopy:'📋 Backup-Text kopieren',btnRestore:'📥 Aus eingefügtem Text wiederherstellen',pastePH:'Backup-Text hier einfügen (falls der Datei-Import nicht klappt)...'}
 };
 function m(k,a){const v=(MSG[lang]&&MSG[lang][k])||MSG.en[k];return typeof v==='function'?v(a):v;}
 const POLICY={
 en:{title:'🔒 Privacy Policy',close:'Close',link:'🔒 Privacy Policy',html:`
-<p class="upd">Last updated: 23 November 2026</p>
+<p class="upd">Last updated: 28 November 2026</p>
 <p>Expeniq is a simple, offline personal money tracker made by <b>Rizon Studio</b>. This page explains in plain words what the app does and what happens to your data.</p>
 <h4>1. Short summary</h4>
 <ul><li>Expeniq does <b>not collect, upload, sell or share</b> your data.</li><li>Everything you enter stays <b>only on your own device</b>.</li><li>No account, no sign-up, no ads, no tracking. After the first load it works without an internet connection.</li></ul>
@@ -489,9 +683,9 @@ en:{title:'🔒 Privacy Policy',close:'Close',link:'🔒 Privacy Policy',html:`
 <h4>5. How the PIN works</h4>
 <p>The 4-digit PIN and security answer only lock the app screen on your device. They are a convenience lock, not strong encryption. The stored data itself is not encrypted, so anyone who can unlock your phone or access the app's storage may be able to read it. Please also use your phone's own screen lock. If you forget the PIN, you can reset it with your security answer. If you also forget the answer, the only way to continue is to clear the app's data, which deletes everything.</p>
 <h4>6. How the main features work</h4>
-<ul><li><b>Daily:</b> add income and expenses with a category and payment method (cash, UPI, debit card, credit card). ATM withdrawals and cash deposits only move money between cash and your bank; they are not counted as income or expense.</li><li><b>Banks:</b> balances you type for your bank accounts, wallets and other accounts.</li><li><b>Loans / Pending:</b> loans, EMIs, credit card dues and money you are to receive. Mark them settled to remove them from your net balance.</li><li><b>Report:</b> monthly summary and 6-month chart, calculated on your device.</li><li><b>Languages:</b> the app can be shown in several languages. Your language choice is saved only on your device.</li></ul>
+<ul><li><b>Home:</b> add income and expenses with a category and payment method (cash, UPI, debit card, credit card). ATM withdrawals, and cash deposits made from cash in hand, only move money between cash and your bank. These moves are not counted as income or expense. A cash deposit marked as "Other money" (new money from outside) adds to your bank balance and net balance without reducing cash in hand, and is counted as income. Correcting a cash or bank balance with the pencil button adds a "Balance Correction" entry that is not counted as income or expense.</li><li><b>Banks:</b> balances you type for your bank accounts, wallets and other accounts.</li><li><b>Loans / Pending:</b> loans, EMIs, credit card dues and money you are to receive. Mark them settled to remove them from your net balance.</li><li><b>Report:</b> monthly summary and 6-month chart, calculated on your device.</li><li><b>Languages:</b> the app can be shown in several languages. Your language choice is saved only on your device.</li></ul>
 <h4>7. Backup, Export and Import</h4>
-<p>Export creates a file (.json) with all your data, and CSV export creates a spreadsheet of your transactions. These files are <b>not encrypted</b>. When you share a file (Drive, WhatsApp, email), it goes only where you choose, so keep it somewhere safe. Import replaces the current data with the backup after you confirm.</p>
+<p>Export creates a text file (.txt) with all your data, CSV export creates a spreadsheet of your transactions, and PDF report creates a readable report of the month you choose. These files are <b>not encrypted</b>. When you share a file (Drive, WhatsApp, email), it goes only where you choose, so keep it somewhere safe. Import replaces the current data with the backup after you confirm.</p>
 <h4>8. Reminders and offline use</h4>
 <p>Due-date reminders are local notifications created on your device when you open the app, and only if you allow notifications. Nothing is sent from a server. After the first load, the app saves its own files on your device so it can work without internet.</p>
 <h4>9. Losing data</h4>
@@ -523,23 +717,40 @@ function refreshPrivacyLinks(){
 function applyLanguage(){
  const t=texts[lang]||texts.en,g=id=>document.getElementById(id);
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';applyI18n();renderLoginTexts();
- g('lblNetBalance').innerText=t.netBal;g('lblIncome').innerText=t.income;g('lblExpense').innerText=t.expense;
+ g('lblNetBalance').innerText=t.netBal;
  g('lblTxnTitle').innerText=t.txnTitle;g('lblBankTitle').innerText=t.bankTitle;g('lblLoanTitle').innerText=t.loanTitle;g('lblRecTitle').innerText=t.recTitle;
  g('btnAddTxn').innerText=editIdx!==null?"✏️ "+Tx("Update Transaction"):t.addTxn;
  g('btnAddBank').innerText=t.addBank;g('btnAddLoan').innerText=t.addLoan;g('btnAddRec').innerText=t.addRec;
  refreshPrivacyLinks();g('btnCopyBackup').innerText=m('btnCopy');g('btnRestoreText').innerText=m('btnRestore');g('importText').placeholder=m('pastePH');
  updateAccLabel();g('optInc').innerText=t.incOpt;g('optExp').innerText=t.expOpt;
- g('tabBtnTxn').innerText=t.tabTxn;g('tabBtnBank').innerText=t.tabBank;g('tabBtnLoan').innerText=t.tabLoan;g('tabBtnRec').innerText=t.tabRec;
+ g('tabBtnTxn').innerText='🏠 '+Tx('Home');g('tabBtnBank').innerText=t.tabBank;g('tabBtnLoan').innerText=t.tabLoan;g('tabBtnRec').innerText=t.tabRec;
+ g('tabBtnRep').innerText='📊 '+Tx('Report');
+ styleTabs();
  updateLoanForm();
  g('btnAtm').innerText='🏧 '+L('atmOut');g('btnDep').innerText='🏦 '+L('cashIn');
 }
 function changeLanguage(){lang=document.getElementById('langSelect').value;localStorage.setItem('co_lang',lang);applyLanguage();render();}
 function toggleSound(){soundEnabled=!soundEnabled;localStorage.setItem('co_sound',soundEnabled);document.getElementById('soundBtn').innerText=soundEnabled?'🔊':'🔇';}
-function playBeep(){
+/* one shared audio context: creating a new one for every sound can run into browser limits */
+let audioCtx=null;
+function playTone(freq,vol,dur){
  if(!soundEnabled)return;
- try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
- o.connect(g);g.connect(c.destination);o.frequency.value=600;g.gain.setValueAtTime(.1,c.currentTime);o.start();o.stop(c.currentTime+.1);}catch(e){}
+ try{
+  if(!audioCtx||audioCtx.state==='closed')audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  const c=audioCtx;if(c.state!=='running')c.resume().catch(()=>{});
+  const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
+  o.connect(g);g.connect(c.destination);o.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.start(t);o.stop(t+dur);
+ }catch(e){}
 }
+function playBeep(){playTone(600,.1,.1);}
+function playSelect(){playTone(1200,.05,.04);}
+/* soft tick when a different selection box is tapped (capture phase: runs before the boxes are redrawn) */
+document.addEventListener('click',e=>{
+ const chip=e.target.closest&&e.target.closest('.chip');
+ if(chip&&!chip.classList.contains('chip-new')&&!chip.classList.contains('sel'))playSelect();
+},true);
 
 const LBL={
 en:{atmOut:'ATM Withdrawal',cashIn:'Cash Deposit',atmOutSub:'Money moves from your bank to cash in hand. It is not counted as an expense.',cashInSub:'Money moves from cash in hand to your bank. It is not counted as income.',needBankAtm:'First add your bank in the Banks tab.',pickBankFirst:'Please choose a bank.',amountPH:'Amount',dueWord:'Due',addCredit:'Add Credit Card',payBillFrom:'Pay card bill from',badBillAmt:'Enter an amount up to the due ({due}).',noCardNo:'Please enter only a name. Never enter a card number.',creditNote:'Enter only a card name and the amount you owe. Do not enter card numbers or dates.',creditLbl:'Credit card',payBill:'Pay bill',noDue:'This card has no due amount.',editCardTitle:'Edit credit card',cardNamePH:'Card name (e.g. HDFC Credit Card)',refundTooMuch:'A refund cannot be more than the due ({due}).',noEditBill:'This entry cannot be edited. Delete it and add again.',pickBank:'Which bank?',viaBank:'via bank',needBank:'To pay by UPI or Card, first add your bank in the Banks tab.',confirmBtn:'Confirm',upiHint:'Paying through your bank using UPI? Choose that bank instead. Use UPI only for a wallet balance such as GPay or Paytm.',clamped:'Balance of "{name}" was set to 0 because that money was already spent.',negBlock:'Not enough balance in "{name}" (available {bal}). Add income first, or fix the balance with the ✏️ button.',negDel:'Cannot delete: "{name}" balance would go below zero (available {bal}).',badNeg:'Balance cannot be negative.',needAcc:'To choose UPI / Card / Net Banking, first select a bank, wallet or card account above. Cash payments have no method.',addNew:'Add new',noAcc:'Not counted (other)',payFrom:'Payment From',recvIn:'Received In',cash:'Cash',method:'Method (optional)',sumDaily:"Today",sumBank:'Total Bank Balance',cashInHand:'Cash in hand',sumLoan:'Total Remaining Loan',sumRec:'Total Pending to Receive',deleted:'Deleted account',editTitle:'Edit Balance',editCashTitle:'Edit Cash Balance',lblName:'Account Name',lblBal:'Balance',save:'Save',cancel:'Cancel',badNum:'Please enter a valid amount!',badName:'Please enter a name!',delBank:'Delete "{name}"? Its balance ({bal}) will be removed from your total. {n} past transaction(s) stay in your history.'},
@@ -660,8 +871,44 @@ const UI={
 [`Please provide a security answer!`]:[`ഒരു സുരക്ഷാ ഉത്തരം നൽകുക!`,`कृपया सुरक्षा उत्तर दें!`,`பாதுகாப்பு பதிலை வழங்கவும்!`,`يرجى إدخال إجابة الأمان!`,`¡Escribe una respuesta de seguridad!`,`Veuillez saisir une réponse de sécurité !`,`Bitte gib eine Sicherheitsantwort ein!`],
 [`Setup completed successfully!`]:[`സെറ്റപ്പ് വിജയകരമായി പൂർത്തിയായി!`,`सेटअप सफलतापूर्वक पूरा हुआ!`,`அமைப்பு வெற்றிகரமாக முடிந்தது!`,`اكتمل الإعداد بنجاح!`,`¡Configuración completada!`,`Configuration terminée !`,`Einrichtung abgeschlossen!`],
 [`Too many wrong attempts. Try again in {m} min.`]:[`കൂടുതൽ തെറ്റായ ശ്രമങ്ങൾ. {m} മിനിറ്റ് കഴിഞ്ഞ് ശ്രമിക്കുക.`,`बहुत ज़्यादा गलत प्रयास। {m} मिनट बाद फिर कोशिश करें।`,`அதிக தவறான முயற்சிகள். {m} நிமிடம் கழித்து முயற்சிக்கவும்.`,`محاولات خاطئة كثيرة. حاول مرة أخرى بعد {m} دقيقة.`,`Demasiados intentos fallidos. Inténtalo de nuevo en {m} min.`,`Trop de tentatives échouées. Réessayez dans {m} min.`,`Zu viele Fehlversuche. Versuche es in {m} Min. erneut.`],
+[`Not possible: the due on "{name}" would go below zero. First delete the related bill payment, or correct the card due.`]:[`ചെയ്യാൻ പറ്റില്ല: "{name}" കാർഡിലെ അടയ്ക്കാനുള്ള തുക പൂജ്യത്തിൽ താഴെയാകും. ആദ്യം ബന്ധപ്പെട്ട ബിൽ അടവ് ഡിലീറ്റ് ചെയ്യുക, അല്ലെങ്കിൽ കാർഡിലെ തുക തിരുത്തുക.`,`संभव नहीं: "{name}" की बकाया राशि शून्य से नीचे चली जाएगी। पहले संबंधित बिल भुगतान हटाएँ, या कार्ड की बकाया राशि सुधारें।`,`செய்ய முடியாது: "{name}" கார்டின் நிலுவைத் தொகை பூஜ்ஜியத்திற்குக் கீழே செல்லும். முதலில் தொடர்புடைய பில் கட்டணத்தை நீக்கவும், அல்லது கார்டின் நிலுவைத் தொகையைத் திருத்தவும்.`,`غير ممكن: سيصبح المبلغ المستحق على "{name}" أقل من الصفر. احذف أولاً دفعة الفاتورة المرتبطة، أو صحّح المبلغ المستحق على البطاقة.`,`No es posible: la deuda de "{name}" quedaría por debajo de cero. Primero elimina el pago de factura relacionado o corrige la deuda de la tarjeta.`,`Impossible : le montant dû sur "{name}" passerait sous zéro. Supprimez d'abord le paiement de facture associé ou corrigez le montant dû de la carte.`,`Nicht möglich: Der offene Betrag von "{name}" würde unter null fallen. Löschen Sie zuerst die zugehörige Rechnungszahlung oder korrigieren Sie den offenen Betrag der Karte.`],
+[`Other money`]:[`വേറെ പണം`,`अन्य पैसा`,`வேறு பணம்`,`أموال أخرى`,`Otro dinero`,`Autre argent`,`Anderes Geld`],
+[`Not recorded yet`]:[`രേഖപ്പെടുത്താത്തത്`,`अभी दर्ज नहीं`,`இன்னும் பதிவு செய்யாதது`,`غير مسجلة بعد`,`Aún sin registrar`,`Pas encore enregistré`,`Noch nicht erfasst`],
+[`Not saved! Take a backup before closing the app.`]:[`സേവ് ആയില്ല! ആപ്പ് അടയ്ക്കുന്നതിന് മുമ്പ് ബാക്കപ്പ് എടുക്കുക.`,`सेव नहीं हुआ! ऐप बंद करने से पहले बैकअप लें।`,`சேமிக்கப்படவில்லை! செயலியை மூடும் முன் காப்புப்பிரதி எடுக்கவும்.`,`لم يتم الحفظ! خذ نسخة احتياطية قبل إغلاق التطبيق.`,`¡No se guardó! Haz una copia de seguridad antes de cerrar la app.`,`Non enregistré ! Faites une sauvegarde avant de fermer l’application.`,`Nicht gespeichert! Erstellen Sie ein Backup, bevor Sie die App schließen.`],
+[`Take backup`]:[`ബാക്കപ്പ് എടുക്കുക`,`बैकअप लें`,`காப்புப்பிரதி எடு`,`خذ نسخة احتياطية`,`Hacer copia`,`Sauvegarder`,`Backup erstellen`],
+[`Show more`]:[`കൂടുതൽ കാണുക`,`और दिखाएँ`,`மேலும் காட்டு`,`عرض المزيد`,`Ver más`,`Voir plus`,`Mehr anzeigen`],
+[`Date`]:[`തീയതി`,`तारीख`,`தேதி`,`التاريخ`,`Fecha`,`Date`,`Datum`],
+[`The date cannot be in the future.`]:[`ഭാവിയിലെ തീയതി പറ്റില്ല.`,`भविष्य की तारीख नहीं हो सकती।`,`எதிர்காலத் தேதி அனுமதிக்கப்படாது.`,`لا يمكن أن يكون التاريخ في المستقبل.`,`La fecha no puede ser futura.`,`La date ne peut pas être dans le futur.`,`Das Datum darf nicht in der Zukunft liegen.`],
+[`All`]:[`എല്ലാം`,`सभी`,`அனைத்தும்`,`الكل`,`Todo`,`Tout`,`Alle`],
+[`Settings`]:[`ക്രമീകരണങ്ങൾ`,`सेटिंग्स`,`அமைப்புகள்`,`الإعدادات`,`Ajustes`,`Paramètres`,`Einstellungen`],
+[`Language`]:[`ഭാഷ`,`भाषा`,`மொழி`,`اللغة`,`Idioma`,`Langue`,`Sprache`],
+[`Currency`]:[`കറൻസി`,`मुद्रा`,`நாணயம்`,`العملة`,`Moneda`,`Devise`,`Währung`],
+[`Sound`]:[`ശബ്ദം`,`ध्वनि`,`ஒலி`,`الصوت`,`Sonido`,`Son`,`Ton`],
+[`PDF Report`]:[`PDF റിപ്പോർട്ട്`,`PDF रिपोर्ट`,`PDF அறிக்கை`,`تقرير PDF`,`Informe PDF`,`Rapport PDF`,`PDF-Bericht`],
+[`Income minus expense`]:[`വരവ് − ചെലവ്`,`आय − खर्च`,`வரவு − செலவு`,`الدخل − المصروف`,`Ingresos − gastos`,`Revenus − dépenses`,`Einnahmen − Ausgaben`],
+[`Expense by category`]:[`വിഭാഗം തിരിച്ചുള്ള ചെലവ്`,`श्रेणी अनुसार खर्च`,`வகை வாரியான செலவு`,`المصروف حسب الفئة`,`Gastos por categoría`,`Dépenses par catégorie`,`Ausgaben nach Kategorie`],
+[`Transactions`]:[`ഇടപാടുകൾ`,`लेन-देन`,`பரிவர்த்தனைகள்`,`المعاملات`,`Transacciones`,`Transactions`,`Transaktionen`],
+[`No transactions this month.`]:[`ഈ മാസം ഇടപാടുകളില്ല.`,`इस महीने कोई लेन-देन नहीं।`,`இந்த மாதம் பரிவர்த்தனைகள் இல்லை.`,`لا توجد معاملات هذا الشهر.`,`No hay transacciones este mes.`,`Aucune transaction ce mois-ci.`,`Keine Transaktionen in diesem Monat.`],
+[`Transfer (not in totals)`]:[`ട്രാൻസ്ഫർ (ടോട്ടലിൽ ഇല്ല)`,`ट्रांसफ़र (कुल में नहीं)`,`பரிமாற்றம் (மொத்தத்தில் இல்லை)`,`تحويل (غير محتسب)`,`Transferencia (no suma)`,`Virement (hors totaux)`,`Umbuchung (nicht in Summen)`],
+[`PDF shared. Check that it was saved.`]:[`PDF ഷെയർ ചെയ്തു. സേവ് ആയോ എന്ന് നോക്കുക.`,`PDF साझा किया गया। जाँचें कि वह सेव हुआ।`,`PDF பகிரப்பட்டது. சேமிக்கப்பட்டதா எனச் சரிபார்க்கவும்.`,`تمت مشاركة PDF. تأكد من حفظه.`,`PDF compartido. Comprueba que se haya guardado.`,`PDF partagé. Vérifiez qu’il est enregistré.`,`PDF geteilt. Prüfen Sie, ob es gespeichert wurde.`],
+[`PDF download started. Check your Downloads folder.`]:[`PDF ഡൗൺലോഡ് തുടങ്ങി. Downloads ഫോൾഡർ നോക്കുക.`,`PDF डाउनलोड शुरू हुआ। Downloads फ़ोल्डर देखें।`,`PDF பதிவிறக்கம் தொடங்கியது. Downloads கோப்புறையைப் பார்க்கவும்.`,`بدأ تنزيل PDF. تحقق من مجلد التنزيلات.`,`Descarga del PDF iniciada. Revisa la carpeta Descargas.`,`Téléchargement du PDF lancé. Vérifiez le dossier Téléchargements.`,`PDF-Download gestartet. Prüfen Sie den Download-Ordner.`],
+[`New money from outside. It is counted as income.`]:[`പുറത്തു നിന്ന് കിട്ടിയ പുതിയ പണം. വരവായി ചേരും.`,`बाहर से आया नया पैसा। यह आय में गिना जाएगा।`,`வெளியிலிருந்து வந்த புதிய பணம். இது வருமானமாகக் கணக்கிடப்படும்.`,`أموال جديدة من الخارج. تُحتسب ضمن الدخل.`,`Dinero nuevo de fuera. Cuenta como ingreso.`,`Nouvel argent venu de l’extérieur. Il est compté comme revenu.`,`Neues Geld von außen. Es zählt als Einnahme.`],
+[`Balance Correction`]:[`ബാലൻസ് തിരുത്തൽ`,`बैलेंस सुधार`,`இருப்புத் திருத்தம்`,`تصحيح الرصيد`,`Corrección de saldo`,`Correction de solde`,`Saldokorrektur`],
+[`Not in totals`]:[`ടോട്ടലിൽ ഇല്ല`,`कुल में नहीं`,`மொத்தத்தில் இல்லை`,`غير محسوب في الإجماليات`,`No incluido en totales`,`Hors totaux`,`Nicht in Summen`],
+[`After deleting, the "{name}" balance will be {bal}.`]:[`ഡിലീറ്റ് ചെയ്താൽ "{name}" ബാലൻസ് {bal} ആകും.`,`हटाने के बाद "{name}" का बैलेंस {bal} हो जाएगा।`,`நீக்கிய பிறகு "{name}" இருப்பு {bal} ஆகும்.`,`بعد الحذف سيصبح رصيد "{name}" {bal}.`,`Al eliminar, el saldo de "{name}" quedará en {bal}.`,`Après suppression, le solde de "{name}" sera de {bal}.`,`Nach dem Löschen beträgt der Saldo von "{name}" {bal}.`],
+[`After deleting, the due on card "{name}" will be {bal} (paid extra).`]:[`ഡിലീറ്റ് ചെയ്താൽ "{name}" കാർഡിലെ ബാക്കി {bal} ആകും (അധികം അടച്ചത്).`,`हटाने के बाद कार्ड "{name}" का बकाया {bal} हो जाएगा (अधिक भुगतान)।`,`நீக்கிய பிறகு "{name}" கார்டு நிலுவை {bal} ஆகும் (அதிகமாகச் செலுத்தியது).`,`بعد الحذف سيصبح المستحق على البطاقة "{name}" {bal} (مدفوع بالزيادة).`,`Al eliminar, la deuda de la tarjeta "{name}" quedará en {bal} (pagado de más).`,`Après suppression, le montant dû sur la carte "{name}" sera de {bal} (trop payé).`,`Nach dem Löschen beträgt der offene Betrag der Karte "{name}" {bal} (zu viel bezahlt).`],
+[`Where is the money from?`]:[`പണം എവിടെ നിന്ന്?`,`पैसा कहाँ से आया?`,`பணம் எங்கிருந்து?`,`من أين المال؟`,`¿De dónde viene el dinero?`,`D’où vient l’argent ?`,`Woher kommt das Geld?`],
+[`Deposit to which bank?`]:[`ഏത് ബാങ്കിലേക്ക്?`,`किस बैंक में जमा करें?`,`எந்த வங்கியில் செலுத்த?`,`في أي بنك تودع؟`,`¿En qué banco depositar?`,`Dans quelle banque déposer ?`,`Auf welche Bank einzahlen?`],
+[`Withdraw from which bank?`]:[`ഏത് ബാങ്കിൽ നിന്ന്?`,`किस बैंक से निकालें?`,`எந்த வங்கியிலிருந்து எடுக்க?`,`من أي بنك تسحب؟`,`¿De qué banco retirar?`,`De quelle banque retirer ?`,`Von welcher Bank abheben?`],
+[`Home`]:[`ഹോം`,`होम`,`முகப்பு`,`الرئيسية`,`Inicio`,`Accueil`,`Start`],
+[`This month`]:[`ഈ മാസം`,`इस महीने`,`இந்த மாதம்`,`هذا الشهر`,`Este mes`,`Ce mois-ci`,`Dieser Monat`],
+[`No income or expense this month`]:[`ഈ മാസം വരവോ ചെലവോ ഇല്ല`,`इस महीने कोई आय या खर्च नहीं`,`இந்த மாதம் வரவோ செலவோ இல்லை`,`لا دخل ولا مصروفات هذا الشهر`,`Sin ingresos ni gastos este mes`,`Aucun revenu ni dépense ce mois-ci`,`Diesen Monat keine Einnahmen oder Ausgaben`],
+[`{p}% of income spent`]:[`വരവിന്റെ {p}% ചെലവായി`,`आय का {p}% खर्च हुआ`,`வருமானத்தில் {p}% செலவானது`,`أُنفق {p}% من الدخل`,`{p}% de los ingresos gastado`,`{p} % des revenus dépensés`,`{p}% der Einnahmen ausgegeben`],
+[`Spending is more than income`]:[`ചെലവ് വരവിനേക്കാൾ കൂടി`,`खर्च आय से ज़्यादा है`,`செலவு வருமானத்தை விட அதிகம்`,`المصروفات أكثر من الدخل`,`Los gastos superan los ingresos`,`Les dépenses dépassent les revenus`,`Ausgaben übersteigen die Einnahmen`],
+[`Income added: {amt}`]:[`വരവ് ചേർത്തു: {amt}`,`आय जोड़ी गई: {amt}`,`வரவு சேர்க்கப்பட்டது: {amt}`,`تمت إضافة دخل: {amt}`,`Ingreso añadido: {amt}`,`Revenu ajouté : {amt}`,`Einnahme hinzugefügt: {amt}`],
+[`Expense added: {amt}`]:[`ചെലവ് ചേർത്തു: {amt}`,`खर्च जोड़ा गया: {amt}`,`செலவு சேர்க்கப்பட்டது: {amt}`,`تمت إضافة مصروف: {amt}`,`Gasto añadido: {amt}`,`Dépense ajoutée : {amt}`,`Ausgabe hinzugefügt: {amt}`],
+[`Entry updated`]:[`എൻട്രി പുതുക്കി`,`एंट्री अपडेट हुई`,`பதிவு புதுப்பிக்கப்பட்டது`,`تم تحديث القيد`,`Registro actualizado`,`Écriture mise à jour`,`Eintrag aktualisiert`],
 [`← Back`]:[`← തിരികെ`,`← वापस`,`← பின்செல்`,`← رجوع`,`← Volver`,`← Retour`,`← Zurück`],
-[`Not possible: the due on "{name}" would go below zero. First delete the related bill payment, or correct the card due.`]:[`ചെയ്യാൻ പറ്റില്ല: "{name}" കാർഡിലെ അടയ്ക്കാനുള്ള തുക പൂജ്യത്തിൽ താഴെയാകും. ആദ്യം ബന്ധപ്പെട്ട ബിൽ അടവ് ഡിലീറ്റ് ചെയ്യുക, അല്ലെങ്കിൽ കാർഡിലെ തുക തിരുത്തുക.`,`संभव नहीं: "{name}" की बकाया राशि शून्य से कम हो जाएगी। पहले संबंधित बिल भुगतान हटाएँ, या कार्ड की बकाया राशि सही करें।`,`முடியாது: "{name}" கார்டின் செலுத்த வேண்டிய தொகை பூஜ்யத்திற்குக் கீழே செல்லும். முதலில் தொடர்புடைய பில் செலுத்தலை நீக்கவும், அல்லது கார்டு நிலுவையைத் திருத்தவும்.`,`غير ممكن: المبلغ المستحق على "{name}" سينخفض إلى أقل من الصفر. احذف أولاً دفعة الفاتورة المرتبطة أو صحّح المبلغ المستحق على البطاقة.`,`No es posible: la deuda de "{name}" quedaría por debajo de cero. Primero elimina el pago de factura relacionado o corrige la deuda de la tarjeta.`,`Impossible : le solde dû de "{name}" passerait sous zéro. Supprimez d'abord le paiement de facture associé ou corrigez le solde de la carte.`,`Nicht möglich: der Betrag bei "{name}" würde unter null fallen. Lösche zuerst die zugehörige Rechnungszahlung oder korrigiere den Kartenbetrag.`],
 [`Wrong PIN! Try again.`]:[`തെറ്റായ PIN! വീണ്ടും ശ്രമിക്കുക.`,`गलत PIN! फिर कोशिश करें।`,`தவறான PIN! மீண்டும் முயற்சிக்கவும்.`,`PIN خاطئ! حاول مرة أخرى.`,`¡PIN incorrecto! Inténtalo de nuevo.`,`PIN incorrect ! Réessayez.`,`Falsche PIN! Versuche es erneut.`],
 [`Please enter a valid amount!`]:[`ശരിയായ തുക നൽകുക!`,`कृपया सही राशि दर्ज करें!`,`சரியான தொகையை உள்ளிடவும்!`,`أدخل مبلغاً صحيحاً!`,`¡Ingresa un monto válido!`,`Entrez un montant valide !`,`Bitte gültigen Betrag eingeben!`],
 [`Please enter Bank or Account Name!`]:[`ബാങ്ക് / അക്കൗണ്ട് പേര് നൽകുക!`,`कृपया बैंक या खाते का नाम दर्ज करें!`,`வங்கி அல்லது கணக்கு பெயரை உள்ளிடவும்!`,`أدخل اسم البنك أو الحساب!`,`¡Ingresa el nombre del banco o cuenta!`,`Entrez le nom de la banque ou du compte !`,`Bitte Bank- oder Kontonamen eingeben!`],
@@ -721,7 +968,7 @@ function trKey(s){
 }
 function hasKey(s){if(UI[s])return true;const mm=_EMO.exec(s);return !!(mm&&UI[mm[2]]);}
 function Tx(s,v){let r=trKey(s);if(v)for(const k in v)r=r.split('{'+k+'}').join(v[k]);return r;}
-const CATK={General:'General',Fitness:'Fitness & Gym',Clothing:'Clothing',Beauty:'Beauty & Salon',Pets:'Pets',Home:'Home & Repairs',Savings:'Savings & Investment',Subscriptions:'Subscriptions',Travel:'Travel & Fuel',Hospital:'Hospital',Medical:'Medical',Education:'Education',Recharge:'Mobile & Internet',Entertainment:'Entertainment',Insurance:'Insurance',Gifts:'Gifts & Donations',Food:'Food & Dining',Grocery:'Grocery',Bills:'Bills & Utilities',Shopping:'Shopping',Rent:'Rent',Salary:'Salary',Loan:'Loan Payment',Received:'Money Received',Other:'Other','ATM Withdrawal':'ATM Withdrawal','Cash Deposit':'Cash Deposit','Card Bill':'Card Bill'};
+const CATK={General:'General',Fitness:'Fitness & Gym',Clothing:'Clothing',Beauty:'Beauty & Salon',Pets:'Pets',Home:'Home & Repairs',Savings:'Savings & Investment',Subscriptions:'Subscriptions',Travel:'Travel & Fuel',Hospital:'Hospital',Medical:'Medical',Education:'Education',Recharge:'Mobile & Internet',Entertainment:'Entertainment',Insurance:'Insurance',Gifts:'Gifts & Donations',Food:'Food & Dining',Grocery:'Grocery',Bills:'Bills & Utilities',Shopping:'Shopping',Rent:'Rent',Salary:'Salary',Loan:'Loan Payment',Received:'Money Received',Other:'Other','ATM Withdrawal':'ATM Withdrawal','Cash Deposit':'Cash Deposit','Card Bill':'Card Bill','Balance Correction':'Balance Correction'};
 const catName=c=>((lang!=='en'||c==='Travel'||c==='Recharge'||c==='Gifts'||c==='Fitness'||c==='Beauty'||c==='Home'||c==='Savings')&&CATK[c])?Tx(CATK[c]):c;
 const modeName=md=>(md==='Debit Card'||md==='Card')?Tx(md):md;
 /* tag static text / placeholders / titles once, so they can be re-translated whenever the language changes */
@@ -754,6 +1001,7 @@ const bIcon=b=>TYPE_ICON[b.type]||'🏦';
 /* add (sign=1) or undo (sign=-1) a transaction's effect on its bank account. Cash is derived, so nothing to do for it. */
 const looksLikeCardNo=v=>(String(v).match(/\d/g)||[]).length>=8;
 const creditOf=id=>(typeof id==='string'&&id.indexOf('c:')===0)?(db.loans.find(l=>'c:'+l.id===id&&l.kind==='credit'&&!l.done)||null):null;
+const money=n=>Number(n).toLocaleString(currency==='₹'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const creditDelta=t=>(t.type==='expense'?t.amount:-t.amount);
 function applyEffect(t,sign){
  if(!t||isBI(t)||isNone(t))return;
@@ -800,7 +1048,9 @@ function balClose(ok){
  if(!ok){g('balModal').style.display='none';balTarget=null;return;}
  const v=parseFloat(g('balValue').value);
  if(isNaN(v)){showFieldError('balErr',L('badNum'));return;}
- if(v<0){showFieldError('balErr',L('badNeg'));return;}
+ /* a negative balance may stay as it is (e.g. when only renaming), but cannot be typed as a new value */
+ const curVal=(typeof balTarget==='string'&&balTarget.indexOf('c:')===0)?(db.loans[parseInt(balTarget.slice(2),10)]||{}).amount:BI[balTarget]?calcTotals()[balTarget]:(db.banks[balTarget]||{}).bal;
+ if(v<0&&r2(v)!==r2(curVal)){showFieldError('balErr',L('badNeg'));return;}
  if(typeof balTarget==='string'&&balTarget.indexOf('c:')===0){
   const cl=db.loans[parseInt(balTarget.slice(2),10)];
   const nm=g('balName').value.trim();
@@ -809,23 +1059,47 @@ function balClose(ok){
   if(cl){cl.name=nm;cl.amount=r2(v);}
   g('balModal').style.display='none';balTarget=null;saveData();return;
  }
+ let acc,diff;
  if(BI[balTarget]){
-  const k=BI[balTarget].k,txnPart=calcTotals()[balTarget]-(db[k]||0);
-  db[k]=r2(v-txnPart);
+  acc=balTarget;diff=r2(v-calcTotals()[balTarget]);
  }else{
   const name=g('balName').value.trim();
   if(!name){showFieldError('balErr',L('badName'));return;}
   const b=db.banks[balTarget];if(!b){g('balModal').style.display='none';return;}
-  b.name=name;b.bal=r2(v);
+  b.name=name;acc=b.id;diff=r2(v-b.bal);
  }
+ if(diff){const t=adjEntry(acc,diff,new Date());db.txns.push(t);applyEffect(t,1);}
  g('balModal').style.display='none';balTarget=null;saveData();
 }
 function updateAccLabel(){
  const g=id=>document.getElementById(id);
  g('txnType').className=g('txnType').value==='income'?'t-income':'t-expense';
  g('lblAcc').innerText=g('txnType').value==='income'?L('recvIn'):L('payFrom');
+ syncType();
+}
+function syncType(){
+ const v=document.getElementById('txnType').value;
+ [['typeInc','optInc','income'],['typeExp','optExp','expense']].forEach(r=>{const b=document.getElementById(r[0]);b.textContent=document.getElementById(r[1]).textContent;b.setAttribute('aria-pressed',String(v===r[2]));});
+}
+function pickType(v){
+ const el=document.getElementById('txnType');if(el.value===v)return;
+ el.value=v;updateAccLabel();playSelect();
 }
 const txDelta=t=>(t.type==='income'?t.amount:-t.amount);
+const fmtDT=d=>d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const isAdj=t=>String(t.ref||'').startsWith('adj:');
+/* a list entry for a corrected balance. xfer:true keeps it out of income and expense */
+function adjEntry(acc,diff,d){return{category:'Balance Correction',desc:accDisplay(acc),amount:Math.abs(diff),type:diff>0?'income':'expense',acc,mode:'',date:fmtDT(d),ts:d.getTime(),ref:'adj:'+genId(),xfer:true};}
+/* older versions kept a cash correction hidden in cashOpen: show it in the list so it can be deleted */
+function migrateCashOpen(){
+ const v=r2(db.cashOpen||0);if(!v){db.cashOpen=0;return false;}
+ const times=db.txns.map(t=>tDate(t).getTime());
+ db.txns.unshift(adjEntry('cash',v,new Date(times.length?times.reduce((a,b)=>Math.min(a,b))-1000:Date.now())));
+ db.cashOpen=0;return true;
+}
+/* signed amount for balances; negative values are shown in red */
+const signed=n=>(r2(n)<0?'\u2212':'')+currency+money(Math.abs(r2(n)));
+const balHtml=n=>r2(n)<0?'<span class="neg">'+signed(n)+'</span>':signed(n);
 function accBalOf(id){return BI[id]?calcTotals()[id]:(db.banks.find(b=>b.id===id)||{}).bal;}
 function accDisplay(id){if(BI[id])return biName(id);const cc=db.loans.find(l=>'c:'+l.id===id);if(cc)return cc.name;return (db.banks.find(b=>b.id===id)||{}).name||'';}
 /* ops = [[accountId, delta], ...]. Returns the first account that would be pushed below zero, else null. */
@@ -848,21 +1122,12 @@ function cardCheck(ops){
   const c=creditOf(a);if(!c)continue;
   const nd=r2(c.amount-sum[a]);
   if(nd<0&&nd<c.amount){
-   return Tx('Not possible: the due on "{name}" would go below zero. First delete the related bill payment, or correct the card due.',{name:c.name});
+   const msg=Tx('Not possible: the due on "{name}" would go below zero. First delete the related bill payment, or correct the card due.');
+   return msg.replace('{name}',c.name);
   }
  }
  return null;
 }
-let lastFixed=[];
-/* No balance may ever be below zero: raise any negative one back to 0 */
-function fixNeg(){
- const names=[],T=calcTotals();
- ['cash'].forEach(id=>{const v=T[id];if(r2(v)<0){const k=BI[id].k;db[k]=r2((db[k]||0)-v);names.push(biName(id));}});
- db.banks.forEach(b=>{if(r2(b.bal)<0){b.bal=0;names.push(b.name);}});
- db.loans.forEach(l=>{if(l.kind==='credit'&&r2(l.amount)<0){l.amount=0;names.push(l.name);}});
- lastFixed=names;return names;
-}
-function fixedMsg(){return L('clamped').replace('{name}',lastFixed.join(', '));}
 function availFor(accId,o){
  let bal=accBalOf(accId);if(bal===undefined)return undefined;
  if(o&&(o.acc||'cash')===accId)bal-=txDelta(o);
@@ -873,11 +1138,11 @@ function editTxnApply(o,vals){
  applyEffect(o,-1);
  Object.assign(o,vals);applyEffect(o,1);
 }
-function negMsg(key,bad){return L(key).replace('{name}',bad.name).replace('{bal}',currency+bad.bal.toFixed(2));}
+function negMsg(key,bad){return L(key).replace('{name}',bad.name).replace('{bal}',currency+money(bad.bal));}
 function chipsHtml(cur,o){
  o=o||{};
  const mode=o.mode||'',modeOn=!!o.methods&&(mode==='UPI'||mode==='Card'||mode==='Debit Card');
- const f=n=>(n<0?'\u2212':'')+currency+Math.abs(n).toFixed(2),T=calcTotals();
+ const f=n=>(n<0?'\u2212':'')+currency+money(Math.abs(n)),T=calcTotals();
  const chip=(id,cls,icon,name,sub,sel)=>'<button type="button" class="chip '+cls+(sel?' sel':'')+'" data-id="'+esc(id)+'"><span>'+icon+' '+esc(name)+'</span><small>'+esc(sub)+'</small></button>';
  let html='';
  if(o.cash!==false)html+=chip('cash','ct-cash','💵',biName('cash'),f(T.cash),cur==='cash');
@@ -898,14 +1163,27 @@ let cashFlow=null;
 function openCash(dir){
  if(!db.banks.length){showFieldError('txnError',L('needBankAtm'),false,5000);return;}
  const g=id=>document.getElementById(id);
- cashFlow={dir,acc:db.banks.length===1?db.banks[0].id:''};
+ cashFlow={dir,from:'cash',acc:db.banks.length===1?db.banks[0].id:''};
  g('cashTitle').innerText=dir==='out'?'🏧 '+L('atmOut'):'🏦 '+L('cashIn');
- g('cashSub').innerText=dir==='out'?L('atmOutSub'):L('cashInSub');
+ g('cashSub').innerText=dir==='out'?L('atmOutSub'):L('cashInSub');g('cashSub').className='cash-note';
+ g('cashStepFrom').style.display=dir==='in'?'flex':'none';
+ g('cashBankHead').innerText=Tx(dir==='out'?'Withdraw from which bank?':'Deposit to which bank?');
  g('cashCancel').innerText=L('cancel');g('cashOk').innerText=L('confirmBtn');g('cashAmt').placeholder=L('amountPH');
  g('cashAmt').value='';g('cashErr').style.display='none';
  g('cashChips').innerHTML=chipsHtml(cashFlow.acc,{cash:false});
+ renderCashFrom();
  g('cashModal').style.display='flex';
 }
+function renderCashFrom(){
+ const box=document.getElementById('cashFrom'),dep=cashFlow.dir==='in',other=cashFlow.from==='other';
+ box.style.display=dep?'block':'none';
+ if(!dep)return;
+ const chip=(v,icon,name,sub)=>'<button type="button" class="chip ct-cash'+(v==='other'?' src-other':'')+(cashFlow.from===v?' sel':'')+'" onclick="setCashFrom(\''+v+'\')"><span>'+icon+' '+esc(name)+'</span><small>'+esc(sub)+'</small></button>';
+ box.innerHTML='<div class="'+document.getElementById('cashChips').className+'">'+chip('cash','💵',biName('cash'),currency+money(calcTotals().cash))+chip('other','➕',Tx('Other money'),Tx('Not recorded yet'))+'</div>';
+ document.getElementById('cashSub').className='cash-note '+(other?'n-other':'n-cash');
+ document.getElementById('cashSub').innerText=other?Tx('New money from outside. It is counted as income.'):L('cashInSub');
+}
+function setCashFrom(v){if(!cashFlow)return;cashFlow.from=v;document.getElementById('cashErr').style.display='none';renderCashFrom();}
 function cashClose(ok){
  const g=id=>document.getElementById(id);
  if(!ok||!cashFlow){g('cashModal').style.display='none';cashFlow=null;return;}
@@ -913,13 +1191,15 @@ function cashClose(ok){
  const amt=r2(parseFloat(g('cashAmt').value));
  if(isNaN(amt)||amt<=0){showFieldError('cashErr',L('badNum'),false,4000);return;}
  const out=cashFlow.dir==='out',src=out?cashFlow.acc:'cash',dst=out?'cash':cashFlow.acc;
- const bad=negCheck([[src,-amt]]);
+ const other=!out&&cashFlow.from==='other';
+ const bad=other?null:negCheck([[src,-amt]]);
  if(bad){showFieldError('cashErr',negMsg('negBlock',bad),false,6000);return;}
  const now=new Date(),ds=now.toLocaleDateString()+' '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  const ref='xf:'+genId(),cat=out?'ATM Withdrawal':'Cash Deposit',bn=accDisplay(cashFlow.acc);
- const mk=(acc,type)=>({category:cat,desc:bn,amount:amt,type,acc,mode:'',date:ds,ts:now.getTime(),ref,xfer:true});
- const t1=mk(src,'expense'),t2=mk(dst,'income');
- db.txns.push(t1);applyEffect(t1,1);
+ const mk=(acc,type)=>({category:cat,desc:other?bn+' · '+Tx('Other money'):bn,amount:amt,type,acc,mode:'',date:ds,ts:now.getTime(),ref,xfer:other?undefined:true});
+ /* other money was never in cash in hand, so there is no cash entry */
+ if(!other){const t1=mk(src,'expense');db.txns.push(t1);applyEffect(t1,1);}
+ const t2=mk(dst,'income');
  db.txns.push(t2);applyEffect(t2,1);
  g('cashModal').style.display='none';cashFlow=null;
  saveData();
@@ -950,7 +1230,7 @@ function openSettle(type,i){
  const g=id=>document.getElementById(id);
  g('settleTitle').innerText=isCr?L('payBillFrom'):(type==='loans'?L('payFrom'):L('recvIn'));
  g('settleAmt').style.display=isCr?'block':'none';if(isCr)g('settleAmt').value=it.amount;
- g('settleSub').innerText=it.name+' \u2014 '+currency+it.amount.toFixed(2);
+ g('settleSub').innerText=it.name+' \u2014 '+currency+money(it.amount);
  g('settleCancel').innerText=L('cancel');g('settleOk').innerText=L('confirmBtn');
  g('settleErr').style.display='none';
  g('settleChips').innerHTML=chipsHtml(settle.acc);
@@ -963,7 +1243,7 @@ function settleClose(ok){
  if(!it){g('settleModal').style.display='none';settle=null;return;}
  if(settle.credit){
   const amt=parseFloat(g('settleAmt').value);
-  if(isNaN(amt)||amt<=0||amt>it.amount+0.001){showFieldError('settleErr',L('badBillAmt').replace('{due}',currency+it.amount.toFixed(2)),false,6000);return;}
+  if(isNaN(amt)||amt<=0||amt>it.amount+0.001){showFieldError('settleErr',L('badBillAmt').replace('{due}',currency+money(it.amount)),false,6000);return;}
   const bad2=negCheck([[settle.acc,-amt]]);
   if(bad2){showFieldError('settleErr',negMsg('negBlock',bad2),false,6000);return;}
   const n2=new Date();
@@ -996,15 +1276,122 @@ function renderChips(){
  if(sel){const r=sel.getBoundingClientRect(),c=box.getBoundingClientRect();if(r.left<c.left||r.right>c.right)box.scrollLeft+=r.left-c.left-8;}
 }
 function fillAccOptions(){renderChips();}
+/* ---- Home: this month's income against expense. It follows the phone's date, so a new month starts by itself ---- */
+const CAT_ICON={General:'🧾',Food:'🍽️',Grocery:'🛒',Bills:'💡',Shopping:'🛍️',Travel:'⛽',Hospital:'🏥',Medical:'💊',Education:'🎓',Recharge:'📱',Entertainment:'🎬',Insurance:'🛡️',Fitness:'🏋️',Clothing:'👕',Beauty:'💇',Pets:'🐾',Home:'🏠',Savings:'💰',Subscriptions:'🔁',Gifts:'🎁',Rent:'🔑',Salary:'💼',Loan:'📋',Received:'📥',Other:'📌','ATM Withdrawal':'🏧','Cash Deposit':'🏦','Card Bill':'💳','Balance Correction':'⚖️'};
+const catIcon=c=>CAT_ICON[c]||'🧾';
+function monthTotals(now){
+ const k=mkey(now||new Date());let inc=0,exp=0;
+ db.txns.forEach(t=>{if(!t.xfer&&mkey(tDate(t))===k){if(t.type==='income')inc+=t.amount;else exp+=t.amount;}});
+ return{inc:r2(inc),exp:r2(exp)};
+}
+let monthShown={inc:0,exp:0},monthRaf=0,monthKeyShown='';
+function updateMonthBar(){
+ const g=id=>document.getElementById(id),now=new Date(),v=monthTotals(now),empty=!v.inc&&!v.exp;
+ monthKeyShown=mkey(now);
+ g('monthTitle').innerText=Tx('This month')+' · '+now.toLocaleDateString(lang,{month:'long'});
+ let pct=0,note;
+ if(empty)note=Tx('No income or expense this month');
+ else if(v.exp>v.inc){pct=100;note='⚠️ '+Tx('Spending is more than income');}
+ else{pct=v.exp/v.inc*100;let p=Math.round(pct);if(v.exp<v.inc)p=Math.min(p,99);if(v.exp>0)p=Math.max(p,1);note=Tx('{p}% of income spent',{p});}
+ g('monthPct').innerText=note;
+ g('monthBar').classList.toggle('empty',empty);
+ g('monthFill').style.width=pct+'%';
+ g('monthIncLbl').innerText=Tx('Income');g('monthExpLbl').innerText=Tx('Expense');
+ const from=Object.assign({},monthShown),draw=o=>{monthShown=o;g('monthInc').innerText=currency+money(o.inc);g('monthExp').innerText=currency+money(o.exp);};
+ cancelAnimationFrame(monthRaf);
+ if(from.inc===v.inc&&from.exp===v.exp){draw(v);return;}
+ let t0;const tick=ts=>{if(t0===undefined)t0=ts;const k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3);
+  draw(k<1?{inc:from.inc+(v.inc-from.inc)*e,exp:from.exp+(v.exp-from.exp)*e}:v);if(k<1)monthRaf=requestAnimationFrame(tick);};
+ monthRaf=requestAnimationFrame(tick);
+}
+/* fill the bar again from empty (after unlocking and on opening Home) */
+function playMonthBar(){
+ const f=document.getElementById('monthFill');f.style.transition='none';f.style.width='0';void f.offsetWidth;f.style.transition='';
+ monthShown={inc:0,exp:0};updateMonthBar();
+}
+
+/* ---- The entry form opens over the screen ---- */
+let toastTimer=0;
+function showToast(msg){
+ const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+function openMonthReport(){
+ document.getElementById('repMonth').value=mkey(new Date());
+ switchTab('tabRep',document.getElementById('tabBtnRep'));renderReport();
+ /* opened from the month card, so offer a way back */
+ const c=document.getElementById('repClose');c.textContent='✕ '+Tx('Close');c.style.display='inline-block';
+}
+function closeMonthReport(){switchTab('tabTxn',document.getElementById('tabBtnTxn'));}
+function openEntry(){
+ document.getElementById('toast').classList.remove('show');
+ const sh=document.getElementById('entrySheet');
+ document.getElementById('txnError').style.display='none';
+ clearTimeout(sheetTimer);sh.classList.remove('closing');
+ sh.style.display='flex';document.body.classList.add('sheet-open');
+ document.getElementById('sheetTitle').innerText=document.getElementById('btnAddTxn').innerText;
+ syncDate();renderChips();updateAccLabel();
+ sh.querySelector('.sheet-box').scrollTop=0;
+}
+let sheetTimer=0;
+const sheetOpen=()=>{const sh=document.getElementById('entrySheet');return sh.style.display==='flex'&&!sh.classList.contains('closing');};
+function hideEntry(now){
+ const sh=document.getElementById('entrySheet'),done=()=>{sh.style.display='none';sh.classList.remove('closing');};
+ document.body.classList.remove('sheet-open');clearTimeout(sheetTimer);
+ if(now===true||lessMotion()||sh.style.display!=='flex'){done();return;}
+ if(document.activeElement&&sh.contains(document.activeElement))document.activeElement.blur();
+ sh.classList.add('closing');sheetTimer=setTimeout(done,200);
+}
+function closeEntry(){hideEntry();if(editIdx!==null)cancelEdit(true);}
+document.getElementById('entrySheet').addEventListener('click',e=>{if(e.target.id==='entrySheet')closeEntry();});
+
+/* lets the pressed-button effect work on iPhone too */
+document.addEventListener('touchstart',()=>{},{passive:true});
+const lessMotion=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* balances count from the number on screen to the new one. The last frame is always the exact value */
+const balShown={net:0,cash:0,bank:0,loan:0,rec:0},balRaf={};
+function countBal(key,to,paint){
+ const from=balShown[key];cancelAnimationFrame(balRaf[key]);
+ const draw=v=>{balShown[key]=v;paint(v);};
+ if(lessMotion()||document.hidden||r2(from)===r2(to)){draw(to);return;}
+ draw(from);let t0;
+ const tick=ts=>{if(t0===undefined)t0=ts;const k=Math.min(1,(ts-t0)/800),e=1-Math.pow(1-k,3);
+  draw(k<1?from+(to-from)*e:to);if(k<1)balRaf[key]=requestAnimationFrame(tick);};
+ balRaf[key]=requestAnimationFrame(tick);
+}
+function countNet(){
+ const el=document.getElementById('totalNetBalance'),net=calcTotals().net;
+ el.classList.toggle('neg-net',!isHidden&&r2(net)<0);
+ /* a hidden balance stays as stars */
+ if(isHidden){cancelAnimationFrame(balRaf.net);balShown.net=net;showHidden(el);return;}
+ countBal('net',net,v=>{if(!isHidden)el.innerText=signed(v);});
+}
+const tileValue=(id,v)=>{const b=document.querySelector('#'+id+' > b');if(b)b.innerHTML=balHtml(v);};
+/* the first few rows slide in one after another, only when Home is opened */
+function rowsIn(){
+ [...document.querySelectorAll('#txnList .item-row')].slice(0,8).forEach((li,i)=>{
+  li.style.animationDelay=(i*60)+'ms';li.classList.add('row-in');
+  li.addEventListener('animationend',()=>{li.classList.remove('row-in');li.style.animationDelay='';},{once:true});
+ });
+}
+/* after unlocking and on opening Home */
+function playHome(){
+ for(const k in balShown){cancelAnimationFrame(balRaf[k]);balShown[k]=0;}
+ render();playMonthBar();rowsIn();
+}
+
 function updateSummaries(){
- const T=calcTotals(),f=n=>currency+n.toFixed(2),today=new Date().toDateString();
+ const T=calcTotals(),f=n=>signed(n),today=new Date().toDateString();
  let ti=0,te=0;
  db.txns.forEach(t=>{if(!t.xfer&&tDate(t).toDateString()===today){if(t.type==='income')ti+=t.amount;else te+=t.amount;}});
  const set=(id,l,v,sub)=>{document.getElementById(id).innerHTML='<span>'+l+(sub?'<br><small>'+sub+'</small>':'')+'</span><b>'+v+'</b>';};
  set('sumDaily',esc(L('sumDaily')),'<span style="color:var(--income)">+'+f(ti)+'</span> <span style="color:var(--expense)">−'+f(te)+'</span>');
- set('sumBank',esc(L('sumBank')),f(T.bank));
- document.getElementById('cashBox').innerHTML='<span>'+BI.cash.icon+' '+esc(biName('cash'))+'</span><b>'+f(T.cash)+' <button class="mini-btn" onclick="editBI(\'cash\')" aria-label="'+esc(Tx('Edit'))+'">✏️</button></b>';
- set('sumLoan',esc(L('sumLoan')),f(T.loan));
+ set('sumBank',esc(L('sumBank')),balHtml(T.bank));
+ document.getElementById('cashBox').innerHTML='<span>'+BI.cash.icon+' '+esc(biName('cash'))+' <button class="mini-btn" onclick="editBI(\'cash\')" aria-label="'+esc(Tx('Edit'))+'">✏️</button></span><b>'+balHtml(balShown.cash)+'</b>';
+ countBal('cash',T.cash,v=>tileValue('cashBox',v));
+ [['tileBank','🏦','tabBtnBank',T.bank,'bank'],['tileLoan','📋','tabBtnLoan',T.loan,'loan'],['tileRec','🔄','tabBtnRec',T.rec,'rec']].forEach(r=>{const tx=document.querySelector('#'+r[2]+' .tab-tx');document.getElementById(r[0]).innerHTML='<span>'+r[1]+' '+esc(tx?tx.textContent:'')+'</span><b></b>';countBal(r[4],r[3],v=>tileValue(r[0],v));});
+ updateMonthBar();
+ set('sumLoan',esc(L('sumLoan')),balHtml(T.loan));
  set('sumRec',esc(L('sumRec')),f(T.rec));
 }
 
@@ -1022,11 +1409,15 @@ function calcTotals(){
  db.receivables.forEach(r=>{if(!r.done)rec+=r.amount;});
  return{inc,exp,bank,cash,loan,rec,net:cash+bank+rec-loan};
 }
+/* hidden balance as stars; CSS moves them down to the middle of the line */
+function showHidden(el){el.innerHTML=esc(currency)+'<span class="stars">******</span>';}
 function toggleBalance(){
  const el=document.getElementById("totalNetBalance"),eye=document.getElementById("toggle-eye");
- actualBalance=`${currency}${calcTotals().net.toFixed(2)}`;
+ const net=calcTotals().net;actualBalance=signed(net);
+ cancelAnimationFrame(balRaf.net);balShown.net=net;
  if(isHidden){el.innerText=actualBalance;eye.innerText="👁️";isHidden=false;}
- else{el.innerText=currency+"••••••";eye.innerText="🙈";isHidden=true;}
+ else{showHidden(el);eye.innerText="🙈";isHidden=true;}
+ el.classList.toggle('neg-net',!isHidden&&r2(net)<0);
 }
 
 function renderLoginTexts(){
@@ -1076,18 +1467,19 @@ async function handleLogin(){
   const hp=await hashSecret(pin),ha=await hashSecret(a);
   localStorage.setItem('co_user_pin',hp);localStorage.setItem('co_user_q',q);localStorage.setItem('co_user_ans',ha);
   savedPin=hp;savedAns=ha;isSettingUp=false;clearFails();playBeep();
-  g('loginScreen').style.display='none';loginMode='login';showMessage(Tx("Setup completed successfully!"),true);
+  g('loginScreen').style.display='none';playHome();loginMode='login';showMessage(Tx("Setup completed successfully!"),true);
  }else{
   if(await checkSecret(pin,savedPin)){
    clearFails();
    if(savedPin.indexOf('h1:')!==0){savedPin=await hashSecret(pin);localStorage.setItem('co_user_pin',savedPin);}
    if(savedAns&&savedAns.indexOf('h1:')!==0){savedAns=await hashSecret(savedAns);localStorage.setItem('co_user_ans',savedAns);}
-   playBeep();g('loginScreen').style.display='none';g('pinInput').value='';g('statusMsg').style.display='none';
+   playBeep();g('loginScreen').style.display='none';playHome();g('pinInput').value='';g('statusMsg').style.display='none';
   }else{registerFail();const m=lockLeftMin();showMessage(m?Tx("Too many wrong attempts. Try again in {m} min.",{m:m}):Tx("Wrong PIN! Try again."),false);g('pinInput').value='';}
  }
  }finally{_loginBusy=false;}
 }
 function handleLogout(){
+ closeEntry();hideEntry(true);document.getElementById('toast').classList.remove('show');
  const g=id=>document.getElementById(id);
  g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';
  g('pinInput').style.display='block';g('confirmPinDiv').style.display='none';g('setupSecQDiv').style.display='none';
@@ -1095,8 +1487,30 @@ function handleLogout(){
  isSettingUp=false;isRecovering=false;g('loginScreen').style.display='flex';
 }
 function saveData(){
- fixNeg();localStorage.setItem('co_db_colored_lock',JSON.stringify(db));playBeep();render();}
+ try{localStorage.setItem('co_db_colored_lock',JSON.stringify(db));saveFailed=false;}catch(e){saveFailed=true;}
+ playBeep();render();
+ if(saveFailed)document.getElementById('saveBanner').scrollIntoView({block:'nearest'});}
 function updateCurrency(){currency=document.getElementById('currencySelect').value;localStorage.setItem('co_curr',currency);render();}
+
+/* ---- Entry date: today unless the user picks another day ---- */
+const ymdOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let datePicked=false;
+function syncDate(){
+ const el=document.getElementById('txnDate'),today=ymdOf(new Date());
+ el.max=today;
+ const editing=editIdx!==null&&!!db.txns[editIdx];
+ if(!datePicked&&!editing)el.value=today;
+ document.getElementById('lblDate').innerText='📅 '+Tx('Date')+(el.value===today?': '+Tx('Today'):'');
+}
+function pickDate(){
+ const el=document.getElementById('txnDate');
+ datePicked=!!el.value&&el.value!==ymdOf(new Date());
+ syncDate();
+}
+function resetDate(){datePicked=false;syncDate();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDate();});
+/* if the app stays open into a new month */
+setInterval(()=>{if(monthKeyShown&&mkey(new Date())!==monthKeyShown)render();},60000);
 
 /* ---- Transactions (add + edit) ---- */
 function addTransaction(){
@@ -1106,7 +1520,16 @@ function addTransaction(){
  const type=document.getElementById('txnType').value;
  if(isNaN(amount)||amount<=0){showFieldError('txnError',Tx('Please enter a valid amount!'));return;}
  const now=new Date();
- const dateStr=now.toLocaleDateString()+' '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ const fmtDate=d=>d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ const orig=(editIdx!==null&&db.txns[editIdx])||null;
+ const picked=document.getElementById('txnDate').value;
+ /* when: null keeps the original date of an edited entry */
+ let when=orig?null:now;
+ if(picked&&(orig?picked!==ymdOf(tDate(orig)):datePicked)){
+  if(picked>ymdOf(now)){showFieldError('txnError',Tx('The date cannot be in the future.'));return;}
+  const t0=orig?tDate(orig):now,p=picked.split('-').map(Number);
+  when=new Date(p[0],p[1]-1,p[2],t0.getHours(),t0.getMinutes(),t0.getSeconds());
+ }
  const acc=document.getElementById('txnAcc').value||'cash',mode=document.getElementById('txnMode').value;
  const isEditNow=editIdx!==null&&!!db.txns[editIdx];
  let bad=null;
@@ -1117,18 +1540,23 @@ function addTransaction(){
  if(!bad&&cm){showFieldError('txnError',cm,false,7000);return;}
  if(bad){showFieldError('txnError',negMsg('negBlock',bad),false,7000);return;}
  const crd=creditOf(acc);
- if(crd&&type==='income'){let base=crd.amount;if(isEditNow&&db.txns[editIdx].acc===acc)base-=creditDelta(db.txns[editIdx]);base=Math.max(0,base);if(amount>base){showFieldError('txnError',L('refundTooMuch').replace('{due}',currency+base.toFixed(2)),false,7000);return;}}
- if(editIdx!==null&&db.txns[editIdx]){const t=db.txns[editIdx];editTxnApply(t,{category,desc,amount,type,acc,mode});cancelEdit(false);}
- else{const t={category,desc,amount,type,acc,mode,date:dateStr,ts:now.getTime()};db.txns.push(t);applyEffect(t,1);}
+ if(crd&&type==='income'){let base=crd.amount;if(isEditNow&&db.txns[editIdx].acc===acc)base-=creditDelta(db.txns[editIdx]);base=Math.max(0,base);if(amount>base){showFieldError('txnError',L('refundTooMuch').replace('{due}',currency+money(base)),false,7000);return;}}
+ const savedMsg=isEditNow?Tx('Entry updated'):Tx(type==='income'?'Income added: {amt}':'Expense added: {amt}',{amt:currency+money(amount)});
+ if(editIdx!==null&&db.txns[editIdx]){const t=db.txns[editIdx];editTxnApply(t,Object.assign({category,desc,amount,type,acc,mode},when?{date:fmtDate(when),ts:when.getTime()}:{}));cancelEdit(false);}
+ else{const t={category,desc,amount,type,acc,mode,date:fmtDate(when),ts:when.getTime()};db.txns.push(t);applyEffect(t,1);}
+ datePicked=false;document.getElementById('txnMonth').value='all';
  document.getElementById('txnDesc').value='';document.getElementById('txnAmount').value='';document.getElementById('txnMode').value='';
  document.getElementById('txnCategory').value='General';document.getElementById('txnAcc').value='cash';
+ hideEntry();
  saveData();
- if(lastFixed.length)showFieldError('txnError',fixedMsg(),true,7000);
+ /* never claim it was saved if storing failed: the warning banner shows instead */
+ if(!saveFailed)showToast('✅ '+savedMsg);
 }
 function editTxn(i){
  const t=db.txns[i];if(!t)return;
- if(t.ref&&/^(pay|xf|loans|receivables):/.test(String(t.ref))){showFieldError('txnError',L('noEditBill'),false,5000);return;}
- editIdx=i;
+ if(t.ref&&/^(pay|xf|loans|receivables|adj):/.test(String(t.ref))){showFieldError('txnError',L('noEditBill'),false,5000);return;}
+ editIdx=i;datePicked=false;
+ document.getElementById('txnDate').value=ymdOf(tDate(t));syncDate();
  document.getElementById('txnCategory').value=t.category;
  document.getElementById('txnDesc').value=t.desc;
  document.getElementById('txnAmount').value=t.amount;
@@ -1140,10 +1568,11 @@ function editTxn(i){
  document.getElementById('btnAddTxn').innerText="✏️ "+Tx("Update Transaction");
  document.getElementById('btnCancelEdit').style.display='block';
  switchTab('tabTxn',document.getElementById('tabBtnTxn'));
- window.scrollTo({top:0,behavior:'smooth'});
+ openEntry();
 }
 function cancelEdit(clear){
  editIdx=null;
+ resetDate();
  document.getElementById('btnCancelEdit').style.display='none';
  applyLanguage();
  if(clear){document.getElementById('txnDesc').value='';document.getElementById('txnAmount').value='';document.getElementById('txnCategory').value='General';document.getElementById('txnMode').value='';document.getElementById('txnAcc').value='cash';renderChips();}
@@ -1167,7 +1596,7 @@ function updateLoanForm(){
  g('btnAddLoan').innerText=cr?L('addCredit'):(texts[lang]||texts.en).addLoan;
 }
 function creditRow(l,i){
- return `<li class="item-row"><span><b>💳 ${esc(l.name)}</b><br><small style="color:var(--loan)">${esc(L('creditLbl'))}</small></span><span style="text-align:right;white-space:nowrap">${esc(L('dueWord'))} ${currency}${l.amount.toFixed(2)}<div class="row-actions" style="margin-top:4px"><button class="mini-btn" onclick="payBill(${i})">💸 ${esc(L('payBill'))}</button> <button class="mini-btn" onclick="openBal('c:${i}')">✏️</button> <button class="del-btn" onclick="deleteItem('loans',${i})">X</button></div></span></li>`;
+ return `<li class="item-row"><span><b>💳 ${esc(l.name)}</b><br><small style="color:var(--loan)">${esc(L('creditLbl'))}</small></span><span style="text-align:right;white-space:nowrap">${esc(L('dueWord'))} ${balHtml(l.amount)}<div class="row-actions" style="margin-top:4px"><button class="mini-btn" onclick="payBill(${i})">💸 ${esc(L('payBill'))}</button> <button class="mini-btn" onclick="openBal('c:${i}')">✏️</button> <button class="del-btn" onclick="deleteItem('loans',${i})">X</button></div></span></li>`;
 }
 function payBill(i){
  const l=db.loans[i];if(!l)return;
@@ -1207,21 +1636,32 @@ function toggleDone(type,i){
  }
  it.done=false;delete it.sacc;
  saveData();
- if(lastFixed.length)showFieldError(type==='loans'?'loanError':'recError',fixedMsg(),true,6000);
 }
 const DEL_DEFAULT='Are you sure you want to remove this? This action cannot be undone.';
+/* what deleting this entry (and its pair) will push below zero. It only warns, it never blocks */
+function delWarnings(index){
+ const t0=db.txns[index];if(!t0)return'';
+ const grp=String(t0.ref||'').startsWith('xf:')?db.txns.filter(x=>x.ref===t0.ref):[t0],sum={},out=[];
+ grp.forEach(x=>{const a=x.acc||'cash';sum[a]=(sum[a]||0)-txDelta(x);});
+ for(const a in sum){
+  const c=creditOf(a);
+  if(c){const nd=r2(c.amount-sum[a]);if(nd<0&&nd<c.amount)out.push('⚠️ '+Tx('After deleting, the due on card "{name}" will be {bal} (paid extra).',{name:c.name,bal:signed(nd)}));continue;}
+  const cur=accBalOf(a);if(cur===undefined)continue;
+  const nb=r2(cur+sum[a]);
+  if(nb<0&&nb<cur)out.push('⚠️ '+Tx('After deleting, the "{name}" balance will be {bal}.',{name:accDisplay(a),bal:signed(nb)}));
+ }
+ return out.join('\n');
+}
 function deleteItem(type,index){
- if(type==='txns'){const t0=db.txns[index];
-  if(t0){const grp=String(t0.ref||'').startsWith('xf:')?db.txns.filter(x=>x.ref===t0.ref):[t0];
-   const ops=grp.map(x=>[x.acc||'cash',-txDelta(x)]),bad=negCheck(ops),cm=cardCheck(ops);
-   if(bad||cm){showFieldError('txnError',bad?negMsg('negDel',bad):cm,false,7000);return;}}}
  deleteTargetType=type;deleteTargetIndex=index;
  let msg=Tx(DEL_DEFAULT);
  if(type==='banks'&&db.banks[index]){
   const b=db.banks[index],n=db.txns.filter(t=>t.acc===b.id).length;
-  msg=L('delBank').replace('{name}',b.name).replace('{bal}',currency+b.bal.toFixed(2)).replace('{n}',n);
+  msg=L('delBank').replace('{name}',b.name).replace('{bal}',currency+money(b.bal)).replace('{n}',n);
  }
  document.getElementById('delText').innerText=msg;
+ const warn=type==='txns'?delWarnings(index):'',wEl=document.getElementById('delWarn');
+ wEl.textContent=warn;wEl.style.display=warn?'block':'none';
  document.getElementById('customModal').style.display='flex';
 }
 function closeModal(ok){
@@ -1239,7 +1679,6 @@ function closeModal(ok){
   db[deleteTargetType].splice(deleteTargetIndex,1);
   if(pairIdx>=0)db.txns.splice(pairIdx>deleteTargetIndex?pairIdx-1:pairIdx,1);
   saveData();
-  if(lastFixed.length)showFieldError('txnError',fixedMsg(),true,7000);
  }
  deleteTargetType='';deleteTargetIndex=null;
 }
@@ -1279,7 +1718,86 @@ function enableNotif(){
 /* ---- Report ---- */
 const mkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 function tDate(t){if(t.ts)return new Date(t.ts);const d=new Date(t.date);return isNaN(d)?new Date():d;}
+/* ---- Monthly PDF report. Pages are drawn on a canvas, so every app language renders correctly without any library ---- */
+const PDF_W=1240,PDF_H=1754,PDF_M=80;
+function pdfPages(month){
+ const list=db.txns.filter(t=>mkey(tDate(t))===month).sort((a,b)=>tDate(a)-tDate(b));
+ let inc=0,exp=0;const cats={};
+ list.forEach(t=>{if(t.xfer)return;if(t.type==='income')inc+=t.amount;else{exp+=t.amount;cats[t.category]=(cats[t.category]||0)+t.amount;}});
+ const pages=[];let c,x,y;
+ const cash=v=>currency+money(v);
+ const text=(str,px,py,size,color,bold,align,maxW)=>{
+  x.font=(bold?'bold ':'')+size+'px system-ui,-apple-system,Roboto,"Noto Sans",sans-serif';x.fillStyle=color;x.textAlign=align||'left';
+  let v=String(str);
+  if(maxW&&x.measureText(v).width>maxW){const ch=Array.from(v);while(ch.length&&x.measureText(ch.join('')+'…').width>maxW)ch.pop();v=ch.join('')+'…';}
+  x.fillText(v,px,py);
+ };
+ const line=py=>{x.fillStyle='#e2e8f0';x.fillRect(PDF_M,py,PDF_W-2*PDF_M,2);};
+ const newPage=()=>{c=document.createElement('canvas');c.width=PDF_W;c.height=PDF_H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PDF_W,PDF_H);pages.push(c);y=PDF_M;};
+ const room=h=>{if(y+h>PDF_H-110){newPage();return true;}return false;};
+ const R=PDF_W-PDF_M,p=month.split('-').map(Number);
+ newPage();
+ x.fillStyle='#4338ca';x.fillRect(0,0,PDF_W,190);
+ text('Expeniq',PDF_M,85,52,'#fff',true);
+ text(Tx('Monthly Report')+' · '+new Date(p[0],p[1]-1,1).toLocaleDateString(lang,{month:'long',year:'numeric'}),PDF_M,145,32,'#fff',false,'left',R-PDF_M);
+ y=250;
+ [[Tx('Income'),inc,'#15803d'],[Tx('Expense'),exp,'#b91c1c'],[Tx('Income minus expense'),inc-exp,'#1e293b']].forEach(r=>{
+  text(r[0],PDF_M,y,32,'#475569',false,'left',640);text((r[1]<0?'-':'')+cash(Math.abs(r[1])),R,y,36,r[2],true,'right');line(y+22);y+=70;});
+ const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+ if(rows.length){
+  y+=30;room(120);text(Tx('Expense by category'),PDF_M,y,34,'#4338ca',true);y+=58;
+  rows.forEach(([k,v])=>{room(50);text(catName(k),PDF_M,y,28,'#1e293b',false,'left',640);text(cash(v)+'  ('+(v/exp*100).toFixed(0)+'%)',R,y,28,'#1e293b',false,'right');line(y+16);y+=50;});
+ }
+ y+=40;room(170);text(Tx('Transactions')+' ('+list.length+')',PDF_M,y,34,'#4338ca',true);y+=62;
+ if(!list.length)text(Tx('No transactions this month.'),PDF_M,y,28,'#475569');
+ list.forEach(t=>{
+  room(92);
+  const d=tDate(t),ds=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  const color=t.xfer?'#475569':t.type==='income'?'#15803d':'#b91c1c';
+  text(t.desc||catName(t.category),PDF_M,y,29,'#1e293b',true,'left',700);
+  text((t.xfer&&!isAdj(t)?'':t.type==='income'?'+ ':'- ')+cash(t.amount),R,y,29,color,true,'right');
+  text([ds,catName(t.category),accName(t),t.xfer?Tx(isAdj(t)?'Not in totals':'Transfer (not in totals)'):''].filter(Boolean).join(' · '),PDF_M,y+36,23,'#64748b',false,'left',R-PDF_M);
+  line(y+56);y+=92;
+ });
+ pages.forEach((pg,i)=>{x=pg.getContext('2d');text((i+1)+' / '+pages.length,PDF_W/2,PDF_H-45,22,'#64748b',false,'center');});
+ return pages;
+}
+/* smallest possible PDF: one JPEG image per A4 page */
+function buildPDF(canvases){
+ const parts=[],offs=[];let len=0;
+ const put=v=>{const b=typeof v==='string'?new TextEncoder().encode(v):v;parts.push(b);len+=b.length;};
+ const obj=(n,body,stream)=>{offs[n]=len;put(n+' 0 obj\n'+body+'\n');if(stream){put('stream\n');put(stream);put('\nendstream\n');}put('endobj\n');};
+ put('%PDF-1.4\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Count '+canvases.length+' /Kids ['+canvases.map((c,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+ canvases.forEach((c,i)=>{
+  const n=3+i*3,bin=atob(c.toDataURL('image/jpeg',0.85).split(',')[1]),img=new Uint8Array(bin.length);
+  for(let k=0;k<bin.length;k++)img[k]=bin.charCodeAt(k);
+  const draw='q 595 0 0 842 0 0 cm /Im0 Do Q';
+  obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+(n+2)+' 0 R >> >> /Contents '+(n+1)+' 0 R >>');
+  obj(n+1,'<< /Length '+draw.length+' >>',draw);
+  obj(n+2,'<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>',img);
+ });
+ const total=3+canvases.length*3,xref=len;
+ put('xref\n0 '+total+'\n0000000000 65535 f \n');
+ for(let n=1;n<total;n++)put(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+ put('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ const out=new Uint8Array(len);let at=0;parts.forEach(b=>{out.set(b,at);at+=b.length;});
+ return out;
+}
+async function exportPDF(){
+ const month=document.getElementById('repMonth').value||mkey(new Date());
+ let bytes;
+ try{bytes=buildPDF(pdfPages(month));}catch(e){showFieldError('pdfMsg',m('saveFail'),false,7000);return;}
+ const r=await saveFile(`expeniq-report-${month}.pdf`,bytes,'application/pdf');
+ if(r==='cancel')return;
+ if(r==='shared')showFieldError('pdfMsg',Tx('PDF shared. Check that it was saved.'),true,6000);
+ else if(r==='downloaded')showFieldError('pdfMsg',Tx('PDF download started. Check your Downloads folder.'),true,9000);
+ else showFieldError('pdfMsg',m('saveFail'),false,7000);
+}
+
 function renderReport(){
+ document.getElementById('btnPdf').innerText='📄 '+Tx('PDF Report');
  const m=document.getElementById('repMonth');if(!m.value)m.value=mkey(new Date());
  let inc=0,exp=0;const cats={},tr={};
  for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);tr[mkey(d)]={i:0,e:0};}
@@ -1289,10 +1807,10 @@ function renderReport(){
   if(tr[k])tr[k][t.type==='income'?'i':'e']+=t.amount;
   if(k===m.value){if(t.type==='income')inc+=t.amount;else{exp+=t.amount;cats[t.category]=(cats[t.category]||0)+t.amount;}}
  });
- document.getElementById('repInc').innerText=currency+inc.toFixed(2);
- document.getElementById('repExp').innerText=currency+exp.toFixed(2);
+ document.getElementById('repInc').innerText=currency+money(inc);
+ document.getElementById('repExp').innerText=currency+money(exp);
  const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
- document.getElementById('repCats').innerHTML=rows.length?rows.map(([c,v])=>`<div class="bar-row"><div style="display:flex;justify-content:space-between"><span>${esc(catName(c))}</span><b>${currency}${v.toFixed(2)} (${(v/exp*100).toFixed(0)}%)</b></div><div class="bar" style="width:${(v/rows[0][1]*100).toFixed(0)}%"></div></div>`).join(''):'<p style="font-size:.85rem;color:#64748b">'+esc(Tx('No expenses this month.'))+'</p>';
+ document.getElementById('repCats').innerHTML=rows.length?rows.map(([c,v])=>`<div class="bar-row"><div style="display:flex;justify-content:space-between"><span>${esc(catName(c))}</span><b>${currency}${money(v)} (${(v/exp*100).toFixed(0)}%)</b></div><div class="bar" style="width:${(v/rows[0][1]*100).toFixed(0)}%"></div></div>`).join(''):'<p style="font-size:.85rem;color:#64748b">'+esc(Tx('No expenses this month.'))+'</p>';
  const mx=Math.max(1,...Object.values(tr).map(x=>Math.max(x.i,x.e)));
  document.getElementById('repTrend').innerHTML=Object.entries(tr).map(([k,v])=>`<div><div class="pair"><i style="height:${v.i/mx*100}%;background:var(--income)"></i><i style="height:${v.e/mx*100}%;background:var(--expense)"></i></div>${k.slice(5)}/${k.slice(2,4)}</div>`).join('');
 }
@@ -1324,7 +1842,7 @@ function backupString(){
 }
 async function exportJSON(){
  const stamp=new Date().toISOString().slice(0,10);
- const r=await saveFile(`expeniq-backup-${stamp}.json`,backupString(),'application/json');
+ const r=await saveFile(`expeniq-backup-${stamp}.txt`,backupString(),'text/plain');
  if(r==='cancel')return;
  if(r==='shared')showFieldError('repMsg',m('shareDone'),true,6000);
  else if(r==='downloaded')showFieldError('repMsg',m('dlStarted'),true,9000);
@@ -1354,8 +1872,8 @@ async function copyBackup(){
 function exportCSV(){
  const q=v=>{let s=String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- const isXf=t=>t.xfer||(t.ref&&/^(pay|xf):/.test(String(t.ref)));
- const rows=[['Date','Category','Description','Type','Amount','Account']].concat(db.txns.map(t=>[ymd(tDate(t)),t.category,t.desc,isXf(t)?'transfer':t.type,t.amount,accName(t)]));
+ const isXf=t=>t.xfer||(t.ref&&/^pay:/.test(String(t.ref)));
+ const rows=[['Date','Category','Description','Type','Amount','Account']].concat(db.txns.map(t=>[ymd(tDate(t)),t.category,t.desc,isAdj(t)?(t.type==='income'?'correction +':'correction -'):isXf(t)?'transfer':t.type,t.amount,accName(t)]));
  const stamp=ymd(new Date());
  saveFile(`expeniq-transactions-${stamp}.csv`,'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv').then(r=>{
   if(r==='cancel')return;
@@ -1385,7 +1903,7 @@ function applyImport(text){
  catch(e){showFieldError('repMsg',m('invalid'),false,6000);return;}
  const n=parsed.db;
  askConfirm(m('confirmImport',n),()=>{
-  db=n;
+  db=n;migrateCashOpen();
   if(parsed.currency&&[...document.getElementById('currencySelect').options].some(o=>o.value===parsed.currency)){currency=parsed.currency;localStorage.setItem('co_curr',currency);document.getElementById('currencySelect').value=currency;}
   saveData();
   document.getElementById('importText').value='';
@@ -1407,28 +1925,101 @@ function importFromText(){
 }
 
 /* ---- Render ---- */
+const TXN_PAGE=100;
+let txnLimit=TXN_PAGE;
+function showMoreTxns(){txnLimit+=TXN_PAGE;render();}
+
+/* ---- Save warning ---- */
+let saveFailed=false;
+function updateSaveBanner(){
+ const g=id=>document.getElementById(id);
+ g('saveBanner').style.display=saveFailed?'block':'none';
+ g('saveBannerText').innerText='⚠️ '+Tx('Not saved! Take a backup before closing the app.');
+ g('saveBannerBtn').innerText='⬇️ '+Tx('Take backup');
+}
+
+/* entries without a readable date stay under "All" only */
+function txnMonthKey(t){const d=t.ts?new Date(t.ts):new Date(t.date);return isNaN(d)?'':mkey(d);}
+function updateMonthFilter(){
+ const el=document.getElementById('txnMonth'),cur=el.value||'all';
+ const keys=[...new Set(db.txns.map(txnMonthKey).filter(Boolean))].sort().reverse();
+ const name=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,1).toLocaleDateString(lang,{month:'short',year:'numeric'});};
+ el.innerHTML='<option value="all">'+esc(Tx('All'))+'</option>'+keys.map(k=>'<option value="'+esc(k)+'">'+esc(name(k))+'</option>').join('');
+ el.value=keys.includes(cur)?cur:'all';
+ return el.value;
+}
+
+function setSettings(open){
+ document.getElementById('setMenu').style.display=open?'block':'none';
+ document.getElementById('setBtn').setAttribute('aria-expanded',String(open));
+}
+function toggleSettings(){setSettings(document.getElementById('setMenu').style.display==='none');}
+function closeSettings(){setSettings(false);}
+document.addEventListener('click',e=>{if(!e.target.closest('#setMenu,#setBtn'))closeSettings();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings();});
+/* ---- The phone's Back button closes the form or box that is open, instead of leaving the app ----
+   While something is open there is one extra history step; Back uses it up. */
+const BACK_LAYERS=[
+ ['privacyModal',()=>closePrivacy()],['confirmModal',()=>confirmClose(false)],['customModal',()=>closeModal(false)],
+ ['pickModal',()=>closePick()],['cashModal',()=>cashClose(false)],['settleModal',()=>settleClose(false)],['balModal',()=>balClose(false)],
+ ['setMenu',()=>closeSettings()],['entrySheet',()=>closeEntry()],['repClose',()=>closeMonthReport()]];
+const layerOpen=id=>{if(id==='entrySheet')return sheetOpen();const d=document.getElementById(id).style.display;return !!d&&d!=='none';};
+let backArmed=!!(history.state&&history.state.expeniqLayer),backLeaving=false,backQueued=false;
+function syncBack(){
+ if(backLeaving)return;
+ const open=BACK_LAYERS.some(l=>layerOpen(l[0]));
+ if(open&&!backArmed){history.pushState({expeniqLayer:1},'');backArmed=true;}
+ else if(!open&&backArmed){backArmed=false;backLeaving=true;history.back();}
+}
+function queueBackSync(){if(backQueued)return;backQueued=true;setTimeout(()=>{backQueued=false;syncBack();},0);}
+window.addEventListener('popstate',()=>{
+ if(backLeaving){backLeaving=false;queueBackSync();return;}
+ if(!backArmed)return;
+ backArmed=false;
+ const top=BACK_LAYERS.find(l=>layerOpen(l[0]));if(top)top[1]();
+ queueBackSync();
+});
+const backWatch=new MutationObserver(queueBackSync);
+BACK_LAYERS.forEach(l=>backWatch.observe(document.getElementById(l[0]),{attributes:true,attributeFilter:['style','class']}));
+queueBackSync();
+
+function updateSettingsLabels(){
+ [['setLangLbl','Language'],['setCurLbl','Currency'],['setThemeLbl','Dark mode'],['setSoundLbl','Sound'],['setPrivLbl','Privacy Policy']].forEach(x=>{document.getElementById(x[0]).innerText=Tx(x[1]);});
+ document.getElementById('repClose').textContent='✕ '+Tx('Close');
+ const b=document.getElementById('setBtn');b.title=Tx('Settings');b.setAttribute('aria-label',Tx('Settings'));
+}
+
 function render(){
+ updateSettingsLabels();
+ syncDate();
  const q=document.getElementById('searchTxn').value.toLowerCase();
  const txnList=document.getElementById('txnList');let h='';
- for(let idx=db.txns.length-1;idx>=0;idx--){const t=db.txns[idx];
+ let matched=0;
+ const month=updateMonthFilter();
+ const when=db.txns.map(t=>t.ts||Date.parse(t.date)||0);
+ const order=when.map((x,k)=>k).sort((a,b)=>when[b]-when[a]||b-a);
+ for(const idx of order){const t=db.txns[idx];
+  if(month!=='all'&&txnMonthKey(t)!==month)continue;
   if(q&&!t.desc.toLowerCase().includes(q)&&!t.category.toLowerCase().includes(q)&&!catName(t.category).toLowerCase().includes(q))continue;
+  if(++matched>txnLimit)continue;
   const color=t.type==='income'?'var(--income)':'var(--expense)',sign=t.type==='income'?'+':'-';
-  h+=`<li class="item-row"><span><b>[${esc(catName(t.category))}]</b> ${esc(t.desc)}<br><small style="color:#64748b">📅 ${esc(t.date||Tx('N/A'))}${accInfo(t)}</small></span><span style="color:${color};font-weight:600;text-align:right;white-space:nowrap">${sign}${currency}${t.amount.toFixed(2)} <button class="mini-btn" onclick="editTxn(${idx})" style="margin-left:6px">✏️</button> <button class="del-btn" onclick="deleteItem('txns',${idx})">X</button></span></li>`;
+  h+=`<li class="item-row"><span class="tx-ic" aria-hidden="true">${catIcon(t.category)}</span><span class="tx-main"><b>[${esc(catName(t.category))}]</b> ${esc(t.desc)}<br><small style="color:#64748b">📅 ${esc(t.date||Tx('N/A'))}${accInfo(t)}</small></span><span class="tx-side" style="color:${color}">${sign}${currency}${money(t.amount)}<span class="tx-btns"><button class="mini-btn" onclick="editTxn(${idx})">✏️</button><button class="del-btn" onclick="deleteItem('txns',${idx})">X</button></span></span></li>`;
  }
  txnList.innerHTML=h;
+ const more=document.getElementById('btnMoreTxn');
+ more.style.display=matched>txnLimit?'block':'none';
+ more.innerText=Tx('Show more')+' ('+Math.max(0,matched-txnLimit)+')';
 
- document.getElementById('bankList').innerHTML=db.banks.map((b,i)=>`<li class="item-row"><span><b>${bIcon(b)} ${esc(b.name)}</b></span><span>${currency}${b.bal.toFixed(2)} <button class="mini-btn" onclick="editBank(${i})">✏️</button> <button class="del-btn" onclick="deleteItem('banks',${i})">X</button></span></li>`).join('');
+ document.getElementById('bankList').innerHTML=db.banks.map((b,i)=>`<li class="item-row"><span><b>${bIcon(b)} ${esc(b.name)}</b></span><span>${balHtml(b.bal)} <button class="mini-btn" onclick="editBank(${i})">✏️</button> <button class="del-btn" onclick="deleteItem('banks',${i})">X</button></span></li>`).join('');
 
- const row=(type,i,left,amt,done)=>`<li class="item-row ${done?'done':''}"><span>${left}</span><span style="white-space:nowrap">${currency}${amt.toFixed(2)} <button class="mini-btn" title="${esc(Tx(done?'Undo':'Mark settled'))}" onclick="toggleDone('${type}',${i})">${done?'↩️':'✅'}</button> <button class="del-btn" onclick="deleteItem('${type}',${i})">X</button></span></li>`;
+ const row=(type,i,left,amt,done)=>`<li class="item-row ${done?'done':''}"><span>${left}</span><span style="white-space:nowrap">${currency}${money(amt)} <button class="mini-btn" title="${esc(Tx(done?'Undo':'Mark settled'))}" onclick="toggleDone('${type}',${i})">${done?'↩️':'✅'}</button> <button class="del-btn" onclick="deleteItem('${type}',${i})">X</button></span></li>`;
  document.getElementById('loanList').innerHTML=db.loans.map((l,i)=>l.kind==='credit'?creditRow(l,i):row('loans',i,`<b>${esc(l.name)}</b><br><small style="color:var(--loan)">${esc(Tx('Due:'))} ${esc(l.date)}${dueTag(l)}${l.done&&l.sacc&&accDisplay(l.sacc)?' · '+esc(accDisplay(l.sacc)):''}</small>`,l.amount,l.done)).join('');
  document.getElementById('recList').innerHTML=db.receivables.map((r,i)=>row('receivables',i,`<b>${esc(r.name)}</b>${r.done?'<br><small style="color:#64748b">✔ '+esc(Tx('Received'))+(r.sacc&&accDisplay(r.sacc)?' · '+esc(accDisplay(r.sacc)):'')+'</small>':''}`,r.amount,r.done)).join('');
 
  const T=calcTotals();
- document.getElementById('totalIncomeDisplay').innerText=`${currency}${T.inc.toFixed(2)}`;
- document.getElementById('totalExpenseDisplay').innerText=`${currency}${T.exp.toFixed(2)}`;
- actualBalance=`${currency}${T.net.toFixed(2)}`;
- document.getElementById('totalNetBalance').innerText=isHidden?currency+"••••••":actualBalance;
- fillAccOptions();updateSummaries();renderReport();updateDueBanner();
+ actualBalance=signed(T.net);
+ countNet();
+ fillAccOptions();updateSummaries();renderReport();updateDueBanner();updateSaveBanner();
 }
 
 /* ---- Auto-lock: lock when app was in background for more than AUTO_LOCK_MS ---- */
@@ -1448,11 +2039,11 @@ document.addEventListener('visibilitychange',()=>{
 document.getElementById('accChips').addEventListener('click',e=>{
  const c=e.target.closest('[data-id]');if(!c)return;
  const id=c.getAttribute('data-id');
- if(id==='__new'){switchTab('tabBank',document.getElementById('tabBtnBank'));return;}
+ if(id==='__new'){closeEntry();switchTab('tabBank',document.getElementById('tabBtnBank'));return;}
  if(id.charAt(0)==='@'){useMethod(id.slice(1));return;}
  setPay(id,'');
 });
-if(fixNeg().length){try{localStorage.setItem('co_db_colored_lock',JSON.stringify(db));}catch(e){}}
+if(migrateCashOpen()){try{localStorage.setItem('co_db_colored_lock',JSON.stringify(db));}catch(e){}}
 document.getElementById('cashChips').addEventListener('click',e=>{
  const c=e.target.closest('[data-id]');if(!c||!cashFlow)return;
  cashFlow.acc=c.getAttribute('data-id');
