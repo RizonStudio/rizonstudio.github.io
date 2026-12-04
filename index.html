@@ -22,13 +22,22 @@ header{background:var(--primary);color:#fff;padding:10px 12px;display:flex;justi
 header h1{font-size:.95rem;font-weight:700}
 .header-controls{display:flex;align-items:center;gap:4px;position:relative}
 #setBtn{font-size:1rem;min-width:38px;min-height:32px}
-.set-menu{position:absolute;top:calc(100% + 10px);right:0;width:260px;max-width:calc(100vw - 24px);background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px 12px;z-index:9000}
-.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;font-size:.88rem;font-weight:600;border-bottom:1px solid #e2e8f0}
+.set-menu{position:absolute;top:calc(100% + 10px);right:0;width:284px;max-width:calc(100vw - 24px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 14px 34px rgba(15,23,42,.22);padding:4px 0 0;z-index:9000}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;min-height:50px;font-size:.9rem;font-weight:600;border-bottom:1px solid #eef2f7}
+.sl{display:flex;align-items:center;gap:11px;min-width:0}
+.si{width:30px;height:30px;border-radius:9px;background:#eef0fb;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;flex:0 0 auto}
+.set-row.nav{cursor:pointer}
+.menu-open #fabAdd{opacity:0;pointer-events:none}
 .set-row:last-child{border-bottom:0}
-.set-select,.set-btn{width:118px!important;min-height:36px;flex:0 0 auto;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:4px 6px;font-size:.85rem;cursor:pointer}
+.set-select,.set-btn{width:auto!important;min-width:44px;min-height:44px;flex:0 0 auto;background:transparent;color:#475569;border:0;border-radius:8px;padding:0 4px;font-size:.88rem;font-weight:600;cursor:pointer;text-align:right}
+.set-select{max-width:124px}
+#themeBtn,#soundBtn{font-size:1.2rem}
+#bakBtn,#aboutBtn,#privBtn{font-size:1.4rem;color:#94a3b8;line-height:1}
 body.dark .set-menu{background:#1e293b;color:#e2e8f0;border-color:#334155}
+body.dark .si{background:#334155}
 body.dark .set-row{border-color:#334155}
-body.dark .set-select,body.dark .set-btn{background:#0f172a!important;color:#e2e8f0!important;border-color:#475569!important}
+body.dark .set-select,body.dark .set-btn{background:transparent!important;color:#cbd5e1!important;border:0!important}
+body.dark .set-select option{background:#1e293b;color:#e2e8f0}
 .header-select{background:rgba(0,0,0,.3)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important;padding:4px 5px;border-radius:6px;font-size:.7rem;font-weight:600;cursor:pointer;outline:none;width:auto}
 .header-select option{background:#1e293b;color:#fff}
 .action-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff;padding:4px 5px;border-radius:6px;font-size:.7rem;font-weight:600;cursor:pointer}
@@ -71,7 +80,7 @@ input:focus,select:focus{border-color:var(--primary);background:#fff}
 .trend>div{flex:1;text-align:center;font-size:.65rem;color:#64748b}
 .trend .pair{display:flex;gap:2px;align-items:flex-end;height:100px;justify-content:center}
 .trend .pair i{display:block;width:40%;border-radius:4px 4px 0 0;min-height:2px}
-#customModal,#confirmModal,#balModal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:10000;display:none;justify-content:center;align-items:center;padding:20px}
+#customModal,#confirmModal,#balModal,#aboutModal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:10000;display:none;justify-content:center;align-items:center;padding:20px}
 .modal-content{background:linear-gradient(135deg,#fff,#f1f5f9);padding:25px 20px;border-radius:20px;width:100%;max-width:320px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.2);border:2px solid #ef4444;animation:popIn .3s ease}
 @keyframes popIn{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
 .modal-buttons{display:flex;gap:10px;margin-top:20px}
@@ -283,9 +292,118 @@ body.dark .month-top .go{color:#a5b4fc}
 .rep-close-row{display:flex;justify-content:flex-end}
 #repClose{border:0;background:#f1f2fa;color:#312e81;border-radius:20px;padding:9px 16px;font-weight:700;font-size:.85rem;margin-bottom:8px;cursor:pointer}
 body.dark #repClose{background:#334155;color:#e2e8f0}
+
+#skipPinBtn{background:transparent!important;color:var(--primary)!important;border:1.5px solid var(--primary)!important;margin-top:8px}
+.backup-note{font-size:.8rem;line-height:1.45;background:#fef3c7;color:#78350f;border:1px solid #fde68a;border-radius:10px;padding:9px 11px;margin:6px 0 10px}
+body.dark .backup-note{background:#3b2f0a;color:#fde68a;border-color:#6b5410}
+.empty-guide{list-style:none;text-align:center;padding:22px 14px;border:1.5px dashed var(--border);border-radius:14px}
+.empty-guide .eg-ic{font-size:2.2rem;margin-bottom:4px}
+.empty-guide b{display:block;font-size:1rem;margin-bottom:6px}
+.empty-guide p{font-size:.85rem;color:#64748b;margin-bottom:12px;line-height:1.45}
+.set-btn:disabled{cursor:default}
+#lockRow{position:sticky;bottom:0;background:#fff;padding:8px 12px 10px;border-top:1px solid #e2e8f0;border-bottom:0;border-radius:0 0 16px 16px}
+body.dark #lockRow{background:#1e293b;border-color:#334155}
+.lock-row{width:100%;min-height:46px;border:0;border-radius:12px;background:#eef0fb;color:#312e81;font-weight:700;font-size:.92rem;cursor:pointer}
+body.dark .lock-row{background:#334155;color:#e2e8f0}
+/* touch targets: at least 44px */
+.del-btn,.mini-btn{min-width:44px;min-height:44px}
+.action-btn{min-height:44px;min-width:44px}
+.modal-btn-yes,.modal-btn-no{min-height:44px}
+.type-toggle button,#repClose,.priv-head button{min-height:44px}
+#setBtn,header #setBtn{min-width:44px;min-height:44px}
+#sheetClose{min-width:44px;min-height:44px}
+.pill-btn,.btn-submit,input,select{min-height:44px}
+
+#splash{position:fixed;top:0;left:0;width:100%;height:100%;z-index:10010;background:linear-gradient(180deg,var(--bg) 0%,#e8ebfb 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0 24px max(22px,env(safe-area-inset-bottom,0px));transition:opacity .4s ease}
+body.dark #splash{background:linear-gradient(180deg,#0f172a 0%,#17213f 100%)}
+#splash.hide{opacity:0;pointer-events:none}
+.sp-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;width:100%}
+.sp-glow{position:absolute;top:50%;left:50%;width:260px;height:260px;margin:-170px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.28),rgba(99,102,241,0) 68%);animation:spGlow 2.4s ease-in-out infinite}
+@keyframes spGlow{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+.sp-logo{position:relative;width:92px;height:92px;border-radius:26px;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-size:3rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(67,56,202,.38);animation:spPop .6s cubic-bezier(.22,1,.36,1) both;overflow:hidden}
+.sp-logo img{width:100%;height:100%;object-fit:cover}
+.sp-logo.sm{width:56px;height:56px;border-radius:16px;font-size:1.8rem;margin:0 auto 8px;animation:none;box-shadow:none}
+.sp-hello{margin-top:22px;font-size:.95rem;font-weight:600;letter-spacing:1.5px;color:#64748b;text-transform:uppercase;animation:spUp .5s ease .25s both}
+.sp-name{font-size:2.1rem;font-weight:800;color:var(--primary);letter-spacing:.4px;line-height:1.15;animation:spUp .5s ease .38s both}
+.sp-tag{margin-top:4px;font-size:.9rem;color:#64748b;animation:spUp .5s ease .5s both}
+.sp-bar{width:120px;height:4px;border-radius:4px;background:#dfe3f3;overflow:hidden;margin-top:26px;animation:spUp .4s ease .6s both}
+.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#4338ca,#818cf8);transform:translateX(-100%);animation:spBar 1.3s ease-out .5s forwards}
+body.dark .sp-bar{background:#2a3558}
+body.dark .sp-hello,body.dark .sp-tag{color:#94a3b8}
+body.dark .sp-name{color:#a5b4fc}
+.sp-by{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:#64748b;animation:spUp .5s ease .8s both}
+.sp-by img{width:24px;height:24px;object-fit:contain}
+@keyframes spPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spBar{to{transform:none}}
+@media (prefers-reduced-motion:reduce){#splash,.sp-logo,.sp-hello,.sp-name,.sp-tag,.sp-bar,.sp-by,.sp-glow{animation:none!important;transition:none}.sp-bar i{animation:none;transform:none}}
+#onboard{position:fixed;top:0;left:0;width:100%;height:100%;z-index:10005;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:18px}
+#obSkip{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--primary);font-weight:700;font-size:.95rem;cursor:pointer}
+[dir=rtl] #obSkip{right:auto;left:12px}
+.ob-body{width:100%;max-width:340px;text-align:center}
+.ob-slide{display:none}
+.ob-slide.on{display:block;animation:obIn .35s ease}
+@keyframes obIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ob-ic{font-size:4rem;margin-bottom:12px}
+.ob-slide h2{font-size:1.35rem;color:var(--primary);margin-bottom:8px}
+.ob-slide p{font-size:.95rem;color:#64748b;line-height:1.5}
+.ob-dots{display:flex;gap:8px}
+.ob-dots i{width:8px;height:8px;border-radius:50%;background:#cbd5e1;transition:all .25s}
+.ob-dots i.on{width:22px;border-radius:6px;background:var(--primary)}
+#onboard .btn-submit{max-width:340px}
+@media (prefers-reduced-motion:reduce){.ob-slide.on{animation:none}}
+.about-box{border-color:#4338ca;max-width:340px}
+.about-box h3{color:#4338ca;margin-bottom:2px}
+.about-ver{font-size:.8rem;color:#64748b}
+.about-tag{font-size:.9rem;font-weight:600;margin:8px 0}
+.about-list{list-style:none;text-align:left;font-size:.88rem;line-height:1.9;margin:6px 0 10px;padding:0 6px}
+[dir=rtl] .about-list{text-align:right}
+.about-by{font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:6px}
+.about-by img{width:22px;height:22px;object-fit:contain}
+.about-mail{font-size:.82rem;color:var(--primary);word-break:break-all}
+body.dark .about-box h3{color:#a5b4fc}
+.day-head{list-style:none;font-size:.75rem;font-weight:700;color:#64748b;letter-spacing:.3px;padding:8px 4px 4px}
+body.dark .day-head{color:#94a3b8}
+#toast.has-undo{display:flex;align-items:center;gap:6px}
+#toast.show.has-undo{pointer-events:auto}
+.toast-undo{background:transparent;border:0;color:#a5b4fc;font-weight:800;font-size:.9rem;min-height:44px;padding:0 6px;cursor:pointer}
+body.dark .toast-undo{color:#4338ca}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+<div class="sp-center">
+<div class="sp-glow"></div>
+<div class="sp-logo"><img src="./icon-192.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><span>₹</span></div>
+<div class="sp-hello">Welcome</div>
+<div class="sp-name">Expeniq</div>
+<div class="sp-tag">Simple money tracker</div>
+<div class="sp-bar"><i></i></div>
+</div>
+<div class="sp-by"><img src="./rizon-r.png" alt="" onerror="this.remove()"><span>by Rizon Studio</span></div>
+</div>
+
+<div id="onboard" style="display:none" role="dialog" aria-modal="true">
+<button type="button" id="obSkip" onclick="obFinish()">Skip</button>
+<div class="ob-body">
+<div class="ob-slide on"><div class="ob-ic">📒</div><h2>Track every expense</h2><p>Add income and expenses in seconds. See your balance and your month at a glance.</p></div>
+<div class="ob-slide"><div class="ob-ic">🏦</div><h2>Everything in one place</h2><p>Cash, banks, credit cards, loans and money owed to you.</p></div>
+<div class="ob-slide"><div class="ob-ic">🔒</div><h2>Private and offline</h2><p>Your data stays on your phone. No account, no ads. Take a backup now and then.</p></div>
+</div>
+<div class="ob-dots"><i class="on"></i><i></i><i></i></div>
+<button type="button" id="obNext" class="btn-submit" onclick="obNext()">Next</button>
+</div>
+
+<div id="aboutModal"><div class="modal-content about-box">
+<div class="sp-logo sm"><span>₹</span></div>
+<h3>Expeniq</h3>
+<p class="about-ver"><span>Version</span> 1.0</p>
+<p class="about-tag">Simple money tracker</p>
+<ul class="about-list"><li>🚫 No ads</li><li>🔒 Your data stays on your phone</li><li>📶 Works offline</li></ul>
+<p class="about-by"><img src="./rizon-r.png" alt="" onerror="this.remove()">Rizon Studio</p>
+<a class="about-mail" href="mailto:rizonstudio.official@gmail.com">rizonstudio.official@gmail.com</a>
+<div class="modal-buttons"><button class="modal-btn-no" onclick="closeAbout();openPrivacy()">Privacy Policy</button><button class="modal-btn-yes" style="background:#4338ca" onclick="closeAbout()">Close</button></div>
+</div></div>
 
 <div id="customModal"><div class="modal-content">
 <div style="font-size:40px;margin-bottom:10px">⚠️</div>
@@ -364,6 +482,8 @@ body.dark #repClose{background:#334155;color:#e2e8f0}
 <input type="text" id="secAnswerInput" placeholder="Enter your Secret Answer">
 </div>
 <button id="loginBtn" onclick="handleLogin()">Login / Unlock</button>
+<button id="skipPinBtn" type="button" onclick="skipPin()" style="display:none">Skip for now</button>
+<p id="skipPinNote" style="display:none;font-size:.75rem;color:#64748b;margin-top:8px">You can turn on the PIN lock later in ⚙️ Settings.</p>
 <p id="forgotPinLink" style="font-size:.8rem;color:var(--primary);margin-top:10px;cursor:pointer;text-decoration:underline" onclick="showForgotPin()">Forgot PIN?</p>
 <p id="backLoginLink" style="display:none;font-size:.8rem;color:var(--primary);margin-top:10px;cursor:pointer;text-decoration:underline" onclick="handleLogout()">← Back</p>
 <p style="font-size:.78rem;color:#64748b;margin-top:10px;cursor:pointer;text-decoration:underline" onclick="openPrivacy()" id="privLinkLogin">🔒 Privacy Policy</p>
@@ -374,17 +494,20 @@ body.dark #repClose{background:#334155;color:#e2e8f0}
 <div class="header-controls">
 <button type="button" class="action-btn" id="setBtn" title="Settings" aria-label="Settings" aria-haspopup="true" aria-expanded="false" onclick="toggleSettings()">⚙️</button>
 <div id="setMenu" class="set-menu" style="display:none">
-<div class="set-row"><span id="setLangLbl">Language</span><select id="langSelect" class="set-select" onchange="changeLanguage()">
+<div class="set-row"><div class="sl"><span class="si">🌐</span><span id="setLangLbl">Language</span></div><select id="langSelect" class="set-select" onchange="changeLanguage()">
 <option value="en">English</option><option value="ml">മലയാളം</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option>
 </select></div>
-<div class="set-row"><span id="setCurLbl">Currency</span><select id="currencySelect" class="set-select" onchange="updateCurrency()">
+<div class="set-row"><div class="sl"><span class="si">💱</span><span id="setCurLbl">Currency</span></div><select id="currencySelect" class="set-select" onchange="updateCurrency()">
 <option value="₹">₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option><option value="AED ">AED</option><option value="SAR ">SAR</option><option value="QAR ">QAR</option>
 </select></div>
-<div class="set-row"><span id="setThemeLbl">Dark mode</span><button class="set-btn" id="themeBtn" aria-label="Dark mode" onclick="toggleTheme()">🌙</button></div>
-<div class="set-row"><span id="setSoundLbl">Sound</span><button class="set-btn" id="soundBtn" aria-label="Sound" onclick="toggleSound()">🔊</button></div>
-<div class="set-row"><span id="setPrivLbl">Privacy Policy</span><button class="set-btn" id="privBtn" title="Privacy Policy" aria-label="Privacy Policy" onclick="closeSettings();openPrivacy()">ℹ️</button></div>
+<div class="set-row"><div class="sl"><span class="si">🌙</span><span id="setThemeLbl">Dark mode</span></div><button class="set-btn" id="themeBtn" aria-label="Dark mode" onclick="toggleTheme()">🌙</button></div>
+<div class="set-row"><div class="sl"><span class="si">🔊</span><span id="setSoundLbl">Sound</span></div><button class="set-btn" id="soundBtn" aria-label="Sound" onclick="toggleSound()">🔊</button></div>
+<div class="set-row nav"><div class="sl"><span class="si">🔐</span><span id="setPinLbl">PIN Lock</span></div><button class="set-btn" id="pinBtn" onclick="enablePin()"></button></div>
+<div class="set-row nav"><div class="sl"><span class="si">💾</span><span id="setBakLbl">Backup</span></div><button class="set-btn" id="bakBtn" aria-label="Backup" onclick="goBackup()">›</button></div>
+<div class="set-row nav"><div class="sl"><span class="si">✨</span><span id="setAboutLbl">About</span></div><button class="set-btn" id="aboutBtn" aria-label="About" onclick="closeSettings();openAbout()">›</button></div>
+<div class="set-row nav"><div class="sl"><span class="si">📄</span><span id="setPrivLbl">Privacy Policy</span></div><button class="set-btn" id="privBtn" title="Privacy Policy" aria-label="Privacy Policy" onclick="closeSettings();openPrivacy()">›</button></div>
+<div class="set-row" id="lockRow" style="display:none"><button type="button" class="lock-row" id="lockBtn" onclick="closeSettings();handleLogout()">🔒 Lock</button></div>
 </div>
-<button class="action-btn" onclick="handleLogout()">Lock</button>
 </div>
 </header>
 
@@ -505,7 +628,8 @@ body.dark #repClose{background:#334155;color:#e2e8f0}
 <div id="pdfMsg" class="app-status-msg"></div>
 <div class="section-title" style="margin-top:14px">Last 6 months <small style="font-weight:400;font-size:.7rem"><span style="color:var(--income)">■</span> in <span style="color:var(--expense)">■</span> out</small></div>
 <div id="repTrend" class="trend"></div>
-<div class="section-title" style="margin-top:18px">💾 Backup & Reminders</div>
+<div class="section-title" id="backupHead" style="margin-top:18px">💾 Backup & Reminders</div>
+<p class="backup-note">💡 Your data is saved only on this phone. Clearing browser or app data, or uninstalling the app, can erase it. Export a backup regularly.</p>
 <div id="repMsg" class="app-status-msg"></div>
 <div class="grid-2" style="margin-bottom:0">
 <button class="btn-submit" onclick="exportJSON()">⬇️ Export Backup</button>
@@ -567,6 +691,9 @@ document.getElementById('currencySelect').value=currency;
 document.getElementById('langSelect').value=lang;
 document.getElementById('soundBtn').innerText=soundEnabled?'🔊':'🔇';
 
+let pinOff=!savedPin&&localStorage.getItem('co_pin_off')==='1';
+let pinFromSettings=false;
+if(pinOff){isSettingUp=false;loginMode='login';document.getElementById('loginScreen').style.display='none';}
 if(isSettingUp){
  document.getElementById('confirmPinDiv').style.display='block';
  document.getElementById('setupSecQDiv').style.display='block';
@@ -669,7 +796,7 @@ de:{shareDone:'Wähle im Teilen-Menü Drive / Files / WhatsApp, um die Datei zu 
 function m(k,a){const v=(MSG[lang]&&MSG[lang][k])||MSG.en[k];return typeof v==='function'?v(a):v;}
 const POLICY={
 en:{title:'🔒 Privacy Policy',close:'Close',link:'🔒 Privacy Policy',html:`
-<p class="upd">Last updated: 28 November 2026</p>
+<p class="upd">Last updated: 3 December 2026</p>
 <p>Expeniq is a simple, offline personal money tracker made by <b>Rizon Studio</b>. This page explains in plain words what the app does and what happens to your data.</p>
 <h4>1. Short summary</h4>
 <ul><li>Expeniq does <b>not collect, upload, sell or share</b> your data.</li><li>Everything you enter stays <b>only on your own device</b>.</li><li>No account, no sign-up, no ads, no tracking. After the first load it works without an internet connection.</li></ul>
@@ -681,7 +808,7 @@ en:{title:'🔒 Privacy Policy',close:'Close',link:'🔒 Privacy Policy',html:`
 <h4>4. Please do not enter sensitive numbers</h4>
 <p>Do not type card numbers, CVV, bank passwords, OTPs or UPI PINs anywhere in the app. Expeniq only needs a name (for example "HDFC Credit Card") and an amount. The app blocks entries that look like card numbers.</p>
 <h4>5. How the PIN works</h4>
-<p>The 4-digit PIN and security answer only lock the app screen on your device. They are a convenience lock, not strong encryption. The stored data itself is not encrypted, so anyone who can unlock your phone or access the app's storage may be able to read it. Please also use your phone's own screen lock. If you forget the PIN, you can reset it with your security answer. If you also forget the answer, the only way to continue is to clear the app's data, which deletes everything.</p>
+<p>The PIN lock is optional. You can skip it when you first open the app and turn it on later in Settings. Without a PIN, anyone who opens the app on your phone can see your data. If you turn it on, the 4-digit PIN and security answer only lock the app screen on your device. They are a convenience lock, not strong encryption. The stored data itself is not encrypted, so anyone who can unlock your phone or access the app's storage may be able to read it. Please also use your phone's own screen lock. If you forget the PIN, you can reset it with your security answer. If you also forget the answer, the only way to continue is to clear the app's data, which deletes everything.</p>
 <h4>6. How the main features work</h4>
 <ul><li><b>Home:</b> add income and expenses with a category and payment method (cash, UPI, debit card, credit card). ATM withdrawals, and cash deposits made from cash in hand, only move money between cash and your bank. These moves are not counted as income or expense. A cash deposit marked as "Other money" (new money from outside) adds to your bank balance and net balance without reducing cash in hand, and is counted as income. Correcting a cash or bank balance with the pencil button adds a "Balance Correction" entry that is not counted as income or expense.</li><li><b>Banks:</b> balances you type for your bank accounts, wallets and other accounts.</li><li><b>Loans / Pending:</b> loans, EMIs, credit card dues and money you are to receive. Mark them settled to remove them from your net balance.</li><li><b>Report:</b> monthly summary and 6-month chart, calculated on your device.</li><li><b>Languages:</b> the app can be shown in several languages. Your language choice is saved only on your device.</li></ul>
 <h4>7. Backup, Export and Import</h4>
@@ -908,6 +1035,42 @@ const UI={
 [`Income added: {amt}`]:[`വരവ് ചേർത്തു: {amt}`,`आय जोड़ी गई: {amt}`,`வரவு சேர்க்கப்பட்டது: {amt}`,`تمت إضافة دخل: {amt}`,`Ingreso añadido: {amt}`,`Revenu ajouté : {amt}`,`Einnahme hinzugefügt: {amt}`],
 [`Expense added: {amt}`]:[`ചെലവ് ചേർത്തു: {amt}`,`खर्च जोड़ा गया: {amt}`,`செலவு சேர்க்கப்பட்டது: {amt}`,`تمت إضافة مصروف: {amt}`,`Gasto añadido: {amt}`,`Dépense ajoutée : {amt}`,`Ausgabe hinzugefügt: {amt}`],
 [`Entry updated`]:[`എൻട്രി പുതുക്കി`,`एंट्री अपडेट हुई`,`பதிவு புதுப்பிக்கப்பட்டது`,`تم تحديث القيد`,`Registro actualizado`,`Écriture mise à jour`,`Eintrag aktualisiert`],
+[`Skip for now`]:[`ഇപ്പോൾ വേണ്ട`,`अभी छोड़ें`,`இப்போது தவிர்`,`تخطَّ الآن`,`Omitir por ahora`,`Passer pour l'instant`,`Vorerst überspringen`],
+[`You can turn on the PIN lock later in ⚙️ Settings.`]:[`PIN ലോക്ക് പിന്നീട് ⚙️ ക്രമീകരണത്തിൽ നിന്ന് ഓൺ ചെയ്യാം.`,`PIN लॉक बाद में ⚙️ सेटिंग्स से चालू कर सकते हैं।`,`PIN பூட்டை பின்னர் ⚙️ அமைப்புகளில் இயக்கலாம்.`,`يمكنك تفعيل قفل PIN لاحقًا من ⚙️ الإعدادات.`,`Puedes activar el bloqueo con PIN más tarde en ⚙️ Ajustes.`,`Vous pourrez activer le verrouillage par PIN plus tard dans ⚙️ Réglages.`,`Du kannst die PIN-Sperre später in ⚙️ Einstellungen aktivieren.`],
+[`PIN Lock`]:[`PIN ലോക്ക്`,`PIN लॉक`,`PIN பூட்டு`,`قفل PIN`,`Bloqueo con PIN`,`Verrouillage PIN`,`PIN-Sperre`],
+[`Turn on`]:[`ഓൺ ചെയ്യുക`,`चालू करें`,`இயக்கு`,`تفعيل`,`Activar`,`Activer`,`Aktivieren`],
+[`On`]:[`ഓൺ`,`चालू`,`இயக்கத்தில்`,`مفعّل`,`Activado`,`Activé`,`An`],
+[`Backup`]:[`ബാക്കപ്പ്`,`बैकअप`,`காப்புப்பிரதி`,`نسخ احتياطي`,`Copia de seguridad`,`Sauvegarde`,`Backup`],
+[`Your data is saved only on this phone. Clearing browser or app data, or uninstalling the app, can erase it. Export a backup regularly.`]:[`നിങ്ങളുടെ കണക്കുകൾ ഈ ഫോണിൽ മാത്രമാണ് സേവ് ആകുന്നത്. ബ്രൗസർ/ആപ്പ് ഡാറ്റ ക്ലിയർ ചെയ്യുകയോ ആപ്പ് അൺഇൻസ്റ്റാൾ ചെയ്യുകയോ ചെയ്താൽ അവ നഷ്ടപ്പെടാം. ഇടയ്ക്കിടെ ബാക്കപ്പ് എടുക്കുക.`,`आपका डेटा सिर्फ़ इसी फ़ोन में सेव रहता है। ब्राउज़र/ऐप का डेटा साफ़ करने या ऐप अनइंस्टॉल करने पर वह मिट सकता है। नियमित रूप से बैकअप एक्सपोर्ट करें।`,`உங்கள் தரவு இந்த தொலைபேசியில் மட்டுமே சேமிக்கப்படும். உலாவி/செயலி தரவை அழித்தாலோ செயலியை நீக்கினாலோ அது அழியலாம். அவ்வப்போது காப்புப்பிரதி எடுக்கவும்.`,`يتم حفظ بياناتك على هذا الهاتف فقط. قد تُمحى عند مسح بيانات المتصفح أو التطبيق أو حذف التطبيق. صدّر نسخة احتياطية بانتظام.`,`Tus datos se guardan solo en este teléfono. Borrar los datos del navegador o de la app, o desinstalar la app, puede eliminarlos. Exporta una copia de seguridad con regularidad.`,`Vos données sont enregistrées uniquement sur ce téléphone. Effacer les données du navigateur ou de l'application, ou désinstaller l'application, peut les supprimer. Exportez régulièrement une sauvegarde.`,`Deine Daten werden nur auf diesem Handy gespeichert. Das Löschen von Browser- oder App-Daten oder das Deinstallieren der App kann sie entfernen. Exportiere regelmäßig ein Backup.`],
+[`Welcome! Add your first entry`]:[`സ്വാഗതം! ആദ്യ എൻട്രി ചേർക്കൂ`,`स्वागत है! पहली प्रविष्टि जोड़ें`,`வரவேற்கிறோம்! முதல் பதிவைச் சேர்க்கவும்`,`مرحبًا! أضف أول إدخال`,`¡Bienvenido! Añade tu primer registro`,`Bienvenue ! Ajoutez votre première entrée`,`Willkommen! Füge deinen ersten Eintrag hinzu`],
+[`Enter an amount and a category. Your balance, month bar and report update right away.`]:[`തുകയും കാറ്റഗറിയും നൽകൂ. ബാലൻസും മാസ ബാറും റിപ്പോർട്ടും ഉടനെ മാറും.`,`राशि और श्रेणी दर्ज करें। शेष राशि, मासिक बार और रिपोर्ट तुरंत बदल जाएंगे।`,`தொகையையும் வகையையும் உள்ளிடவும். இருப்பு, மாத பார், அறிக்கை உடனே மாறும்.`,`أدخل المبلغ والفئة. يتحدّث الرصيد وشريط الشهر والتقرير فورًا.`,`Introduce un importe y una categoría. El saldo, la barra del mes y el informe se actualizan al instante.`,`Saisissez un montant et une catégorie. Le solde, la barre du mois et le rapport se mettent à jour aussitôt.`,`Gib Betrag und Kategorie ein. Saldo, Monatsbalken und Bericht aktualisieren sich sofort.`],
+[`+ Add First Entry`]:[`+ ആദ്യ എൻട്രി ചേർക്കുക`,`+ पहली प्रविष्टि जोड़ें`,`+ முதல் பதிவைச் சேர்`,`+ أضف أول إدخال`,`+ Añadir primer registro`,`+ Ajouter la première entrée`,`+ Ersten Eintrag hinzufügen`],
+[`About`]:[`ആപ്പിനെക്കുറിച്ച്`,`ऐप के बारे में`,`பற்றி`,`حول التطبيق`,`Acerca de`,`À propos`,`Über die App`],
+[`Simple money tracker`]:[`ലളിതമായ പണക്കണക്ക് ആപ്പ്`,`सरल खर्च ट्रैकर`,`எளிய பண கண்காணிப்பு`,`متتبع مالي بسيط`,`Control de dinero sencillo`,`Suivi d'argent simple`,`Einfacher Geld-Tracker`],
+[`No ads`]:[`പരസ്യങ്ങൾ ഇല്ല`,`कोई विज्ञापन नहीं`,`விளம்பரங்கள் இல்லை`,`بدون إعلانات`,`Sin anuncios`,`Sans publicité`,`Keine Werbung`],
+[`Your data stays on your phone`]:[`നിങ്ങളുടെ കണക്കുകൾ ഫോണിൽ തന്നെ`,`आपका डेटा आपके फ़ोन में ही रहता है`,`உங்கள் தரவு உங்கள் தொலைபேசியிலேயே இருக்கும்`,`تبقى بياناتك على هاتفك`,`Tus datos se quedan en tu teléfono`,`Vos données restent sur votre téléphone`,`Deine Daten bleiben auf deinem Handy`],
+[`Works offline`]:[`ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും`,`बिना इंटरनेट के भी काम करता है`,`இணையம் இல்லாமலும் செயல்படும்`,`يعمل بدون إنترنت`,`Funciona sin conexión`,`Fonctionne hors ligne`,`Funktioniert offline`],
+[`Version`]:[`പതിപ്പ്`,`संस्करण`,`பதிப்பு`,`الإصدار`,`Versión`,`Version`,`Version`],
+[`Yesterday`]:[`ഇന്നലെ`,`कल`,`நேற்று`,`أمس`,`Ayer`,`Hier`,`Gestern`],
+[`Deleted`]:[`ഡിലീറ്റ് ചെയ്തു`,`हटाया गया`,`நீக்கப்பட்டது`,`تم الحذف`,`Eliminado`,`Supprimé`,`Gelöscht`],
+[`Restored`]:[`തിരികെ കൊണ്ടുവന്നു`,`वापस लाया गया`,`மீட்கப்பட்டது`,`تمت الاستعادة`,`Restaurado`,`Restauré`,`Wiederhergestellt`],
+[`No bank accounts yet`]:[`ബാങ്ക് അക്കൗണ്ടുകൾ ഇല്ല`,`अभी कोई बैंक खाता नहीं`,`வங்கி கணக்குகள் இல்லை`,`لا توجد حسابات بنكية بعد`,`Aún no hay cuentas bancarias`,`Aucun compte bancaire pour l'instant`,`Noch keine Bankkonten`],
+[`Add your bank or wallet above to track its balance.`]:[`ബാലൻസ് അറിയാൻ മുകളിൽ നിങ്ങളുടെ ബാങ്കോ വാലറ്റോ ചേർക്കുക.`,`शेष राशि देखने के लिए ऊपर अपना बैंक या वॉलेट जोड़ें।`,`இருப்பைக் கண்காணிக்க மேலே உங்கள் வங்கி அல்லது வாலெட்டைச் சேர்க்கவும்.`,`أضف بنكك أو محفظتك أعلاه لمتابعة الرصيد.`,`Añade arriba tu banco o monedero para seguir su saldo.`,`Ajoutez ci-dessus votre banque ou portefeuille pour suivre son solde.`,`Füge oben deine Bank oder Wallet hinzu, um den Saldo zu verfolgen.`],
+[`No loans or dues yet`]:[`ലോണുകളോ ഡ്യൂകളോ ഇല്ല`,`अभी कोई ऋण या देय नहीं`,`கடன்கள் அல்லது நிலுவைகள் இல்லை`,`لا توجد قروض أو مستحقات بعد`,`Aún no hay préstamos ni pagos`,`Aucun prêt ni échéance pour l'instant`,`Noch keine Kredite oder Fälligkeiten`],
+[`Add a loan, EMI or credit card above to get due reminders.`]:[`ഡ്യൂ റിമൈൻഡർ കിട്ടാൻ മുകളിൽ ലോണോ EMI-യോ ക്രെഡിറ്റ് കാർഡോ ചേർക്കുക.`,`देय तिथि के रिमाइंडर के लिए ऊपर ऋण, EMI या क्रेडिट कार्ड जोड़ें।`,`நிலுவை நினைவூட்டல்களுக்கு மேலே கடன், EMI அல்லது கிரெடிட் கார்டைச் சேர்க்கவும்.`,`أضف قرضًا أو قسطًا أو بطاقة ائتمان أعلاه لتصلك تذكيرات الاستحقاق.`,`Añade arriba un préstamo, cuota o tarjeta de crédito para recibir recordatorios.`,`Ajoutez ci-dessus un prêt, une mensualité ou une carte de crédit pour recevoir des rappels.`,`Füge oben einen Kredit, eine Rate oder Kreditkarte hinzu, um Erinnerungen zu erhalten.`],
+[`Nothing pending yet`]:[`കിട്ടാനുള്ളത് ഒന്നുമില്ല`,`अभी कुछ बकाया नहीं`,`வர வேண்டியது எதுவும் இல்லை`,`لا توجد مبالغ مستحقة بعد`,`Nada pendiente todavía`,`Rien en attente pour l'instant`,`Noch nichts ausstehend`],
+[`Add money that others owe you above.`]:[`മറ്റുള്ളവർ നിങ്ങൾക്ക് തരാനുള്ള പണം മുകളിൽ ചേർക്കുക.`,`दूसरों से मिलने वाला पैसा ऊपर जोड़ें।`,`பிறர் உங்களுக்குத் தர வேண்டிய பணத்தை மேலே சேர்க்கவும்.`,`أضف أعلاه الأموال التي يدين بها الآخرون لك.`,`Añade arriba el dinero que otros te deben.`,`Ajoutez ci-dessus l'argent que les autres vous doivent.`,`Füge oben Geld hinzu, das andere dir schulden.`],
+[`Skip`]:[`ഒഴിവാക്കുക`,`छोड़ें`,`தவிர்`,`تخطي`,`Omitir`,`Passer`,`Überspringen`],
+[`Next`]:[`അടുത്തത്`,`आगे`,`அடுத்து`,`التالي`,`Siguiente`,`Suivant`,`Weiter`],
+[`Get started`]:[`തുടങ്ങാം`,`शुरू करें`,`தொடங்குங்கள்`,`ابدأ`,`Empezar`,`Commencer`,`Los geht's`],
+[`Track every expense`]:[`ഓരോ ചെലവും രേഖപ്പെടുത്തൂ`,`हर खर्च दर्ज करें`,`ஒவ்வொரு செலவையும் பதிவு செய்யுங்கள்`,`سجّل كل مصروف`,`Registra cada gasto`,`Suivez chaque dépense`,`Erfasse jede Ausgabe`],
+[`Add income and expenses in seconds. See your balance and your month at a glance.`]:[`വരവും ചെലവും നിമിഷങ്ങൾക്കുള്ളിൽ ചേർക്കാം. ബാലൻസും മാസത്തെ കണക്കും ഒറ്റ നോട്ടത്തിൽ.`,`आय और खर्च सेकंडों में जोड़ें। शेष राशि और महीने का हिसाब एक नज़र में देखें।`,`வருமானம், செலவை சில நொடிகளில் சேர்க்கலாம். இருப்பையும் மாத கணக்கையும் ஒரே பார்வையில் காணலாம்.`,`أضف الدخل والمصروفات في ثوانٍ. شاهد رصيدك وشهرك في لمحة.`,`Añade ingresos y gastos en segundos. Mira tu saldo y tu mes de un vistazo.`,`Ajoutez revenus et dépenses en quelques secondes. Voyez votre solde et votre mois d'un coup d'œil.`,`Erfasse Einnahmen und Ausgaben in Sekunden. Sieh Saldo und Monat auf einen Blick.`],
+[`Everything in one place`]:[`എല്ലാം ഒരിടത്ത്`,`सब कुछ एक जगह`,`அனைத்தும் ஒரே இடத்தில்`,`كل شيء في مكان واحد`,`Todo en un solo lugar`,`Tout au même endroit`,`Alles an einem Ort`],
+[`Cash, banks, credit cards, loans and money owed to you.`]:[`ക്യാഷ്, ബാങ്ക്, ക്രെഡിറ്റ് കാർഡ്, ലോൺ, കിട്ടാനുള്ള പണം.`,`नकद, बैंक, क्रेडिट कार्ड, ऋण और आपको मिलने वाला पैसा।`,`பணம், வங்கி, கிரெடிட் கார்டு, கடன் மற்றும் வர வேண்டிய தொகை.`,`النقد والبنوك وبطاقات الائتمان والقروض والمبالغ المستحقة لك.`,`Efectivo, bancos, tarjetas de crédito, préstamos y dinero que te deben.`,`Espèces, banques, cartes de crédit, prêts et argent qu'on vous doit.`,`Bargeld, Banken, Kreditkarten, Kredite und Geld, das dir geschuldet wird.`],
+[`Private and offline`]:[`സ്വകാര്യവും ഓഫ്‌ലൈനും`,`निजी और ऑफ़लाइन`,`தனிப்பட்டது மற்றும் ஆஃப்லைன்`,`خاص ويعمل دون إنترنت`,`Privado y sin conexión`,`Privé et hors ligne`,`Privat und offline`],
+[`Your data stays on your phone. No account, no ads. Take a backup now and then.`]:[`കണക്കുകൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ. അക്കൗണ്ട് വേണ്ട, പരസ്യമില്ല. ഇടയ്ക്കിടെ ബാക്കപ്പ് എടുക്കുക.`,`आपका डेटा आपके फ़ोन में ही रहता है। न अकाउंट, न विज्ञापन। समय-समय पर बैकअप लें।`,`உங்கள் தரவு உங்கள் தொலைபேசியிலேயே இருக்கும். கணக்கு தேவையில்லை, விளம்பரம் இல்லை. அவ்வப்போது காப்புப்பிரதி எடுக்கவும்.`,`تبقى بياناتك على هاتفك. بلا حساب وبلا إعلانات. خذ نسخة احتياطية بين حين وآخر.`,`Tus datos se quedan en tu teléfono. Sin cuenta, sin anuncios. Haz una copia de seguridad de vez en cuando.`,`Vos données restent sur votre téléphone. Sans compte, sans publicité. Faites une sauvegarde de temps en temps.`,`Deine Daten bleiben auf deinem Handy. Kein Konto, keine Werbung. Erstelle ab und zu ein Backup.`],
+[`Welcome`]:[`സ്വാഗതം`,`स्वागत है`,`வரவேற்கிறோம்`,`مرحبًا`,`Bienvenido`,`Bienvenue`,`Willkommen`],
+[`by Rizon Studio`]:[`Rizon Studio നിർമ്മിച്ചത്`,`Rizon Studio द्वारा`,`Rizon Studio வழங்குவது`,`من Rizon Studio`,`por Rizon Studio`,`par Rizon Studio`,`von Rizon Studio`],
 [`← Back`]:[`← തിരികെ`,`← वापस`,`← பின்செல்`,`← رجوع`,`← Volver`,`← Retour`,`← Zurück`],
 [`Wrong PIN! Try again.`]:[`തെറ്റായ PIN! വീണ്ടും ശ്രമിക്കുക.`,`गलत PIN! फिर कोशिश करें।`,`தவறான PIN! மீண்டும் முயற்சிக்கவும்.`,`PIN خاطئ! حاول مرة أخرى.`,`¡PIN incorrecto! Inténtalo de nuevo.`,`PIN incorrect ! Réessayez.`,`Falsche PIN! Versuche es erneut.`],
 [`Please enter a valid amount!`]:[`ശരിയായ തുക നൽകുക!`,`कृपया सही राशि दर्ज करें!`,`சரியான தொகையை உள்ளிடவும்!`,`أدخل مبلغاً صحيحاً!`,`¡Ingresa un monto válido!`,`Entrez un montant valide !`,`Bitte gültigen Betrag eingeben!`],
@@ -1313,7 +1476,7 @@ function playMonthBar(){
 /* ---- The entry form opens over the screen ---- */
 let toastTimer=0;
 function showToast(msg){
- const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ const t=document.getElementById('toast');t.classList.remove('has-undo');t.textContent=msg;t.classList.add('show');
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
 }
 function openMonthReport(){
@@ -1323,6 +1486,19 @@ function openMonthReport(){
  const c=document.getElementById('repClose');c.textContent='✕ '+Tx('Close');c.style.display='inline-block';
 }
 function closeMonthReport(){switchTab('tabTxn',document.getElementById('tabBtnTxn'));}
+let undoSnap=null,undoAfter='';
+function showUndoToast(msg){
+ const t=document.getElementById('toast');t.textContent='';
+ const sp=document.createElement('span');sp.textContent=msg;
+ const b=document.createElement('button');b.type='button';b.className='toast-undo';b.textContent=Tx('Undo');b.onclick=undoDelete;
+ t.appendChild(sp);t.appendChild(b);t.classList.add('show','has-undo');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.remove('show');undoSnap=null;},6000);
+}
+function undoDelete(){
+ if(!undoSnap)return;
+ if(JSON.stringify(db)!==undoAfter){undoSnap=null;document.getElementById('toast').classList.remove('show');return;}
+ db=JSON.parse(undoSnap);undoSnap=null;saveData();showToast(Tx('Restored'));
+}
 function openEntry(){
  document.getElementById('toast').classList.remove('show');
  const sh=document.getElementById('entrySheet');
@@ -1429,6 +1605,39 @@ function renderLoginTexts(){
  g('loginTitle').innerText=Tx(M[0]);
  g('loginDesc').innerText=loginMode==='recover'?Tx(localStorage.getItem('co_user_q')||'What is your favorite food?'):Tx(M[1]);
  g('loginBtn').innerText=Tx(M[2]);g('secAnswerInput').placeholder=Tx(M[3]);
+ const sk=g('skipPinBtn'),on=loginMode==='setup';
+ sk.style.display=on?'block':'none';g('skipPinNote').style.display=on&&!pinFromSettings?'block':'none';
+ sk.innerText=Tx(pinFromSettings?'Cancel':'Skip for now');g('skipPinNote').innerText=Tx('You can turn on the PIN lock later in ⚙️ Settings.');
+}
+function updatePinUi(){
+ const has=!!savedPin,lb=document.getElementById('lockRow'),pb=document.getElementById('pinBtn');
+ if(lb)lb.style.display=has?'flex':'none';
+ if(pb){pb.textContent=has?Tx('On')+' ✅':Tx('Turn on');pb.disabled=has;pb.style.opacity=has?'.75':'';}
+}
+function enablePin(){
+ if(savedPin)return;
+ closeSettings();
+ const g=id=>document.getElementById(id);
+ pinFromSettings=true;isSettingUp=true;isRecovering=false;loginMode='setup';
+ g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';
+ g('pinInput').style.display='block';g('confirmPinDiv').style.display='block';g('setupSecQDiv').style.display='block';g('secQuestion').style.display='block';
+ g('forgotPinLink').style.display='none';g('backLoginLink').style.display='none';g('statusMsg').style.display='none';
+ renderLoginTexts();g('loginScreen').style.display='flex';
+}
+function skipPin(){
+ const g=id=>document.getElementById(id);
+ const first=!pinFromSettings;
+ isSettingUp=false;loginMode='login';pinFromSettings=false;
+ if(first){try{localStorage.setItem('co_pin_off','1');}catch(e){}pinOff=true;}
+ g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';g('statusMsg').style.display='none';
+ g('loginScreen').style.display='none';updatePinUi();
+ if(first){playHome();showToast(Tx('You can turn on the PIN lock later in ⚙️ Settings.'));}
+}
+function openAbout(){document.getElementById('aboutModal').style.display='flex';}
+function closeAbout(){document.getElementById('aboutModal').style.display='none';}
+function goBackup(){
+ closeSettings();switchTab('tabRep',document.getElementById('tabBtnRep'));
+ const h=document.getElementById('backupHead');if(h)h.scrollIntoView({behavior:lessMotion()?'auto':'smooth',block:'start'});
 }
 function showForgotPin(){
  isRecovering=true;loginMode='recover';
@@ -1466,7 +1675,7 @@ async function handleLogin(){
   if(!a){showMessage(Tx("Please provide a security answer!"),false);return;}
   const hp=await hashSecret(pin),ha=await hashSecret(a);
   localStorage.setItem('co_user_pin',hp);localStorage.setItem('co_user_q',q);localStorage.setItem('co_user_ans',ha);
-  savedPin=hp;savedAns=ha;isSettingUp=false;clearFails();playBeep();
+  savedPin=hp;savedAns=ha;isSettingUp=false;clearFails();playBeep();try{localStorage.removeItem('co_pin_off');}catch(e){}pinOff=false;pinFromSettings=false;g('skipPinBtn').style.display='none';g('skipPinNote').style.display='none';updatePinUi();
   g('loginScreen').style.display='none';playHome();loginMode='login';showMessage(Tx("Setup completed successfully!"),true);
  }else{
   if(await checkSecret(pin,savedPin)){
@@ -1479,6 +1688,7 @@ async function handleLogin(){
  }finally{_loginBusy=false;}
 }
 function handleLogout(){
+ if(!savedPin)return;
  closeEntry();hideEntry(true);document.getElementById('toast').classList.remove('show');
  const g=id=>document.getElementById(id);
  g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';
@@ -1667,6 +1877,7 @@ function deleteItem(type,index){
 function closeModal(ok){
  document.getElementById('customModal').style.display='none';
  if(ok&&deleteTargetType!==''&&deleteTargetIndex!==null){
+  const snap=JSON.stringify(db);
   if(editIdx!==null)cancelEdit(true);
   let pairIdx=-1;
   if(deleteTargetType==='txns'){const dt=db.txns[deleteTargetIndex];applyEffect(dt,-1);
@@ -1679,6 +1890,7 @@ function closeModal(ok){
   db[deleteTargetType].splice(deleteTargetIndex,1);
   if(pairIdx>=0)db.txns.splice(pairIdx>deleteTargetIndex?pairIdx-1:pairIdx,1);
   saveData();
+  if(!saveFailed){undoSnap=snap;undoAfter=JSON.stringify(db);showUndoToast(Tx('Deleted'));}
  }
  deleteTargetType='';deleteTargetIndex=null;
 }
@@ -1951,6 +2163,7 @@ function updateMonthFilter(){
 
 function setSettings(open){
  document.getElementById('setMenu').style.display=open?'block':'none';
+ document.body.classList.toggle('menu-open',!!open);
  document.getElementById('setBtn').setAttribute('aria-expanded',String(open));
 }
 function toggleSettings(){setSettings(document.getElementById('setMenu').style.display==='none');}
@@ -1960,7 +2173,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings();});
 /* ---- The phone's Back button closes the form or box that is open, instead of leaving the app ----
    While something is open there is one extra history step; Back uses it up. */
 const BACK_LAYERS=[
- ['privacyModal',()=>closePrivacy()],['confirmModal',()=>confirmClose(false)],['customModal',()=>closeModal(false)],
+ ['privacyModal',()=>closePrivacy()],['aboutModal',()=>closeAbout()],['confirmModal',()=>confirmClose(false)],['customModal',()=>closeModal(false)],
  ['pickModal',()=>closePick()],['cashModal',()=>cashClose(false)],['settleModal',()=>settleClose(false)],['balModal',()=>balClose(false)],
  ['setMenu',()=>closeSettings()],['entrySheet',()=>closeEntry()],['repClose',()=>closeMonthReport()]];
 const layerOpen=id=>{if(id==='entrySheet')return sheetOpen();const d=document.getElementById(id).style.display;return !!d&&d!=='none';};
@@ -1984,17 +2197,28 @@ BACK_LAYERS.forEach(l=>backWatch.observe(document.getElementById(l[0]),{attribut
 queueBackSync();
 
 function updateSettingsLabels(){
- [['setLangLbl','Language'],['setCurLbl','Currency'],['setThemeLbl','Dark mode'],['setSoundLbl','Sound'],['setPrivLbl','Privacy Policy']].forEach(x=>{document.getElementById(x[0]).innerText=Tx(x[1]);});
- document.getElementById('repClose').textContent='✕ '+Tx('Close');
+ [['setLangLbl','Language'],['setCurLbl','Currency'],['setThemeLbl','Dark mode'],['setSoundLbl','Sound'],['setPrivLbl','Privacy Policy'],['setPinLbl','PIN Lock'],['setBakLbl','Backup'],['setAboutLbl','About']].forEach(x=>{document.getElementById(x[0]).innerText=Tx(x[1]);});
+ document.getElementById('repClose').textContent='✕ '+Tx('Close');updatePinUi();
  const b=document.getElementById('setBtn');b.title=Tx('Settings');b.setAttribute('aria-label',Tx('Settings'));
 }
 
+const LTAG={en:'en-IN',ml:'ml-IN',hi:'hi-IN',ta:'ta-IN',ar:'ar',es:'es',fr:'fr',de:'de'};
+function dayLabel(k){
+ const n=new Date();if(k===ymdOf(n))return Tx('Today');
+ n.setDate(n.getDate()-1);if(k===ymdOf(n))return Tx('Yesterday');
+ const p=k.split('-');
+ try{return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(LTAG[lang]||'en-IN',{day:'numeric',month:'short',year:'numeric'});}catch(e){return k;}
+}
+function listGuide(ic,t,x){return `<li class="empty-guide"><div class="eg-ic" aria-hidden="true">${ic}</div><b>${esc(Tx(t))}</b><p>${esc(Tx(x))}</p></li>`;}
+function emptyGuideHtml(){
+ return `<li class="empty-guide"><div class="eg-ic" aria-hidden="true">👋</div><b>${esc(Tx('Welcome! Add your first entry'))}</b><p>${esc(Tx('Enter an amount and a category. Your balance, month bar and report update right away.'))}</p><button type="button" class="btn-submit" onclick="openEntry()">${esc(Tx('+ Add First Entry'))}</button></li>`;
+}
 function render(){
  updateSettingsLabels();
  syncDate();
  const q=document.getElementById('searchTxn').value.toLowerCase();
  const txnList=document.getElementById('txnList');let h='';
- let matched=0;
+ let matched=0,lastDk='';
  const month=updateMonthFilter();
  const when=db.txns.map(t=>t.ts||Date.parse(t.date)||0);
  const order=when.map((x,k)=>k).sort((a,b)=>when[b]-when[a]||b-a);
@@ -2002,9 +2226,11 @@ function render(){
   if(month!=='all'&&txnMonthKey(t)!==month)continue;
   if(q&&!t.desc.toLowerCase().includes(q)&&!t.category.toLowerCase().includes(q)&&!catName(t.category).toLowerCase().includes(q))continue;
   if(++matched>txnLimit)continue;
+  const dk=ymdOf(tDate(t));if(dk!==lastDk){lastDk=dk;h+=`<li class="day-head">${esc(dayLabel(dk))}</li>`;}
   const color=t.type==='income'?'var(--income)':'var(--expense)',sign=t.type==='income'?'+':'-';
   h+=`<li class="item-row"><span class="tx-ic" aria-hidden="true">${catIcon(t.category)}</span><span class="tx-main"><b>[${esc(catName(t.category))}]</b> ${esc(t.desc)}<br><small style="color:#64748b">📅 ${esc(t.date||Tx('N/A'))}${accInfo(t)}</small></span><span class="tx-side" style="color:${color}">${sign}${currency}${money(t.amount)}<span class="tx-btns"><button class="mini-btn" onclick="editTxn(${idx})">✏️</button><button class="del-btn" onclick="deleteItem('txns',${idx})">X</button></span></span></li>`;
  }
+ if(!db.txns.length&&!q)h=emptyGuideHtml();
  txnList.innerHTML=h;
  const more=document.getElementById('btnMoreTxn');
  more.style.display=matched>txnLimit?'block':'none';
@@ -2016,6 +2242,9 @@ function render(){
  document.getElementById('loanList').innerHTML=db.loans.map((l,i)=>l.kind==='credit'?creditRow(l,i):row('loans',i,`<b>${esc(l.name)}</b><br><small style="color:var(--loan)">${esc(Tx('Due:'))} ${esc(l.date)}${dueTag(l)}${l.done&&l.sacc&&accDisplay(l.sacc)?' · '+esc(accDisplay(l.sacc)):''}</small>`,l.amount,l.done)).join('');
  document.getElementById('recList').innerHTML=db.receivables.map((r,i)=>row('receivables',i,`<b>${esc(r.name)}</b>${r.done?'<br><small style="color:#64748b">✔ '+esc(Tx('Received'))+(r.sacc&&accDisplay(r.sacc)?' · '+esc(accDisplay(r.sacc)):'')+'</small>':''}`,r.amount,r.done)).join('');
 
+ if(!db.banks.length)document.getElementById('bankList').innerHTML=listGuide('🏦','No bank accounts yet','Add your bank or wallet above to track its balance.');
+ if(!db.loans.length)document.getElementById('loanList').innerHTML=listGuide('📋','No loans or dues yet','Add a loan, EMI or credit card above to get due reminders.');
+ if(!db.receivables.length)document.getElementById('recList').innerHTML=listGuide('🔄','Nothing pending yet','Add money that others owe you above.');
  const T=calcTotals();
  actualBalance=signed(T.net);
  countNet();
@@ -2029,8 +2258,8 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){hiddenAt=Date.now();return;}
  const away=hiddenAt?Date.now()-hiddenAt:0;hiddenAt=null;
  const unlocked=document.getElementById('loginScreen').style.display==='none';
- if(unlocked&&away>=AUTO_LOCK_MS){
-  ['privacyModal','confirmModal','customModal','balModal','settleModal','pickModal','cashModal'].forEach(i=>document.getElementById(i).style.display='none');
+ if(unlocked&&savedPin&&away>=AUTO_LOCK_MS){
+  ['privacyModal','aboutModal','confirmModal','customModal','balModal','settleModal','pickModal','cashModal'].forEach(i=>document.getElementById(i).style.display='none');
   balTarget=null;settle=null;pickMode='';confirmCb=null;cashFlow=null;
   handleLogout();
  }
@@ -2060,6 +2289,19 @@ document.getElementById('settleChips').addEventListener('click',e=>{
 });
 applyLanguage();
 render();
+if(pinOff)playHome();
+document.querySelectorAll('.set-row.nav').forEach(r=>r.addEventListener('click',e=>{if(e.target.closest('button'))return;const b=r.querySelector('button');if(b&&!b.disabled)b.click();}));
+let obI=0;
+function obRender(){
+ document.querySelectorAll('.ob-slide').forEach((e,i)=>e.classList.toggle('on',i===obI));
+ document.querySelectorAll('.ob-dots i').forEach((e,i)=>e.classList.toggle('on',i===obI));
+ document.getElementById('obNext').textContent=Tx(obI===2?'Get started':'Next');
+}
+function obNext(){if(obI>=2){obFinish();return;}obI++;obRender();}
+function obFinish(){try{localStorage.setItem('co_onboard','1');}catch(e){}document.getElementById('onboard').style.display='none';}
+if(!savedPin&&!pinOff&&!db.txns.length){let seen=false;try{seen=localStorage.getItem('co_onboard')==='1';}catch(e){}
+ if(!seen){document.getElementById('onboard').style.display='flex';obRender();}}
+(function(){const sp=document.getElementById('splash');if(!sp)return;setTimeout(()=>{sp.classList.add('hide');setTimeout(()=>sp.remove(),450);},lessMotion()?150:1700);})();
 </script>
 
 <script>
