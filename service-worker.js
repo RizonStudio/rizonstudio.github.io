@@ -1,9 +1,9 @@
 // Expeniq service worker
 // Network-first with a 4s fallback to the cached copy on slow or failed networks.
 // Keep the 'expeniq-' prefix when changing CACHE_NAME.
-const CACHE_NAME = 'expeniq-v19';
+const CACHE_NAME = 'expeniq-v20';
 const CORE = ['./', './index.html'];
-const EXTRA = ['./manifest.json', './icon-192.png', './icon-512.png'];
+const EXTRA = ['./manifest.json', './icon-192.png', './icon-512.png', './rizon-r.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(async c => {
