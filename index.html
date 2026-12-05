@@ -10,12 +10,39 @@
 :root{--primary:#4338ca;--bg:#f8fafc;--card:#fff;--text:#1e293b;--income:#16a34a;--expense:#dc2626;--border:#e2e8f0;--loan:#d97706}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:var(--bg);color:var(--text);padding-bottom:0}
-#loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);z-index:9999;display:flex;justify-content:center;align-items:center;padding:20px}
-.login-box{background:var(--card);padding:30px 20px;border-radius:16px;width:100%;max-width:360px;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center;border:1px solid var(--border)}
+#loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,var(--bg) 0%,#e8ebfb 100%);z-index:9999;display:flex;justify-content:center;align-items:flex-start;padding:20px;overflow-y:auto}
+body.dark #loginScreen{background:linear-gradient(180deg,#0f172a 0%,#17213f 100%)}
+.login-box{background:transparent;padding:14px 0 10px;border-radius:16px;width:100%;max-width:340px;margin:auto;text-align:center}
+.lk-logo{width:60px;height:60px;border-radius:18px;box-shadow:0 10px 24px rgba(67,56,202,.35);display:block;margin:0 auto 8px}
+.lk-hello{font-size:.95rem;color:#64748b;min-height:1.2em;margin-top:-8px;margin-bottom:6px}
+.lk-steps{display:none;gap:6px;justify-content:center;margin:8px 0 14px}.lk-steps i{width:34px;height:4px;border-radius:4px;background:#d5daf0}.lk-steps i.on{background:var(--primary)}
+body.dark .lk-steps i{background:#334155}body.dark .lk-steps i.on{background:#818cf8}
+.lk-dots{display:none;gap:16px;justify-content:center;margin:12px 0 14px}.lk-dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--primary)}.lk-dots i.f{background:var(--primary)}
+#lkPad{display:none;grid-template-columns:repeat(3,66px);gap:10px 22px;justify-content:center;margin-bottom:8px}
+#lkPad button{width:66px;height:56px;padding:0;border-radius:50%;background:var(--card);color:var(--text,#1e293b);border:1px solid var(--border);box-shadow:0 2px 6px rgba(15,23,42,.06);font-size:1.35rem;font-weight:600;justify-self:center;-webkit-tap-highlight-color:transparent}
+#lkPad button:active{background:#e0e7ff}#lkPad button.lk-x{background:transparent;border:0;box-shadow:none;font-size:1.1rem;color:#64748b}#lkPad span{width:66px;height:56px}
+body.dark #lkPad button{color:#e2e8f0}body.dark #lkPad button:active{background:#334155}
+#loginScreen.kp #lkDots,#loginScreen.kp #lkPad{display:flex}#loginScreen.kp #lkPad{display:grid}
+#loginScreen.kp.sec #lkDots,#loginScreen.kp.sec #lkPad{display:none}
+#loginScreen.kp #pinInput,#loginScreen.kp #confirmPinDiv{display:none!important}
+#loginScreen.kp:not(.sec) #loginBtn,#loginScreen.kp:not(.sec) #setupSecQDiv{display:none!important}
+#loginScreen.kp.sec #setupSecQDiv{display:block!important}
+.lk-foot{font-size:.76rem;color:#64748b;margin-top:14px}
+.lk-by{font-size:.7rem;letter-spacing:.08em;color:#94a3b8;margin:10px 0 4px;opacity:0;animation:lkBy .9s ease .4s forwards}
+@keyframes lkBy{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lk-by{animation:none;opacity:1}}
 .login-box h2{margin-bottom:15px;color:var(--primary)}
+.login-box h2#loginTitle{font-size:1.05rem;margin-bottom:3px;color:inherit}
+.lk-brand{font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:12px}
+#lkSteps{}
 .login-box input,.login-box select{width:100%;padding:12px;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#f8fafc;outline:none}
 .login-box button{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer}
 .app-status-msg{font-size:.85rem;margin-bottom:12px;font-weight:600;display:none;padding:10px;border-radius:8px;text-align:center;animation:shake .3s ease}
+@keyframes lkRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#loginScreen{transition:opacity .32s ease}#loginScreen.out{opacity:0;pointer-events:none}
+#loginScreen.out .login-box{transform:scale(.97);transition:transform .32s ease}
+body.rise .container{animation:lkRise .45s ease both}
+.lk-dots.ok i{background:#16a34a;border-color:#16a34a}.lk-dots.bad{animation:shake .35s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #statusMsg{font-size:.85rem;margin-bottom:10px;font-weight:600;min-height:20px;display:none;padding:6px;border-radius:6px}
 header{background:var(--primary);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.1);position:sticky;top:0;z-index:10}
@@ -75,6 +102,59 @@ input:focus,select:focus{border-color:var(--primary);background:#fff}
 .mini-btn{background:#e0e7ff}
 .due-banner{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;padding:10px 12px;border-radius:12px;margin-bottom:14px;font-size:.85rem;font-weight:600}
 .bar-row{margin-bottom:8px;font-size:.82rem}
+#tabRep.rp{padding:0}
+.rp-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.rp-head b{font-size:1.1rem}
+.rp-pdf{border:1px solid #c7cbe8;color:var(--primary);background:var(--card);border-radius:20px;padding:0 14px;min-height:40px;font-weight:700;font-size:.8rem;cursor:pointer}
+.rp-mon{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:5px}
+.rp-mon button{width:44px;height:44px;border-radius:12px;border:0;background:#eef0fb;color:var(--primary);font-size:1.3rem;font-weight:800;cursor:pointer}
+.rp-mon button:disabled{opacity:.35;cursor:default}
+.rp-mon span{font-weight:700}
+.rp-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.rp-sum div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 6px;text-align:center}
+.rp-sum small{display:block;font-size:.66rem;color:#64748b;letter-spacing:.04em;text-transform:uppercase}
+.rp-sum b{display:block;font-size:.88rem;margin-top:3px}
+.rp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
+.rp-h{font-weight:700;font-size:.92rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.rp-h small{font-weight:500;color:#64748b;font-size:.7rem}
+.rp-donut{width:170px;height:170px;border-radius:50%;margin:4px auto 14px;position:relative}
+.rp-donut:after{content:"";position:absolute;inset:34px;background:var(--card);border-radius:50%}
+.rp-donut div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;font-size:.72rem;color:#64748b}
+.rp-donut b{font-size:1rem;color:var(--expense);margin-top:2px}
+.rp-subs{margin:12px 0 10px}
+.cal-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:12px}
+.cal-stats small{display:block;font-size:.64rem;color:#64748b;text-transform:uppercase}.cal-stats b{font-size:.86rem;display:block;margin-top:2px}
+.cal-wd,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-wd span{text-align:center;font-size:.66rem;color:#64748b;padding-bottom:4px}
+.cal-d{height:48px;border-radius:9px;background:#f5f6fa;border:0;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;line-height:1.25;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cal-d i{font-style:normal;font-weight:700;font-size:.62rem}.cal-d u{text-decoration:none;font-size:.56rem;color:var(--income);font-weight:700}
+.cal-e{background:transparent;cursor:default}
+.cal-x1{background:#fdecea}.cal-x2{background:#fbd5d1}.cal-x3{background:#f7b3ac}
+.cal-i1{background:#e6f6ec}.cal-i2{background:#c5ecd3}.cal-i3{background:#9adcb4}
+.cal-d.cal-today{box-shadow:inset 0 0 0 2px var(--primary)}.cal-d.cal-sel{outline:2px solid var(--primary);outline-offset:1px}
+.cal-leg{display:flex;gap:6px;align-items:center;font-size:.62rem;color:#64748b;margin-top:10px;justify-content:flex-end}.cal-leg s{width:14px;height:10px;border-radius:3px;display:inline-block}
+.cal-sel-box{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;font-size:.84rem}
+.cal-sel-box>b{display:block;margin-bottom:4px}.cal-sel-box div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.cal-sel-box div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dark .cal-d{background:#1e293b}body.dark .cal-e{background:transparent}
+body.dark .cal-x1{background:#3b2326}body.dark .cal-x2{background:#5a2b2f}body.dark .cal-x3{background:#7f3a3f}
+body.dark .cal-i1{background:#193326}body.dark .cal-i2{background:#1f4d33}body.dark .cal-i3{background:#256b43}.rp-donut.inc b{color:var(--income)}
+.rp-seg{display:flex;background:#eef0fb;border-radius:12px;padding:3px;margin-bottom:12px}
+.rp-seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:#64748b;font-weight:700;font-size:.85rem;cursor:pointer}
+.rp-seg button.on{background:var(--card);color:var(--primary);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+body.dark .rp-seg{background:#334155}body.dark .rp-seg button.on{background:#1e293b;color:#c7d2fe}
+.rp-r{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.rp-dot{width:30px;height:30px;border-radius:50%;flex:none}
+.rp-m{flex:1;min-width:0}.rp-t{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}.rp-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-bar{height:6px;border-radius:4px;background:#e8eaf3;margin-top:5px}.rp-bar i{display:block;height:100%;border-radius:4px}
+.rp-pc{font-size:.76rem;color:#64748b;width:38px;text-align:right;flex:none}
+.rp-bk{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;background:transparent;border:0;color:inherit;text-align:left;font-weight:700;font-size:.92rem;cursor:pointer;padding:0}
+.rp-bk em{font-style:normal;color:#64748b;font-weight:500;font-size:.76rem;display:block;margin-top:2px}
+.rp-bk .chev{color:var(--primary);font-size:1.2rem;transition:transform .2s}
+.rp-bk[aria-expanded=true] .chev{transform:rotate(180deg)}
+#bkBody{margin-top:10px}
+body.dark .rp-mon button{background:#334155;color:#c7d2fe}body.dark .rp-bar{background:#334155}body.dark .rp-pdf{border-color:#475569;color:#c7d2fe}
+[dir=rtl] .rp-bk{text-align:right}
 .bar-row .bar{height:10px;border-radius:6px;background:var(--expense);margin-top:3px}
 .trend{display:flex;gap:6px;align-items:flex-end;height:120px}
 .trend>div{flex:1;text-align:center;font-size:.65rem;color:#64748b}
@@ -462,9 +542,15 @@ body.dark .toast-undo{color:#4338ca}
 </div></div>
 
 <div id="loginScreen"><div class="login-box">
+<img class="lk-logo" src="icon-192.png" alt="" onerror="this.style.display='none'">
+<div class="lk-brand">Expeniq</div>
+<div class="lk-hello" id="lkHello"></div>
+<div class="lk-steps" id="lkSteps"><i></i><i></i><i></i></div>
 <h2 id="loginTitle">Expeniq Secure</h2>
 <p id="loginDesc" style="font-size:.85rem;color:#64748b;margin-bottom:12px">Enter your 4-digit PIN</p>
+<div class="lk-dots" id="lkDots"><i></i><i></i><i></i><i></i></div>
 <div id="statusMsg"></div>
+<div id="lkPad"><button type="button" onclick="lkPress('1')">1</button><button type="button" onclick="lkPress('2')">2</button><button type="button" onclick="lkPress('3')">3</button><button type="button" onclick="lkPress('4')">4</button><button type="button" onclick="lkPress('5')">5</button><button type="button" onclick="lkPress('6')">6</button><button type="button" onclick="lkPress('7')">7</button><button type="button" onclick="lkPress('8')">8</button><button type="button" onclick="lkPress('9')">9</button><span></span><button type="button" onclick="lkPress('0')">0</button><button type="button" class="lk-x" aria-label="Delete" onclick="lkPress('b')">⌫</button></div>
 <input type="password" id="pinInput" placeholder="Enter 4-digit PIN" maxlength="4" inputmode="numeric">
 <div id="confirmPinDiv" style="display:none;position:relative">
 <input type="password" id="confirmPinInput" placeholder="Confirm 4-digit PIN" maxlength="4" inputmode="numeric" style="padding-right:40px">
@@ -487,6 +573,8 @@ body.dark .toast-undo{color:#4338ca}
 <p id="forgotPinLink" style="font-size:.8rem;color:var(--primary);margin-top:10px;cursor:pointer;text-decoration:underline" onclick="showForgotPin()">Forgot PIN?</p>
 <p id="backLoginLink" style="display:none;font-size:.8rem;color:var(--primary);margin-top:10px;cursor:pointer;text-decoration:underline" onclick="handleLogout()">← Back</p>
 <p style="font-size:.78rem;color:#64748b;margin-top:10px;cursor:pointer;text-decoration:underline" onclick="openPrivacy()" id="privLinkLogin">🔒 Privacy Policy</p>
+<p class="lk-foot" id="lkFoot"></p>
+<p class="lk-by">by Rizon Studio</p>
 </div></div>
 
 <header>
@@ -614,21 +702,23 @@ body.dark .toast-undo{color:#4338ca}
 <ul id="recList" class="item-list" style="margin-top:12px"></ul>
 </div>
 
-<div id="tabRep" class="card tab-section">
+<div id="tabRep" class="tab-section rp">
 <div class="rep-close-row"><button type="button" id="repClose" onclick="closeMonthReport()" style="display:none"></button></div>
-<div class="section-title"><span>📊 Monthly Report</span></div>
-<input type="month" id="repMonth" onchange="renderReport()">
-<div class="grid-2" style="margin-top:10px">
-<div class="sub-box"><span>Income</span><b id="repInc" style="color:var(--income)"></b></div>
-<div class="sub-box"><span>Expense</span><b id="repExp" style="color:var(--expense)"></b></div>
-</div>
-<div class="section-title" style="margin-top:6px">Where your money went</div>
-<div id="repCats"></div>
-<button type="button" class="btn-submit" id="btnPdf" style="margin-top:12px" onclick="exportPDF()">📄 PDF Report</button>
+<div class="rp-head"><b>📊 Monthly Report</b><button type="button" class="rp-pdf" id="btnPdf" onclick="exportPDF()">📄 PDF</button></div>
 <div id="pdfMsg" class="app-status-msg"></div>
-<div class="section-title" style="margin-top:14px">Last 6 months <small style="font-weight:400;font-size:.7rem"><span style="color:var(--income)">■</span> in <span style="color:var(--expense)">■</span> out</small></div>
-<div id="repTrend" class="trend"></div>
-<div class="section-title" id="backupHead" style="margin-top:18px">💾 Backup & Reminders</div>
+<input type="month" id="repMonth" onchange="renderReport()" style="display:none">
+<div class="rp-mon"><button type="button" id="repPrev" aria-label="Previous month" onclick="repShift(-1)">‹</button><span id="repMonthLbl"></span><button type="button" id="repNext" aria-label="Next month" onclick="repShift(1)">›</button></div>
+<div class="rp-sum"><div><small>Income</small><b id="repInc" style="color:var(--income)"></b></div><div><small>Expense</small><b id="repExp" style="color:var(--expense)"></b></div><div><small id="repTotLbl">Total</small><b id="repTot"></b></div></div>
+<div class="rp-seg rp-subs"><button type="button" id="subO" onclick="repSub('o')">Overview</button><button type="button" id="subC" onclick="repSub('c')">Calendar</button></div>
+<div id="repOv">
+<div class="rp-card"><div class="rp-h"><span id="repCatTitle">Where your money went</span></div>
+<div class="rp-seg"><button type="button" id="segE" onclick="repMode('e')">Expense</button><button type="button" id="segI" onclick="repMode('i')">Income</button></div>
+<div id="repDonut"></div>
+<div id="repCats"></div></div>
+<div class="rp-card"><div class="rp-h"><span>Last 6 months</span><small><span style="color:var(--income)">■</span> in &nbsp;<span style="color:var(--expense)">■</span> out</small></div>
+<div id="repTrend" class="trend"></div></div>
+<div class="rp-card" id="backupHead"><button type="button" class="rp-bk" id="bkToggle" aria-expanded="false" onclick="bkToggle()"><span><span id="bkTitle">💾 Backup & Export</span><em id="bkSub">Back up, restore, CSV, reminders</em></span><span class="chev">⌄</span></button>
+<div id="bkBody" style="display:none">
 <p class="backup-note">💡 Your data is saved only on this phone. Clearing browser or app data, or uninstalling the app, can erase it. Export a backup regularly.</p>
 <div id="repMsg" class="app-status-msg"></div>
 <div class="grid-2" style="margin-bottom:0">
@@ -641,6 +731,16 @@ body.dark .toast-undo{color:#4338ca}
 <textarea id="importText" placeholder="Paste backup text here (if file import does not work)..." style="width:100%;height:80px;margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:.8rem;background:#f8fafc;outline:none"></textarea>
 <button class="btn-submit" id="btnRestoreText" style="background:#475569" onclick="importFromText()">📥 Restore from Pasted Text</button>
 <input type="file" id="importFile" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" onclick="this.value=''" onchange="importJSON(event)">
+</div></div>
+</div>
+<div id="repCal" style="display:none">
+<div class="rp-card"><div class="rp-h"><span id="calTitle">Daily calendar</span></div>
+<div class="rp-seg"><button type="button" id="segE2" onclick="repMode('e')">Expense</button><button type="button" id="segI2" onclick="repMode('i')">Income</button></div>
+<div class="cal-stats"><div><small id="cs1">Spent</small><b id="cv1"></b></div><div><small id="cs2">Daily avg</small><b id="cv2"></b></div><div><small id="cs3">Active days</small><b id="cv3"></b></div></div>
+<div class="cal-wd" id="calWd"></div>
+<div class="cal-g" id="calGrid"></div>
+<div class="cal-leg"><span id="calLess">Less</span><s id="lg1"></s><s id="lg2"></s><s id="lg3"></s><span id="calMore">More</span></div>
+<div class="cal-sel-box" id="calSel"></div></div>
 </div>
 </div>
 
@@ -1071,6 +1171,35 @@ const UI={
 [`Your data stays on your phone. No account, no ads. Take a backup now and then.`]:[`കണക്കുകൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ. അക്കൗണ്ട് വേണ്ട, പരസ്യമില്ല. ഇടയ്ക്കിടെ ബാക്കപ്പ് എടുക്കുക.`,`आपका डेटा आपके फ़ोन में ही रहता है। न अकाउंट, न विज्ञापन। समय-समय पर बैकअप लें।`,`உங்கள் தரவு உங்கள் தொலைபேசியிலேயே இருக்கும். கணக்கு தேவையில்லை, விளம்பரம் இல்லை. அவ்வப்போது காப்புப்பிரதி எடுக்கவும்.`,`تبقى بياناتك على هاتفك. بلا حساب وبلا إعلانات. خذ نسخة احتياطية بين حين وآخر.`,`Tus datos se quedan en tu teléfono. Sin cuenta, sin anuncios. Haz una copia de seguridad de vez en cuando.`,`Vos données restent sur votre téléphone. Sans compte, sans publicité. Faites une sauvegarde de temps en temps.`,`Deine Daten bleiben auf deinem Handy. Kein Konto, keine Werbung. Erstelle ab und zu ein Backup.`],
 [`Welcome`]:[`സ്വാഗതം`,`स्वागत है`,`வரவேற்கிறோம்`,`مرحبًا`,`Bienvenido`,`Bienvenue`,`Willkommen`],
 [`by Rizon Studio`]:[`Rizon Studio നിർമ്മിച്ചത്`,`Rizon Studio द्वारा`,`Rizon Studio வழங்குவது`,`من Rizon Studio`,`por Rizon Studio`,`par Rizon Studio`,`von Rizon Studio`],
+[`Enter your PIN`]:[`നിങ്ങളുടെ PIN നൽകൂ`,`अपना PIN दर्ज करें`,`உங்கள் PIN ஐ உள்ளிடவும்`,`أدخل رمز PIN`,`Introduce tu PIN`,`Saisissez votre PIN`,`Gib deine PIN ein`],
+[`Create a 4-digit PIN`]:[`4 അക്ക PIN ഉണ്ടാക്കൂ`,`4 अंकों का PIN बनाएँ`,`4 இலக்க PIN உருவாக்கவும்`,`أنشئ رمز PIN من 4 أرقام`,`Crea un PIN de 4 dígitos`,`Créez un PIN à 4 chiffres`,`Erstelle eine 4-stellige PIN`],
+[`Confirm your PIN`]:[`PIN ഒന്നുകൂടി നൽകൂ`,`PIN की पुष्टि करें`,`PIN ஐ உறுதிப்படுத்தவும்`,`أكّد رمز PIN`,`Confirma tu PIN`,`Confirmez votre PIN`,`Bestätige deine PIN`],
+[`Security question`]:[`സുരക്ഷാ ചോദ്യം`,`सुरक्षा प्रश्न`,`பாதுகாப்பு கேள்வி`,`سؤال الأمان`,`Pregunta de seguridad`,`Question de sécurité`,`Sicherheitsfrage`],
+[`It locks the app on this phone`]:[`ഈ ഫോണിൽ ആപ്പ് ലോക്ക് ചെയ്യും`,`यह इस फ़ोन पर ऐप को लॉक करता है`,`இது இந்த தொலைபேசியில் ஆப்பைப் பூட்டும்`,`يقفل التطبيق على هذا الهاتف`,`Bloquea la app en este teléfono`,`Il verrouille l'appli sur ce téléphone`,`Sperrt die App auf diesem Handy`],
+[`Used only if you forget the PIN`]:[`PIN മറന്നാൽ മാത്രം ഉപയോഗിക്കും`,`केवल PIN भूलने पर उपयोग होगा`,`PIN மறந்தால் மட்டும் பயன்படுத்தப்படும்`,`يُستخدم فقط إذا نسيت PIN`,`Solo se usa si olvidas el PIN`,`Utilisée uniquement si vous oubliez le PIN`,`Nur falls du die PIN vergisst`],
+[`Almost done`]:[`ഏകദേശം കഴിഞ്ഞു`,`लगभग हो गया`,`கிட்டத்தட்ட முடிந்தது`,`اقتربنا من الانتهاء`,`Casi listo`,`Presque terminé`,`Fast fertig`],
+[`Good morning`]:[`സുപ്രഭാതം`,`सुप्रभात`,`காலை வணக்கம்`,`صباح الخير`,`Buenos días`,`Bonjour`,`Guten Morgen`],
+[`Good afternoon`]:[`ശുഭ ഉച്ച`,`नमस्कार`,`மதிய வணக்கம்`,`مساء الخير`,`Buenas tardes`,`Bon après-midi`,`Guten Tag`],
+[`Good evening`]:[`ശുഭ സായാഹ്നം`,`शुभ संध्या`,`மாலை வணக்கம்`,`مساء الخير`,`Buenas noches`,`Bonsoir`,`Guten Abend`],
+[`Finish`]:[`പൂർത്തിയാക്കൂ`,`पूरा करें`,`முடி`,`إنهاء`,`Finalizar`,`Terminer`,`Fertig`],
+[`Total`]:[`ആകെ`,`कुल`,`மொத்தம்`,`الإجمالي`,`Total`,`Total`,`Gesamt`],
+[`Expenses`]:[`ചെലവുകൾ`,`खर्चे`,`செலவுகள்`,`المصروفات`,`Gastos`,`Dépenses`,`Ausgaben`],
+[`Backup & Export`]:[`ബാക്കപ്പും എക്സ്പോർട്ടും`,`बैकअप और एक्सपोर्ट`,`காப்புப்பிரதி & ஏற்றுமதி`,`النسخ الاحتياطي والتصدير`,`Copia y exportación`,`Sauvegarde et export`,`Backup & Export`],
+[`Back up, restore, CSV, reminders`]:[`ബാക്കപ്പ്, റീസ്റ്റോർ, CSV, റിമൈൻഡർ`,`बैकअप, रिस्टोर, CSV, रिमाइंडर`,`காப்புப்பிரதி, மீட்டமை, CSV, நினைவூட்டல்`,`نسخ احتياطي، استعادة، CSV، تذكيرات`,`Copia, restaurar, CSV, recordatorios`,`Sauvegarde, restauration, CSV, rappels`,`Sichern, Wiederherstellen, CSV, Erinnerungen`],
+[`Previous month`]:[`മുൻ മാസം`,`पिछला महीना`,`முந்தைய மாதம்`,`الشهر السابق`,`Mes anterior`,`Mois précédent`,`Voriger Monat`],
+[`Next month`]:[`അടുത്ത മാസം`,`अगला महीना`,`அடுத்த மாதம்`,`الشهر التالي`,`Mes siguiente`,`Mois suivant`,`Nächster Monat`],
+[`Where your money came from`]:[`പണം എവിടെ നിന്ന് വന്നു`,`आपका पैसा कहाँ से आया`,`பணம் எங்கிருந்து வந்தது`,`من أين جاءت أموالك`,`De dónde vino tu dinero`,`D'où vient votre argent`,`Woher dein Geld kam`],
+[`No income this month.`]:[`ഈ മാസം വരവ് ഇല്ല.`,`इस महीने कोई आय नहीं।`,`இந்த மாதம் வருமானம் இல்லை.`,`لا يوجد دخل هذا الشهر.`,`No hay ingresos este mes.`,`Aucun revenu ce mois-ci.`,`Diesen Monat keine Einnahmen.`],
+[`Overview`]:[`അവലോകനം`,`सारांश`,`மேலோட்டம்`,`نظرة عامة`,`Resumen`,`Aperçu`,`Übersicht`],
+[`Calendar`]:[`കലണ്ടർ`,`कैलेंडर`,`நாட்காட்டி`,`التقويم`,`Calendario`,`Calendrier`,`Kalender`],
+[`Daily calendar`]:[`ദിവസേനയുള്ള കലണ്ടർ`,`दैनिक कैलेंडर`,`தினசரி நாட்காட்டி`,`التقويم اليومي`,`Calendario diario`,`Calendrier quotidien`,`Tageskalender`],
+[`Spent`]:[`ചെലവായത്`,`खर्च हुआ`,`செலவானது`,`المصروف`,`Gastado`,`Dépensé`,`Ausgegeben`],
+[`Daily avg`]:[`ദിവസ ശരാശരി`,`दैनिक औसत`,`தினசரி சராசரி`,`المتوسط اليومي`,`Promedio diario`,`Moyenne/jour`,`Tagesschnitt`],
+[`Active days`]:[`സജീവ ദിവസങ്ങൾ`,`सक्रिय दिन`,`செயலில் உள்ள நாட்கள்`,`أيام النشاط`,`Días activos`,`Jours actifs`,`Aktive Tage`],
+[`Less`]:[`കുറവ്`,`कम`,`குறைவு`,`أقل`,`Menos`,`Moins`,`Weniger`],
+[`More`]:[`കൂടുതൽ`,`अधिक`,`அதிகம்`,`أكثر`,`Más`,`Plus`,`Mehr`],
+[`Tap a day to see entries`]:[`എൻട്രികൾ കാണാൻ ഒരു ദിവസം അമർത്തൂ`,`एंट्री देखने के लिए दिन चुनें`,`பதிவுகளைக் காண ஒரு நாளைத் தொடவும்`,`اضغط على يوم لعرض السجلات`,`Toca un día para ver los registros`,`Touchez un jour pour voir les écritures`,`Tag antippen, um Einträge zu sehen`],
+[`No entries on this day.`]:[`ഈ ദിവസം എൻട്രി ഇല്ല.`,`इस दिन कोई एंट्री नहीं।`,`இந்த நாளில் பதிவுகள் இல்லை.`,`لا توجد سجلات في هذا اليوم.`,`No hay registros este día.`,`Aucune écriture ce jour.`,`Keine Einträge an diesem Tag.`],
 [`← Back`]:[`← തിരികെ`,`← वापस`,`← பின்செல்`,`← رجوع`,`← Volver`,`← Retour`,`← Zurück`],
 [`Wrong PIN! Try again.`]:[`തെറ്റായ PIN! വീണ്ടും ശ്രമിക്കുക.`,`गलत PIN! फिर कोशिश करें।`,`தவறான PIN! மீண்டும் முயற்சிக்கவும்.`,`PIN خاطئ! حاول مرة أخرى.`,`¡PIN incorrecto! Inténtalo de nuevo.`,`PIN incorrect ! Réessayez.`,`Falsche PIN! Versuche es erneut.`],
 [`Please enter a valid amount!`]:[`ശരിയായ തുക നൽകുക!`,`कृपया सही राशि दर्ज करें!`,`சரியான தொகையை உள்ளிடவும்!`,`أدخل مبلغاً صحيحاً!`,`¡Ingresa un monto válido!`,`Entrez un montant valide !`,`Bitte gültigen Betrag eingeben!`],
@@ -1608,7 +1737,62 @@ function renderLoginTexts(){
  const sk=g('skipPinBtn'),on=loginMode==='setup';
  sk.style.display=on?'block':'none';g('skipPinNote').style.display=on&&!pinFromSettings?'block':'none';
  sk.innerText=Tx(pinFromSettings?'Cancel':'Skip for now');g('skipPinNote').innerText=Tx('You can turn on the PIN lock later in ⚙️ Settings.');
+ lkSync();
 }
+
+let lkMode=null,lkPhase=1,lkStep='pin';
+function lkReset(){lkMode=null;}
+function closeLogin(){
+ const L=document.getElementById('loginScreen');
+ if(lessMotion()){L.style.display='none';return;}
+ const d=document.getElementById('lkDots');d.classList.add('ok');
+ document.querySelectorAll('#lkDots i').forEach(i=>i.classList.add('f'));
+ document.body.classList.add('rise');L.classList.add('out');
+ setTimeout(()=>{L.style.display='none';L.classList.remove('out');d.classList.remove('ok');document.body.classList.remove('rise');lkDots();},480);
+}
+function lkTarget(){return document.getElementById(loginMode==='login'||lkPhase===1?'pinInput':'confirmPinInput');}
+function lkDots(){
+ const n=lkTarget().value.length;
+ document.querySelectorAll('#lkDots i').forEach((d,i)=>d.classList.toggle('f',i<n));
+}
+function lkSync(){
+ const g=id=>document.getElementById(id),L=g('loginScreen');
+ if(lkMode!==loginMode){lkMode=loginMode;lkPhase=1;lkStep='pin';g('pinInput').value='';g('confirmPinInput').value='';}
+ const kp=loginMode==='login'||loginMode==='setup'||loginMode==='reset',setup=loginMode!=='login',sec=kp&&setup&&lkStep==='sec';
+ L.classList.toggle('kp',kp);L.classList.toggle('sec',sec);
+ const h=new Date().getHours();let hello='';
+ if(kp){
+  if(!setup){hello=Tx(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' 👋';g('loginTitle').innerText=Tx('Enter your PIN');g('loginDesc').innerText='';}
+  else if(sec){hello=Tx('Almost done')+' ✨';g('loginTitle').innerText=Tx('Security question');g('loginDesc').innerText=Tx('Used only if you forget the PIN');g('loginBtn').innerText=Tx('Finish');}
+  else if(lkPhase===1){hello=Tx('Welcome')+' 👋';g('loginTitle').innerText=Tx('Create a 4-digit PIN');g('loginDesc').innerText=Tx('It locks the app on this phone');}
+  else{hello=Tx('Welcome')+' 👋';g('loginTitle').innerText=Tx('Confirm your PIN');g('loginDesc').innerText='';}
+  const bars=document.querySelectorAll('#lkSteps i'),c=sec?3:lkPhase;
+  bars.forEach((b,i)=>b.classList.toggle('on',i<c));
+ }
+ g('lkHello').innerText=hello;
+ g('lkSteps').style.display=kp&&setup?'flex':'none';
+ g('lkFoot').innerText='📱 '+Tx('Your data stays on your phone');
+ lkDots();
+}
+async function lkPress(k){
+ if(_loginBusy)return;
+ const g=id=>document.getElementById(id),t=lkTarget();
+ g('statusMsg').style.display='none';
+ if(k==='b'){t.value=t.value.slice(0,-1);lkDots();return;}
+ if(t.value.length>=4)return;
+ t.value+=k;lkDots();
+ if(t.value.length<4)return;
+ await new Promise(r=>setTimeout(r,140));
+ if(loginMode==='login'){await handleLogin();lkDots();return;}
+ if(lkPhase===1){lkPhase=2;lkSync();return;}
+ if(g('pinInput').value===g('confirmPinInput').value){lkStep='sec';lkSync();}
+ else{showMessage(Tx("PINs do not match or invalid 4-digit PIN!"),false);g('pinInput').value='';g('confirmPinInput').value='';lkPhase=1;lkSync();}
+}
+document.addEventListener('keydown',e=>{
+ const L=document.getElementById('loginScreen');
+ if(getComputedStyle(L).display==='none'||!L.classList.contains('kp')||L.classList.contains('sec'))return;
+ if(/^\d$/.test(e.key))lkPress(e.key);else if(e.key==='Backspace')lkPress('b');
+});
 function updatePinUi(){
  const has=!!savedPin,lb=document.getElementById('lockRow'),pb=document.getElementById('pinBtn');
  if(lb)lb.style.display=has?'flex':'none';
@@ -1618,7 +1802,7 @@ function enablePin(){
  if(savedPin)return;
  closeSettings();
  const g=id=>document.getElementById(id);
- pinFromSettings=true;isSettingUp=true;isRecovering=false;loginMode='setup';
+ pinFromSettings=true;isSettingUp=true;isRecovering=false;loginMode='setup';lkReset();
  g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';
  g('pinInput').style.display='block';g('confirmPinDiv').style.display='block';g('setupSecQDiv').style.display='block';g('secQuestion').style.display='block';
  g('forgotPinLink').style.display='none';g('backLoginLink').style.display='none';g('statusMsg').style.display='none';
@@ -1627,7 +1811,7 @@ function enablePin(){
 function skipPin(){
  const g=id=>document.getElementById(id);
  const first=!pinFromSettings;
- isSettingUp=false;loginMode='login';pinFromSettings=false;
+ isSettingUp=false;loginMode='login';pinFromSettings=false;lkReset();
  if(first){try{localStorage.setItem('co_pin_off','1');}catch(e){}pinOff=true;}
  g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';g('statusMsg').style.display='none';
  g('loginScreen').style.display='none';updatePinUi();
@@ -1635,8 +1819,50 @@ function skipPin(){
 }
 function openAbout(){document.getElementById('aboutModal').style.display='flex';}
 function closeAbout(){document.getElementById('aboutModal').style.display='none';}
+let repModeV='e',repSubV='o',repSel=null;
+function repMode(x){repModeV=x;renderReport();}
+function repSub(x){repSubV=x;renderReport();}
+function repDay(d){repSel={m:document.getElementById('repMonth').value,d:d};renderReport();}
+function calAmt(n){if(n>=100000)return Math.round(n/1000)+'k';if(n>=10000)return (n/1000).toFixed(0)+'k';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+'k';return String(Math.round(n));}
+function renderCal(m,isI){
+ const $=id=>document.getElementById(id),pr=m.split('-').map(Number),y=pr[0],mo=pr[1],dim=new Date(y,mo,0).getDate();
+ const ex={},inc={},list={};
+ db.txns.forEach(t=>{if(t.xfer)return;const d=tDate(t);if(mkey(d)!==m)return;const dd=d.getDate();
+  if(t.type==='income')inc[dd]=(inc[dd]||0)+t.amount;else ex[dd]=(ex[dd]||0)+t.amount;
+  if((t.type==='income')===isI)(list[dd]=list[dd]||[]).push(t);});
+ const main=isI?inc:ex,other=isI?null:inc;
+ const vals=Object.values(main),total=vals.reduce((a,b)=>a+b,0),mx=Math.max(0,...vals);
+ const now=new Date(),cur=mkey(now)===m,elapsed=cur?now.getDate():(m<mkey(now)?dim:0)||dim;
+ $('cs1').innerText=Tx(isI?'Received':'Spent');$('cv1').innerText=currency+money(total);$('cv1').style.color=isI?'var(--income)':'var(--expense)';
+ $('cs2').innerText=Tx('Daily avg');$('cv2').innerText=currency+money(total/Math.max(1,elapsed));
+ $('cs3').innerText=Tx('Active days');$('cv3').innerText=vals.length;
+ $('calTitle').innerText=Tx('Daily calendar');$('calLess').innerText=Tx('Less');$('calMore').innerText=Tx('More');
+ const px=isI?'cal-i':'cal-x';['lg1','lg2','lg3'].forEach((id,i)=>{$(id).className=px+(i+1);});
+ $('calWd').innerHTML=[0,1,2,3,4,5,6].map(i=>'<span>'+esc(new Date(2024,0,1+i).toLocaleDateString(lang,{weekday:'short'}))+'</span>').join('');
+ if(!repSel||repSel.m!==m)repSel=cur?{m:m,d:now.getDate()}:{m:m,d:0};
+ let h='';const off=(new Date(y,mo-1,1).getDay()+6)%7;
+ for(let i=0;i<off;i++)h+='<span class="cal-d cal-e"></span>';
+ for(let d=1;d<=dim;d++){const a=main[d]||0,r=mx?a/mx:0,lv=!a?'':r>.66?3:r>.33?2:1;
+  const cls='cal-d'+(lv?' '+px+lv:'')+(cur&&d===now.getDate()?' cal-today':'')+(repSel.d===d?' cal-sel':'');
+  h+=`<button type="button" class="${cls}" onclick="repDay(${d})">${d}<i style="color:${isI?'var(--income)':'var(--expense)'}">${a?calAmt(a):''}</i>${other&&other[d]?'<u>+'+calAmt(other[d])+'</u>':''}</button>`;}
+ $('calGrid').innerHTML=h;
+ const sd=repSel.d;
+ if(!sd){$('calSel').innerHTML='<span style="color:#64748b">'+esc(Tx('Tap a day to see entries'))+'</span>';}
+ else{const hd=new Date(y,mo-1,sd).toLocaleDateString(lang,{weekday:'short',day:'numeric',month:'short'});
+  const items=(list[sd]||[]).slice().sort((a,b)=>tDate(b)-tDate(a));
+  $('calSel').innerHTML='<b>'+esc(hd)+'</b>'+(items.length?items.map(t=>`<div><span>${esc(catName(t.category))}${t.desc&&t.desc!==t.category?' · '+esc(t.desc):''}</span><b style="color:${isI?'var(--income)':'var(--expense)'}">${isI?'+':'-'}${currency}${money(t.amount)}</b></div>`).join(''):'<span style="color:#64748b">'+esc(Tx('No entries on this day.'))+'</span>');}
+}
+function repShift(d){
+ const m=document.getElementById('repMonth'),p=(m.value||mkey(new Date())).split('-').map(Number);
+ m.value=mkey(new Date(p[0],p[1]-1+d,1));renderReport();
+}
+function bkToggle(open){
+ const b=document.getElementById('bkBody'),t=document.getElementById('bkToggle');
+ const o=open===true?true:open===false?false:b.style.display==='none';
+ b.style.display=o?'block':'none';t.setAttribute('aria-expanded',o?'true':'false');
+}
 function goBackup(){
- closeSettings();switchTab('tabRep',document.getElementById('tabBtnRep'));
+ closeSettings();repSubV='o';switchTab('tabRep',document.getElementById('tabBtnRep'));renderReport();bkToggle(true);
  const h=document.getElementById('backupHead');if(h)h.scrollIntoView({behavior:lessMotion()?'auto':'smooth',block:'start'});
 }
 function showForgotPin(){
@@ -1676,14 +1902,14 @@ async function handleLogin(){
   const hp=await hashSecret(pin),ha=await hashSecret(a);
   localStorage.setItem('co_user_pin',hp);localStorage.setItem('co_user_q',q);localStorage.setItem('co_user_ans',ha);
   savedPin=hp;savedAns=ha;isSettingUp=false;clearFails();playBeep();try{localStorage.removeItem('co_pin_off');}catch(e){}pinOff=false;pinFromSettings=false;g('skipPinBtn').style.display='none';g('skipPinNote').style.display='none';updatePinUi();
-  g('loginScreen').style.display='none';playHome();loginMode='login';showMessage(Tx("Setup completed successfully!"),true);
+  closeLogin();playHome();loginMode='login';showMessage(Tx("Setup completed successfully!"),true);
  }else{
   if(await checkSecret(pin,savedPin)){
    clearFails();
    if(savedPin.indexOf('h1:')!==0){savedPin=await hashSecret(pin);localStorage.setItem('co_user_pin',savedPin);}
    if(savedAns&&savedAns.indexOf('h1:')!==0){savedAns=await hashSecret(savedAns);localStorage.setItem('co_user_ans',savedAns);}
-   playBeep();g('loginScreen').style.display='none';playHome();g('pinInput').value='';g('statusMsg').style.display='none';
-  }else{registerFail();const m=lockLeftMin();showMessage(m?Tx("Too many wrong attempts. Try again in {m} min.",{m:m}):Tx("Wrong PIN! Try again."),false);g('pinInput').value='';}
+   playBeep();closeLogin();playHome();g('pinInput').value='';g('statusMsg').style.display='none';
+  }else{registerFail();const m=lockLeftMin();showMessage(m?Tx("Too many wrong attempts. Try again in {m} min.",{m:m}):Tx("Wrong PIN! Try again."),false);g('pinInput').value='';if(!lessMotion()){const d=g('lkDots');d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');}}
  }
  }finally{_loginBusy=false;}
 }
@@ -1693,7 +1919,7 @@ function handleLogout(){
  const g=id=>document.getElementById(id);
  g('pinInput').value='';g('confirmPinInput').value='';g('secAnswerInput').value='';
  g('pinInput').style.display='block';g('confirmPinDiv').style.display='none';g('setupSecQDiv').style.display='none';
- loginMode='login';renderLoginTexts();g('forgotPinLink').style.display='block';g('backLoginLink').style.display='none';g('statusMsg').style.display='none';
+ lkReset();loginMode='login';renderLoginTexts();g('forgotPinLink').style.display='block';g('backLoginLink').style.display='none';g('statusMsg').style.display='none';
  isSettingUp=false;isRecovering=false;g('loginScreen').style.display='flex';
 }
 function saveData(){
@@ -2009,22 +2235,44 @@ async function exportPDF(){
 }
 
 function renderReport(){
- document.getElementById('btnPdf').innerText='📄 '+Tx('PDF Report');
+ document.getElementById('btnPdf').innerText='📄 PDF';
  const m=document.getElementById('repMonth');if(!m.value)m.value=mkey(new Date());
- let inc=0,exp=0;const cats={},tr={};
+ let inc=0,exp=0;const cats={},icats={},tr={};
  for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);tr[mkey(d)]={i:0,e:0};}
  db.txns.forEach(t=>{
   if(t.xfer)return;
   const k=mkey(tDate(t));
   if(tr[k])tr[k][t.type==='income'?'i':'e']+=t.amount;
-  if(k===m.value){if(t.type==='income')inc+=t.amount;else{exp+=t.amount;cats[t.category]=(cats[t.category]||0)+t.amount;}}
+  if(k===m.value){if(t.type==='income'){inc+=t.amount;icats[t.category]=(icats[t.category]||0)+t.amount;}else{exp+=t.amount;cats[t.category]=(cats[t.category]||0)+t.amount;}}
  });
- document.getElementById('repInc').innerText=currency+money(inc);
- document.getElementById('repExp').innerText=currency+money(exp);
- const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
- document.getElementById('repCats').innerHTML=rows.length?rows.map(([c,v])=>`<div class="bar-row"><div style="display:flex;justify-content:space-between"><span>${esc(catName(c))}</span><b>${currency}${money(v)} (${(v/exp*100).toFixed(0)}%)</b></div><div class="bar" style="width:${(v/rows[0][1]*100).toFixed(0)}%"></div></div>`).join(''):'<p style="font-size:.85rem;color:#64748b">'+esc(Tx('No expenses this month.'))+'</p>';
+ const pr=m.value.split('-').map(Number),$=id=>document.getElementById(id);
+ $('repMonthLbl').innerText=new Date(pr[0],pr[1]-1,1).toLocaleDateString(lang,{month:'long',year:'numeric'});
+ $('repNext').disabled=m.value>=mkey(new Date());
+ $('repInc').innerText=currency+money(inc);
+ $('repExp').innerText=currency+money(exp);
+ const net=inc-exp;$('repTot').innerText=(net<0?'-':'+')+currency+money(Math.abs(net));$('repTot').style.color=net<0?'var(--expense)':'var(--income)';
+ $('repTotLbl').innerText=Tx('Total');$('repPrev').setAttribute('aria-label',Tx('Previous month'));$('repNext').setAttribute('aria-label',Tx('Next month'));
+ $('bkTitle').innerText='💾 '+Tx('Backup & Export');$('bkSub').innerText=Tx('Back up, restore, CSV, reminders');
+ const PAL=repModeV==='i'?['#15803d','#22a559','#14b8a6','#84cc16','#4cbf7a','#a6e3bd','#a3b8ab']:['#dc2626','#f97316','#f2c14e','#3b6fe0','#8e44ad','#ec4899','#94a3b8'];
+ const isI=repModeV==='i',tot=isI?inc:exp;
+ ['segE','segE2'].forEach(id=>{$(id).className=isI?'':'on';$(id).innerText=Tx('Expense');});['segI','segI2'].forEach(id=>{$(id).className=isI?'on':'';$(id).innerText=Tx('Income');});
+ const isC=repSubV==='c';$('repOv').style.display=isC?'none':'block';$('repCal').style.display=isC?'block':'none';
+ $('subO').className=isC?'':'on';$('subC').className=isC?'on':'';$('subO').innerText=Tx('Overview');$('subC').innerText=Tx('Calendar');
+ if(isC)renderCal(m.value,isI);
+ $('repCatTitle').innerText=Tx(isI?'Where your money came from':'Where your money went');
+ let rows=Object.entries(isI?icats:cats).sort((a,b)=>b[1]-a[1]);
+ if(rows.length>7){const rest=rows.slice(6).reduce((x,r)=>x+r[1],0);rows=rows.slice(0,6).concat([['__other',rest]]);}
+ if(!rows.length){
+  $('repDonut').innerHTML='';
+  $('repCats').innerHTML='<p style="font-size:.85rem;color:#64748b">'+esc(Tx(isI?'No income this month.':'No expenses this month.'))+'</p>';
+ }else{
+  let acc=0;const stops=rows.map(([c,v],i)=>{const a0=acc;acc+=v/tot*100;return PAL[i%PAL.length]+' '+a0.toFixed(2)+'% '+acc.toFixed(2)+'%';});
+  $('repDonut').innerHTML='<div class="rp-donut'+(isI?' inc':'')+'" style="background:conic-gradient('+stops.join(',')+')"><div>'+esc(Tx(isI?'Income':'Expenses'))+'<b>'+currency+money(tot)+'</b></div></div>';
+  $('repCats').innerHTML=rows.map(([c,v],i)=>{const col=PAL[i%PAL.length],nm=c==='__other'?Tx('Other'):catName(c);
+   return `<div class="rp-r"><span class="rp-dot" style="background:${col}"></span><div class="rp-m"><div class="rp-t"><span>${esc(nm)}</span><b>${currency}${money(v)}</b></div><div class="rp-bar"><i style="width:${(v/rows[0][1]*100).toFixed(0)}%;background:${col}"></i></div></div><span class="rp-pc">${(v/tot*100).toFixed(0)}%</span></div>`;}).join('');
+ }
  const mx=Math.max(1,...Object.values(tr).map(x=>Math.max(x.i,x.e)));
- document.getElementById('repTrend').innerHTML=Object.entries(tr).map(([k,v])=>`<div><div class="pair"><i style="height:${v.i/mx*100}%;background:var(--income)"></i><i style="height:${v.e/mx*100}%;background:var(--expense)"></i></div>${k.slice(5)}/${k.slice(2,4)}</div>`).join('');
+ $('repTrend').innerHTML=Object.entries(tr).map(([k,v])=>`<div><div class="pair"><i style="height:${v.i/mx*100}%;background:var(--income)"></i><i style="height:${v.e/mx*100}%;background:var(--expense)"></i></div>${k.slice(5)}/${k.slice(2,4)}</div>`).join('');
 }
 
 /* ---- Backup / Export / Import ---- */
